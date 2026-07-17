@@ -17,86 +17,86 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+const categories = ["All", "ServiceNow", "Automation", "Case Studies", "Trends"];
+
+const posts = [
+  {
+    id: 1,
+    title: "ServiceNow Upgrades: Bypassing Migration Risks in 2026",
+    excerpt: "Bypass standard platform migration pitfalls. Learn how we successfully transition 70,500+ seats ahead of schedule with zero operational downtime.",
+    category: "ServiceNow",
+    date: "July 10, 2026",
+    readTime: "5 min read",
+    author: "Kalyan Pamula",
+    authorInitials: "KP",
+    gradient: "from-orange-500 to-amber-500",
+    featured: true
+  },
+  {
+    id: 2,
+    title: "Intelligent Workflows: How Automation Saves Millions",
+    excerpt: "Discover the hidden administrative friction in enterprise routing and how modern automation tools route workflows seamlessly.",
+    category: "Automation",
+    date: "July 05, 2026",
+    readTime: "7 min read",
+    author: "Dr. Mohan Venkataramana",
+    authorInitials: "MV",
+    gradient: "from-blue-500 to-indigo-500",
+    featured: false
+  },
+  {
+    id: 3,
+    title: "The Rise of App Engine: Custom Portals Teams Love Using",
+    excerpt: "Why custom applications built on ServiceNow App Engine eliminate manual busywork and cut deployment time in half with zero legacy debt.",
+    category: "Case Studies",
+    date: "June 28, 2026",
+    readTime: "4 min read",
+    author: "Waleed Salha",
+    authorInitials: "WS",
+    gradient: "from-purple-500 to-pink-500",
+    featured: false
+  },
+  {
+    id: 4,
+    title: "Securing Multi-Tenant Enterprise Workspaces at Scale",
+    excerpt: "Security standards for multi-tenant integrations. How to structure platform architectures expecting rapid scalability and data separation.",
+    category: "Trends",
+    date: "June 15, 2026",
+    readTime: "6 min read",
+    author: "Raghu Nandan",
+    authorInitials: "RN",
+    gradient: "from-teal-500 to-emerald-500",
+    featured: false
+  },
+  {
+    id: 5,
+    title: "ServicePortals: Designing Consumer-Grade UX for IT Operations",
+    excerpt: "Elevating the employee portal experience. How strategic frontend designs boost user adoption rates for 70k+ seats on day one.",
+    category: "ServiceNow",
+    date: "May 30, 2026",
+    readTime: "5 min read",
+    author: "Kalyan Pamula",
+    authorInitials: "KP",
+    gradient: "from-rose-500 to-orange-500",
+    featured: false
+  },
+  {
+    id: 6,
+    title: "From Legacy Databases to ServiceNow: An Executive Checklist",
+    excerpt: "Step-by-step framework to evaluate legacy bottlenecks, protect critical data, and ensure team capability handover.",
+    category: "Case Studies",
+    date: "May 12, 2026",
+    readTime: "8 min read",
+    author: "Gary Dockham",
+    authorInitials: "GD",
+    gradient: "from-cyan-500 to-blue-500",
+    featured: false
+  }
+];
+
 export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const categories = ["All", "ServiceNow", "Automation", "Case Studies", "Trends"];
-
-  const posts = [
-    {
-      id: 1,
-      title: "ServiceNow Upgrades: Bypassing Migration Risks in 2026",
-      excerpt: "Bypass standard platform migration pitfalls. Learn how we successfully transition 70,500+ seats ahead of schedule with zero operational downtime.",
-      category: "ServiceNow",
-      date: "July 10, 2026",
-      readTime: "5 min read",
-      author: "Kalyan Pamula",
-      authorInitials: "KP",
-      gradient: "from-orange-500 to-amber-500",
-      featured: true
-    },
-    {
-      id: 2,
-      title: "Intelligent Workflows: How Automation Saves Millions",
-      excerpt: "Discover the hidden administrative friction in enterprise routing and how modern automation tools route workflows seamlessly.",
-      category: "Automation",
-      date: "July 05, 2026",
-      readTime: "7 min read",
-      author: "Dr. Mohan Venkataramana",
-      authorInitials: "MV",
-      gradient: "from-blue-500 to-indigo-500",
-      featured: false
-    },
-    {
-      id: 3,
-      title: "The Rise of App Engine: Custom Portals Teams Love Using",
-      excerpt: "Why custom applications built on ServiceNow App Engine eliminate manual busywork and cut deployment time in half with zero legacy debt.",
-      category: "Case Studies",
-      date: "June 28, 2026",
-      readTime: "4 min read",
-      author: "Waleed Salha",
-      authorInitials: "WS",
-      gradient: "from-purple-500 to-pink-500",
-      featured: false
-    },
-    {
-      id: 4,
-      title: "Securing Multi-Tenant Enterprise Workspaces at Scale",
-      excerpt: "Security standards for multi-tenant integrations. How to structure platform architectures expecting rapid scalability and data separation.",
-      category: "Trends",
-      date: "June 15, 2026",
-      readTime: "6 min read",
-      author: "Raghu Nandan",
-      authorInitials: "RN",
-      gradient: "from-teal-500 to-emerald-500",
-      featured: false
-    },
-    {
-      id: 5,
-      title: "ServicePortals: Designing Consumer-Grade UX for IT Operations",
-      excerpt: "Elevating the employee portal experience. How strategic frontend designs boost user adoption rates for 70k+ seats on day one.",
-      category: "ServiceNow",
-      date: "May 30, 2026",
-      readTime: "5 min read",
-      author: "Kalyan Pamula",
-      authorInitials: "KP",
-      gradient: "from-rose-500 to-orange-500",
-      featured: false
-    },
-    {
-      id: 6,
-      title: "From Legacy Databases to ServiceNow: An Executive Checklist",
-      excerpt: "Step-by-step framework to evaluate legacy bottlenecks, protect critical data, and ensure team capability handover.",
-      category: "Case Studies",
-      date: "May 12, 2026",
-      readTime: "8 min read",
-      author: "Gary Dockham",
-      authorInitials: "GD",
-      gradient: "from-cyan-500 to-blue-500",
-      featured: false
-    }
-  ];
 
   // Filtering Logic
   const filteredPosts = useMemo(() => {

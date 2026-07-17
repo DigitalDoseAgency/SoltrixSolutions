@@ -7,6 +7,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Mail, Phone, Sparkles, ArrowRight, ShieldCheck, Clock } from "lucide-react";
 
+const announcements = [
+  { text: "Next-Gen AI Workflow Automation is Live", icon: Sparkles, iconColor: "text-amber-400" },
+  { text: "Enterprise IT, HR & Customer Solutions", icon: ShieldCheck, iconColor: "text-orange-400" },
+  { text: "24/7 Dedicated Post Go-Live Support", icon: Clock, iconColor: "text-amber-500" },
+];
+
 export default function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -16,12 +22,6 @@ export default function Header() {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
   const [announcementIndex, setAnnouncementIndex] = useState(0);
-
-  const announcements = [
-    { text: "Next-Gen AI Workflow Automation is Live", icon: Sparkles, iconColor: "text-amber-400" },
-    { text: "Enterprise IT, HR & Customer Solutions", icon: ShieldCheck, iconColor: "text-orange-400" },
-    { text: "24/7 Dedicated Post Go-Live Support", icon: Clock, iconColor: "text-amber-500" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -257,6 +257,8 @@ export default function Header() {
               
               if (link.submenu) {
                 const isOpen = activeDropdown === link.id;
+                const isSolutions = link.id === "solutions";
+                
                 return (
                   <motion.div 
                     key={link.name} 
@@ -265,30 +267,56 @@ export default function Header() {
                     onMouseEnter={() => setActiveDropdown(link.id)}
                     onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    <Link
-                      href={link.href}
-                      className={`relative text-lg font-semibold transition-colors hover:text-orange-400 py-1 flex items-center gap-1 ${
-                        isActive
-                          ? "text-orange-500"
-                          : isHeroTransparent
-                          ? "text-white/90"
-                          : "text-zinc-600 dark:text-zinc-400"
-                      }`}
-                    >
-                      {link.name}
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
-                      {isActive && (
-                        <motion.span
-                          layoutId="activeNav"
-                          className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
-                          transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 30,
-                          }}
-                        />
-                      )}
-                    </Link>
+                    {isSolutions ? (
+                      <span
+                        className={`relative text-lg font-semibold transition-colors hover:text-orange-400 py-1 flex items-center gap-1 cursor-pointer select-none ${
+                          isActive
+                            ? "text-orange-500"
+                            : isHeroTransparent
+                            ? "text-white/90"
+                            : "text-zinc-600 dark:text-zinc-400"
+                        }`}
+                      >
+                        {link.name}
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                        {isActive && (
+                          <motion.span
+                            layoutId="activeNav"
+                            className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
+                            transition={{
+                              type: "spring",
+                              stiffness: 380,
+                              damping: 30,
+                            }}
+                          />
+                        )}
+                      </span>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className={`relative text-lg font-semibold transition-colors hover:text-orange-400 py-1 flex items-center gap-1 ${
+                          isActive
+                            ? "text-orange-500"
+                            : isHeroTransparent
+                            ? "text-white/90"
+                            : "text-zinc-600 dark:text-zinc-400"
+                        }`}
+                      >
+                        {link.name}
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                        {isActive && (
+                          <motion.span
+                            layoutId="activeNav"
+                            className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
+                            transition={{
+                              type: "spring",
+                              stiffness: 380,
+                              damping: 30,
+                            }}
+                          />
+                        )}
+                      </Link>
+                    )}
                     
                     <AnimatePresence>
                       {isOpen && (
@@ -486,20 +514,22 @@ export default function Header() {
                             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                             className="pl-4 space-y-1 overflow-hidden"
                           >
-                            <Link
-                              href={link.href}
-                              onClick={() => {
-                                setIsOpen(false);
-                                setSubmenuOpen && setSubmenuOpen(false);
-                              }}
-                              className={`block rounded-md px-3 py-1.5  font-semibold transition-colors ${
-                                pathname === link.href
-                                  ? "text-orange-600 dark:text-orange-400"
-                                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-300"
-                              }`}
-                            >
-                              All {link.name} Overview
-                            </Link>
+                            {link.id !== "solutions" && (
+                              <Link
+                                href={link.href}
+                                onClick={() => {
+                                  setIsOpen(false);
+                                  setSubmenuOpen && setSubmenuOpen(false);
+                                }}
+                                className={`block rounded-md px-3 py-1.5  font-semibold transition-colors ${
+                                  pathname === link.href
+                                    ? "text-orange-600 dark:text-orange-400"
+                                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-300"
+                                }`}
+                              >
+                                All {link.name} Overview
+                              </Link>
+                            )}
                             {link.submenu.map((subItem) => {
                               if (subItem.items) {
                                 return (
