@@ -30,7 +30,8 @@ const caseStudies = [
 ];
 
 export default function Benefits() {
-  const [currentIndex, setCurrentIndex] = useState(2); // Start with center card (TRC Companies, index 2 in extended array)
+  const INITIAL_INDEX = 2; // Start with center card (TRC Companies, index 2 in extended array)
+  const [currentIndex, setCurrentIndex] = useState(INITIAL_INDEX);
   const [isPlaying, setIsPlaying] = useState(true);
   
   const containerRef = useRef(null);
@@ -116,7 +117,7 @@ export default function Benefits() {
     const container = containerRef.current;
     if (container) {
       setTimeout(() => {
-        const card = container.children[currentIndex];
+        const card = container.children[INITIAL_INDEX];
         if (card) {
           const containerCenter = container.offsetWidth / 2;
           const cardCenter = card.offsetLeft + card.offsetWidth / 2;

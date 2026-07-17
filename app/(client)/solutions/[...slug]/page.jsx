@@ -76,13 +76,15 @@ export default function SolutionDetailPage() {
     return () => clearInterval(interval);
   }, [solution.slides]);
 
-  // Reset slide, tab, step, and faq index on category change
-  React.useEffect(() => {
+  // Reset slide, tab, step, and faq index on category change during render phase
+  const [prevSlugStr, setPrevSlugStr] = React.useState(slugStr);
+  if (slugStr !== prevSlugStr) {
+    setPrevSlugStr(slugStr);
     setActiveSlide(0);
     setActiveTab(0);
     setActiveStep(0);
     setOpenFaq(null);
-  }, [slugStr]);
+  }
 
   // Glow colors for category hero backgrounds
   const glowColors = {

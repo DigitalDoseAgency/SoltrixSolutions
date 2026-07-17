@@ -7,6 +7,12 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Mail, Phone, Sparkles, ArrowRight, ShieldCheck, Clock } from "lucide-react";
 
+const announcements = [
+  { text: "Next-Gen AI Workflow Automation is Live", icon: Sparkles, iconColor: "text-amber-400" },
+  { text: "Enterprise IT, HR & Customer Solutions", icon: ShieldCheck, iconColor: "text-orange-400" },
+  { text: "24/7 Dedicated Post Go-Live Support", icon: Clock, iconColor: "text-amber-500" },
+];
+
 export default function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -16,12 +22,6 @@ export default function Header() {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
   const [announcementIndex, setAnnouncementIndex] = useState(0);
-
-  const announcements = [
-    { text: "Next-Gen AI Workflow Automation is Live", icon: Sparkles, iconColor: "text-amber-400" },
-    { text: "Enterprise IT, HR & Customer Solutions", icon: ShieldCheck, iconColor: "text-orange-400" },
-    { text: "24/7 Dedicated Post Go-Live Support", icon: Clock, iconColor: "text-amber-500" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
