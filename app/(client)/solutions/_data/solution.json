@@ -1,0 +1,627 @@
+{
+  "it-workflows": {
+    "title": "IT Workflows",
+    "icon": "Monitor",
+    "tagline": "Proactive engines for high-performance digital operations.",
+    "description": "Modernize legacy IT service management and operations into a single, automated system of record. Replace manual ticketing bottlenecking with smart, 1-click self-service.",
+    "detailedOverview": "IT service desks are often weighed down by legacy databases and disconnected operational processes. We re-engineer IT operational tracks to leverage automated categorization, predictive incident routing, and clean, certified ServiceNow ITSM dashboards that keep user workflows moving.",
+    "features": [
+      {
+        "title": "Predictive Incident Triage",
+        "desc": "Machine learning algorithms that analyze ticket descriptions to route issues to the correct team instantly."
+      },
+      {
+        "title": "Configuration Management Database (CMDB)",
+        "desc": "Build a single, clean system of record with fully verified configuration item dependencies."
+      },
+      {
+        "title": "1-Click Service Catalog",
+        "desc": "Intuitive IT provisioning systems allowing employees to order hardware or request access with ease."
+      }
+    ],
+    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their IT Solution",
+    "stats": [
+      { "label": "Faster Case Resolution", "value": "40%" },
+      { "label": "Security against data breach", "value": "99%" },
+      { "label": "Platform availability", "value": "99.9%" }
+    ],
+    "slides": [
+      {
+        "title": "Modern HR Begins with Connected Employee Workflows",
+        "description": "Switch from reactive to predictive resolution with AI agents. Reduce manual overload while maintaining role-based controls."
+      },
+      {
+        "title": "Accelerate employee onboarding from days to hours",
+        "description": "Automate onboarding workflows with smart AI agents for a seamless employee experience from day one."
+      },
+      {
+        "title": "Go Live in as Little as 8 Weeks with AI-powered Workflows",
+        "description": "Get expert-led, customised rapid deployment AI frameworks to accelerate implementation. Empower your business processes without extensive coding."
+      }
+    ],
+    "sectionThreeHeading": "Discover How Our IT Solutions Can Transform Your Business",
+    "detailedRows": [
+      {
+        "title": "Intelligent Incident Management",
+        "description": "Avoid traditional ticket management. AI agents can automatically tag incidents, summarise conversations, recommend resolutions, and generate knowledge articles from resolved tickets."
+      },
+      {
+        "title": "Unified IT Operations",
+        "description": "Allow us to connect ITSM, IT Operations Management (ITOM), and Configuration Management Database (CMDB) into a single operational platform. Give your IT teams better visibility across hybrid and multi-cloud environments."
+      },
+      {
+        "title": "Smarter Change Management",
+        "description": "We can help you seamlessly combine AI with CMDB relationships. As a result, your teams can analyse historical change data, predict potential risks, identify affected business services, and recommend approval workflows before deployment."
+      },
+      {
+        "title": "Data-Driven Decision Making",
+        "description": "We know how to use ServiceNow capabilities to help you make faster decisions with performance analytics and AI-driven insights. Trackperformance across multiple KPIs such as SLA compliance, incident resolution time, change success rate, service availability, and asset utilisation."
+      }
+    ],
+    "sectionFourHeading": "Let Your IT Run itself While you run the business",
+    "sectionFourSubheading": "Let us help you lead your IT reinvention with powerful ServiceNow IT solutions powered by AI.",
+    "tabs": [
+      {
+        "menuName": "AI Control Tower",
+        "title": "AI Control Tower",
+        "description": "We help you manage and govern all AI models and assets across your enterprise from a central hub without compromising compliance or control."
+      },
+      {
+        "menuName": "IT Service Management",
+        "title": "IT Service Management",
+        "description": "Our consultants can guide you on how to leverage ServiceNow to manage incidents and automate repetitive tasks for simplified and proactive IT service delivery."
+      },
+      {
+        "menuName": "Digital End-User Experience",
+        "title": "Digital End-User Experience",
+        "description": "Proactively remediate hardware and application issues before they impact employees. Reduce support requests and keep your workforce productive from anywhere."
+      },
+      {
+        "menuName": "IT Operations Management",
+        "title": "IT Operations Management",
+        "description": "We build intelligent IT operations that map your estate, detect anomalies, compress alerts and automate resolutions for 24/7 reliability."
+      }
+    ],
+    "logoSectionHeading": "Many Fortune 500® companies",
+    "logoSectionSubheading": "Rely on Soltrix for their IT Solutions",
+    "gradient": "from-blue-500/10 to-indigo-500/10",
+    "steps": [
+      {
+        "label": "Discover",
+        "title": "Understand your business goals",
+        "description": "Understand your business goals, challenges, and existing IT landscape."
+      },
+      {
+        "label": "Analyse",
+        "title": "Map workflows & bottlenecks",
+        "description": "Map workflows, identify bottlenecks, and uncover automation opportunities."
+      },
+      {
+        "label": "Optimise",
+        "title": "Redesign processes best practices",
+        "description": "Redesign processes using ServiceNow best practices for maximum efficiency."
+      },
+      {
+        "label": "Automate",
+        "title": "Implement AI-powered workflows",
+        "description": "Implement AI-powered workflows, integrations, and intelligent process automation."
+      },
+      {
+        "label": "Deploy",
+        "title": "Launch ServiceNow solution",
+        "description": "Launch your ServiceNow solution with minimal disruption and faster time to value."
+      },
+      {
+        "label": "Evolve",
+        "title": "Continuously evolve & support",
+        "description": "Continuously optimise your platform with AI innovations, governance, and ongoing support."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you deliver measurable business outcomes?",
+        "answer": "Every business expects measurable results, and so do we. We've helped clients reduce ticket resolution times by up to 40% through intelligent automation and streamlined workflows. That means your IT teams spend less time firefighting and more time driving innovation across the organisation."
+      },
+      {
+        "question": "Do you have experience working with businesses like ours?",
+        "answer": "Absolutely. We've successfully delivered ServiceNow solutions across banking, healthcare, retail, and manufacturing. Our consultants understand how workflows, compliance needs, and operational challenges might change from one industry to another. That said, we help clients implement solutions that fit their business better than otherwise."
+      },
+      {
+        "question": "How quickly can we start seeing results?",
+        "answer": "You shouldn't have to wait months to realise value. Our proven implementation framework and reusable accelerators can help you go live in just 8–12 weeks. Although this timeframe may vary depending on your product, faster acceleration with minimal disruption to the workflow is guaranteed."
+      },
+      {
+        "question": "How do you ensure the protection of sensitive employee data?",
+        "answer": "Technology only succeeds when people embrace it. That's why we combine intuitive workflow design with hands-on training and change management. Our approach has helped our clients achieve up to 50% faster employee onboarding. Your teams can barely feel the change."
+      },
+      {
+        "question": "Will your ServiceNow solutions grow as our business evolves?",
+        "answer": "Your business won't stand still, and neither should your platform. We've supported 120+ ServiceNow implementations by continuously optimising their workflows and introducing new AI capabilities every quarter. Rest assured, we'll help your ServiceNow environment scale with confidence and deliver long-term value."
+      }
+    ]
+  },
+  "hr-workflows": {
+    "title": "HR Workflows",
+    "icon": "Users",
+    "tagline": "Transform manual HR requests into streamlined digital tracks.",
+    "description": "Transform manual employee service tracks into intuitive, structured, and fast-acting digital workflows. Deliver standard HR requests instantly without administrative delay.",
+    "detailedOverview": "Employee satisfaction relies on transparent, rapid support. By digitizing onboarding, document signatures, benefits elections, and general HR queries, we replace complex paperwork with automated, secure, and user-friendly employee service portals.",
+    "features": [
+      {
+        "title": "Automated Onboarding Tracks",
+        "desc": "Coordinate IT setup, legal clearance, and HR verification tasks simultaneously on day one."
+      },
+      {
+        "title": "Secure Case Management",
+        "desc": "Protected channels for sensitive employee issues, ensuring strict compliance and privacy."
+      },
+      {
+        "title": "HR Knowledge Bases",
+        "desc": "Centralized self-service hubs to resolve standard employee policy questions instantly."
+      }
+    ],
+    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their HR Workflows Solution",
+    "stats": [
+      { "label": "Faster Employee Onboarding", "value": "50%" },
+      { "label": "Reduction in Manual HR Tasks", "value": "60%" },
+      { "label": "Employee Request SLA Compliance", "value": "95%" }
+    ],
+    "slides": [
+      {
+        "title": "Stop Losing Productivity to Slow Employee Onboarding",
+        "description": "Turn weeks of employee onboarding into just a few clicks through intelligent, customised ServiceNow workflows."
+      },
+      {
+        "title": "Let Your HR Team Focus on People, Not Repetitive Requests",
+        "description": "We automate HR workflows so that your team spends less time managing tickets and more time creating meaningful employee experiences."
+      },
+      {
+        "title": "Eliminate HR Bottlenecks Before They Frustrate Employees",
+        "description": "Deliver faster HR services without growing your HR team. Manage everything through one intelligent workflow to eliminate disconnected employee experiences."
+      }
+    ],
+    "sectionThreeHeading": "Discover How Our HR Solutions Improves Employee Experiences",
+    "detailedRows": [
+      {
+        "title": "Unified Experience",
+        "description": "Simplify and streamline the hire-to-retire processes through a standardised approach and with a single, AI-native experience for your global workforce. Automate everything with an omnichannel platform built for scale, trust and efficiency. Show employees they matter."
+      },
+      {
+        "title": "Speed Up Hiring",
+        "description": "Allow us to train your hiring managers to leverage AI to automate mundane tasks, such as candidate outreach and scheduling tasks. Whether it is about training, documents, forms, facilities or equipment ordering, all can be automated."
+      },
+      {
+        "title": "Ramp up Onboarding",
+        "description": "Proactively guide new hires from day one with AI agents that connect people with tasks and resources through a personalised experience. Save over 50 hours of repetitive onboarding tasks per month."
+      },
+      {
+        "title": "Develop Skilled Employees",
+        "description": "Gain visibility into the strengths of your teams, learn about the gaps in their skills, and design personalised changes for their growth—all through an automated application. Empower managers with a single starting place to find insights and take action."
+      }
+    ],
+    "sectionFourHeading": "Automate Your HR Processes To Improve Productivity from Day One",
+    "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
+    "tabs": [
+      {
+        "menuName": "Employee Portal",
+        "title": "Single-Source Employee Service Center",
+        "description": "Simplify employee service delivery with a unified self-service portal for onboarding, benefits elections, policies, and simple HR queries."
+      },
+      {
+        "menuName": "Automated Onboarding",
+        "title": "Accelerate Candidate Onboarding",
+        "description": "Coordinate cross-department tasks dynamically. Set up IT workspace configurations, security clearances, and legal signoffs instantly from day one."
+      },
+      {
+        "menuName": "AI Lifecycle",
+        "title": "Lifecycle Event Automation",
+        "description": "Handle promotions, transitions, relocations, and offboarding workflows automatically, maintaining compliance and transparency across teams."
+      },
+      {
+        "menuName": "Case Resolution",
+        "title": "Protected Case Resolution",
+        "description": "Provide employees with confidential, secure channels to log sensitive HR cases, automating routing while ensuring data privacy."
+      }
+    ],
+    "logoSectionHeading": "Many Fortune 500® companies",
+    "logoSectionSubheading": "Rely on Soltrix for their HR Solutions",
+    "gradient": "from-orange-500/10 to-amber-500/10",
+    "steps": [
+      {
+        "label": "Assess",
+        "title": "Evaluate HR processes",
+        "description": "First, we evaluate your HR processes, employee journeys, and service gaps to identify opportunities for automation and better workplace experiences."
+      },
+      {
+        "label": "Simplify",
+        "title": "Redesign workflows for employee needs",
+        "description": "Our experts redesign workflows around employee needs to eliminate manual approvals, disconnected systems, and repetitive HR tasks."
+      },
+      {
+        "label": "Connect",
+        "title": "Unify HR & IT systems",
+        "description": "We unify your HR, IT, Facilities, Finance, and Security into a single ServiceNow workflow for seamless cross-functional collaboration."
+      },
+      {
+        "label": "Automate",
+        "title": "Implement automated case lifecycle",
+        "description": "Implement AI-powered workflows, employee self-service, intelligent case management, and lifecycle automation to improve speed and consistency."
+      },
+      {
+        "label": "Empower",
+        "title": "Equip teams with training",
+        "description": "Equip your HR teams and employees with intuitive portals, training, and knowledge resources to maximise platform adoption."
+      },
+      {
+        "label": "Improve",
+        "title": "Monitor performance & innovate",
+        "description": "Continuously monitor performance, optimise workflows, and introduce new AI capabilities to keep your HR operations future-ready."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What are ServiceNow HR Workflows?",
+        "answer": "ServiceNow HR Workflows are automated, streamlined processes for every stage of your employee lifecycle. These workflows can embed HR with IT, finance, facilities, and security to accelerate service delivery and improve employee experience."
+      },
+      {
+        "question": "What are AI agents?",
+        "answer": "An AI agent is an autonomous system designed to collect and analyse data to execute tasks based on logical decisions to achieve predefined goals. It can quickly learn from new data to develop complex problem-solving capabilities over time."
+      },
+      {
+        "question": "How do you ensure the protection of sensitive employee data?",
+        "answer": "We always ensure the entire HR workflow has additional layers of security, such as role-based access controls, encryption, audit trails, and compliance frameworks. We also ensure these security features align with your governance policies and are accessible only to authorised users."
+      },
+      {
+        "question": "What is Employee Centre?",
+        "answer": "It is a stream of AI agents working in cohesion to help employees confirm requests and get answers from an LLM they trust. These agents connect AI, data and workflows to run business processes from start to finish."
+      }
+    ]
+  },
+  "customer-workflows": {
+    "title": "Customer Workflows",
+    "icon": "HeartHandshake",
+    "tagline": "Scalable customer operations and increased agent productivity.",
+    "description": "End-to-end customer service workflows that turn complex, disconnected customer requests into structured, transparent solutions.",
+    "detailedOverview": "Customer retention requires fast, transparent support. We bridge customer service channels with backend operations, enabling agents to track root causes directly and resolve incidents with complete cross-team visibility.",
+    "features": [
+      {
+        "title": "Omnichannel Engagement",
+        "desc": "Support customer cases seamlessly across email, portals, chat, and phone channels."
+      },
+      {
+        "title": "Backend Root Cause Sync",
+        "desc": "Link customer support cases directly to engineering and operations tasks for fast fixes."
+      },
+      {
+        "title": "Visual Customer Portals",
+        "desc": "Enable customers to track case status, request services, and view order histories online."
+      }
+    ],
+    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Customer Workflows Solution",
+    "stats": [
+      { "label": "Reduction in Customer Churn", "value": "20%" },
+      { "label": "Faster Case Resolution Time", "value": "33%" },
+      { "label": "Faster Quote-to-Cash Processing", "value": "40%" }
+    ],
+    "slides": [
+      {
+        "title": "Stop Losing Deals to Disconnected Sales and Service Teams",
+        "description": "Unite your sales, service, and field operations on one intelligent ServiceNow workflow so that no customer ever falls through the cracks again."
+      },
+      {
+        "title": "Close Deals Faster. Resolve Issues Quicker. Grow Revenue Sooner.",
+        "description": "Replace scattered spreadsheets and siloed systems with one unified customer workflow built to scale with your business."
+      },
+      {
+        "title": "Turn Frustrated Customers Into Loyal Ones",
+        "description": "We build AI-powered CRM workflows that resolve issues faster, personalise every interaction, and keep customers coming back."
+      }
+    ],
+    "sectionThreeHeading": "Discover How Our CRM Solutions Improves Customer Experience",
+    "detailedRows": [
+      {
+        "title": "Unified Customer View",
+        "description": "Instead of switching tabs or chasing information across disconnected systems, bring sales, service, and field data together into one AI-native workspace. Enable your team to see the full customer story at a glance."
+      },
+      {
+        "title": "Accelerate Sales Cycles",
+        "description": "Let AI agents handle quote generation, order management, and approvals so your sales team spends less time on paperwork and more time closing. Cut quote processing time by up to 40%."
+      },
+      {
+        "title": "Resolve Issues Before They Escalate",
+        "description": "Equip your service teams with AI agents that triage, route, and resolve cases automatically. Customers get faster answers; your agents get freed from repetitive tickets."
+      },
+      {
+        "title": "Empower Field Teams On the Go",
+        "description": "Give field technicians real-time access to schedules, parts, and customer history from any device. Reduce truck rolls, cut travel time, and get the job done right the first time."
+      }
+    ],
+    "sectionFourHeading": "Automate Your CRM Processes To Accelerate Revenue from Day One",
+    "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
+    "tabs": [
+      {
+        "menuName": "Customer Service Management",
+        "title": "Customer Service Management",
+        "description": "We can connect people, data and processes into a unified, self-service system to accelerate self-service, increase agent productivity, and speed up issue resolution."
+      },
+      {
+        "menuName": "Field Service Management",
+        "title": "Field Service Management",
+        "description": "Turn your field operations from reactive to predictive with AI. Empower technicians with asset data, service history and trigger maintenance plans ahead of SLAs."
+      }
+    ],
+    "logoSectionHeading": "Many Fortune 500® companies",
+    "logoSectionSubheading": "Rely on Soltrix for their CRM Solutions",
+    "gradient": "from-emerald-500/10 to-teal-500/10",
+    "steps": [
+      {
+        "label": "Diagnose",
+        "title": "Map customer journey",
+        "description": "We map your entire customer journey, starting from sales handoffs, service escalations, and field dispatches to pinpoint exactly where deals stall and customers get frustrated."
+      },
+      {
+        "label": "Design",
+        "title": "Design CRM workflows",
+        "description": "Our teams design CRM workflows around real customer moments, instead of internal org charts, so every handoff feels seamless from the outside in."
+      },
+      {
+        "label": "Integrate",
+        "title": "Bring onto single backbone",
+        "description": "We bring Sales, Service, Field Operations, and Finance onto one ServiceNow backbone. A single source of truth to save customers from switching multiple apps to check service status."
+      },
+      {
+        "label": "Deploy",
+        "title": "Roll out AI agents",
+        "description": "We roll out AI agents to quote customers, triage cases, and schedule field visits so that resolutions and deals move without waiting on a human queue."
+      },
+      {
+        "label": "Enable",
+        "title": "Train sales & service reps",
+        "description": "We train your sales reps and service agents on the new workspace until it's second nature, because a powerful workflow only pays off if people actually use it."
+      },
+      {
+        "label": "Optimise",
+        "title": "Track post-launch performance",
+        "description": "We track win rates, resolution times, and text signals post-launch, then tune the workflow continuously so performance keeps climbing, not otherwise."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is ServiceNow CRM different from a traditional CRM?",
+        "answer": "Traditional CRMs mostly track customer records. ServiceNow CRM can do more. It can connect sales, service, and field operations into one workflow, so the same platform that logs a customer's issue can also route it, resolve it, and prevent it from recurring."
+      },
+      {
+        "question": "Can ServiceNow CRM integrate with our existing sales and support tools?",
+        "answer": "Yes, we connect your current stack to the ServiceNow platform. You can keep what works and eliminate the manual data re-entry between systems."
+      },
+      {
+        "question": "How long does a typical CRM implementation take?",
+        "answer": "It depends on the complexity of your sales and service processes. However, with our phased rollout approach, you can start seeing automated workflows live in weeks, with continuous refinement afterwards."
+      },
+      {
+        "question": "Will this replace our sales and service teams?",
+        "answer": "No, it removes the busywork so your people can focus on what they're best at. AI agents are meant to handle the repetitive, rules-based work while your team handles the judgment calls."
+      }
+    ]
+  },
+  "automation/app-engine": {
+    "title": "Automation App Engine",
+    "icon": "Monitor",
+    "tagline": "Proactive engines for high-performance digital operations.",
+    "description": "Modernize legacy IT service management and operations into a single, automated system of record. Replace manual ticketing bottlenecking with smart, 1-click self-service.",
+    "detailedOverview": "IT service desks are often weighed down by legacy databases and disconnected operational processes. We re-engineer IT operational tracks to leverage automated categorization, predictive incident routing, and clean, certified ServiceNow ITSM dashboards that keep user workflows moving.",
+    "features": [
+      {
+        "title": "Predictive Incident Triage",
+        "desc": "Machine learning algorithms that analyze ticket descriptions to route issues to the correct team instantly."
+      },
+      {
+        "title": "Configuration Management Database (CMDB)",
+        "desc": "Build a single, clean system of record with fully verified configuration item dependencies."
+      },
+      {
+        "title": "1-Click Service Catalog",
+        "desc": "Intuitive IT provisioning systems allowing employees to order hardware or request access with ease."
+      }
+    ],
+    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Automation",
+    "stats": [
+      { "label": "Faster App Development & Onboarding", "value": "2X" },
+      { "label": "Less Time Spent on Manual Processes", "value": "22%" },
+      { "label": "Portal Self-Service Adoption Rate", "value": "90%" }
+    ],
+    "slides": [
+      {
+        "title": "Your Best Idea Shouldn't Take Six Months to Become an App",
+        "description": "We turn business requirements into intuitive apps in days, built by AI agents that reason, plan, and act alongside your team."
+      },
+      {
+        "title": "One Portal. Every App. Zero Guesswork.",
+        "description": "Employees get one place to find what they need, request what they want, and get answers instantly without tickets, tab-switching, or waiting."
+      },
+      {
+        "title": "The Fastest Path From \"We Need This\" to \"It's Live\"",
+        "description": "Soltrix combines low-code app development with intuitive self-service portals, so your ideas move from whiteboard to workflow without the usual drag."
+      }
+    ],
+    "sectionThreeHeading": "Discover How Our Automation Solutions Power Your Business From Build to Delivery",
+    "detailedRows": [
+      {
+        "title": "Build Apps Without the Backlog",
+        "description": "Skip months of dev hassle. Design, build, and deploy custom applications using low-code tools that even non-coders can use. Solve business problems by the people who understand them best."
+      },
+      {
+        "title": "Let AI Do the Heavy Lifting",
+        "description": "Embed AI agents directly into your apps to reason through requests, plan next steps, and take action automatically. Turn static forms into apps that actually work for you."
+      },
+      {
+        "title": "Empower Citizen Developers",
+        "description": "Avoid a bottlenecked IT queue. Give non-technical teams the tools to build their own solutions safely, with governance built in from day one."
+      },
+      {
+        "title": "Govern With Confidence",
+        "description": "Set guardrails across every app your teams build, so innovation scales without sacrificing security, compliance, or control."
+      }
+    ],
+    "sectionFourHeading": "Leverage AI Automation To Cut Development Cycle by Half ",
+    "sectionFourSubheading": "Let us help you simplify the way applications are built and delivered with modern ServiceNow solutions. It’s time to turn manual development into intelligent, governed automation.",
+    "tabs": [
+      {
+        "menuName": "Integration Hub",
+        "title": "Integration Hub",
+        "description": "We connect your existing enterprise apps to ServiceNow using prebuilt spokes, and if the connection doesn't exist yet, we build it using AI-powered spoke generation. No app gets left behind."
+      },
+      {
+        "menuName": "Workflow Data Fabric",
+        "title": "Workflow Data Fabric",
+        "description": "We unify your data wherever it lives. Every app and AI agent you build works with accurate, real-time information instead of stale exports and manual lookups."
+      },
+      {
+        "menuName": "Now Assist for Creator",
+        "title": "Now Assist for Creator",
+        "description": "We empower your citizen developers with AI-powered tools, so even non-technical teams can prototype and launch working applications with confidence."
+      },
+      {
+        "menuName": "App Engine Management Center",
+        "title": "App Engine Management Center",
+        "description": "We set governance guardrails across every app in your portfolio. It helps you track usage, manage risk, and keep your automation audit-ready as it scales."
+      }
+    ],
+    "logoSectionHeading": "Many Fortune 500® companies",
+    "logoSectionSubheading": "Rely on Soltrix for their IT Solutions",
+    "gradient": "from-blue-500/10 to-indigo-500/10",
+    "steps": [
+      {
+        "label": "Discover",
+        "title": "Understand process slowdowns",
+        "description": "We sit down with your business teams to understand which manual processes, disconnected tools, and app requests are slowing you down the most."
+      },
+      {
+        "label": "Prototype",
+        "title": "Build working prototypes fast",
+        "description": "Our team builds working prototypes fast using low-code tools, so you can see and test the solution before committing months to development."
+      },
+      {
+        "label": "Build",
+        "title": "Develop portals & apps",
+        "description": "We develop your application or portal using AI-assisted tools that accelerate coding, testing, and configuration without cutting corners on quality."
+      },
+      {
+        "label": "Secure",
+        "title": "Embed access governance",
+        "description": "We embed governance and access controls into every app and portal from day one, so scale never comes at the cost of security."
+      },
+      {
+        "label": "Launch",
+        "title": "Deploy with rollout focus",
+        "description": "We deploy your solution to production with a rollout plan focused on adoption rather than a technical go-live."
+      },
+      {
+        "label": "Support",
+        "title": "Monitor and extend solutions",
+        "description": "We stay engaged post-launch, monitoring performance and helping your teams extend the app or portal as new needs emerge."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What's the difference between App Engine and a traditional custom-built app?",
+        "answer": "Traditional, custom-built apps depend on professional developers and take months of coding. App Engine, a ServiceNow solution, offers low-code tools and embedded AI agents that even naive developers can use to build governed, working applications in days."
+      },
+      {
+        "question": "Do we need coding experience to manage App Engine?",
+        "answer": "Not necessarily. App Engine offers low-code, drag-and-drop tools that non-technical teams can easily play around with to build functional apps for their own departments. Pre-configured governance controls ensure nothing goes live without proper oversight."
+      },
+      {
+        "question": "Can the Service Portal be customised to match our company's branding and structure?",
+        "answer": "Yes, the portal's modular design lets us configure layout, departments, and access rules to match your organisational structure and align the interface with the required branding."
+      },
+      {
+        "question": "What happens if our app needs to change after launch?",
+        "answer": "As everything is built on low-code foundations, we can iterate and extend your app or portal quickly with additional features or customised workflows without a full rebuild."
+      }
+    ]
+  },
+  "automation/service-portal": {
+    "title": "Automation: Service Portal",
+    "icon": "Layers",
+    "tagline": "Consumer-grade interfaces customized to your brand.",
+    "description": "Sleek, responsive service portal widgets that match modern consumer aesthetics, drastically increasing end-user platform adoption.",
+    "detailedOverview": "Enterprise tools do not have to look outdated. We design and build modern, responsive Service Portals utilizing custom HTML, CSS, and AngularJS widgets, transforming rigid interfaces into slick portals that employees actually enjoy using.",
+    "features": [
+      {
+        "title": "Custom Widget Development",
+        "desc": "Interactive visual widgets designed to streamline ordering, approvals, and incident logging."
+      },
+      {
+        "title": "Mobile-First Design",
+        "desc": "Fully responsive interfaces optimized for seamless operation on tablets and mobile screens."
+      },
+      {
+        "title": "Advanced Brand Integration",
+        "desc": "Custom layouts and styles that match your company's design system and logo specifications."
+      }
+    ],
+    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Service Portal Solution",
+    "stats": [
+      { "label": "User Adoption Rate Boost", "value": "+85%" },
+      { "label": "IT Ordering Steps Cut", "value": "60%" },
+      { "label": "Mobile Accessibility", "value": "105%" }
+    ],
+    "sectionThreeHeading": "Discover How Our Service Portal Improves User Experience",
+    "sectionFourHeading": "Deliver Modern Employee Service Portals",
+    "sectionFourSubheading": "Transform rigid enterprise interfaces into consumer-grade portals that your employees actually enjoy using.",
+    "logoSectionHeading": "Many Fortune 500® companies",
+    "logoSectionSubheading": "Rely on Soltrix for Service Portal Solutions",
+    "gradient": "from-rose-500/10 to-orange-500/10",
+    "steps": [
+      {
+        "label": "Audit",
+        "title": "Evaluate user feedback",
+        "description": "Audit current service portal performance, bounce rates, and navigation pain points."
+      },
+      {
+        "label": "UX Design",
+        "title": "Draft mockup structures",
+        "description": "Design clean mockup interfaces and widget structures optimized for employee journeys."
+      },
+      {
+        "label": "Develop",
+        "title": "Build custom widgets",
+        "description": "Build fast-loading custom components using HTML, CSS, and modern portal widgets."
+      },
+      {
+        "label": "Connect",
+        "title": "Automate form processing",
+        "description": "Connect catalog forms to back-end automated approvals and routing queues."
+      },
+      {
+        "label": "User Test",
+        "title": "Verify form validations",
+        "description": "Verify pilot form validations and accessibility options for testing teams."
+      },
+      {
+        "label": "Launch",
+        "title": "Deploy portals wide",
+        "description": "Go live across the enterprise and refine configurations based on search analytics."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a ServiceNow Service Portal?",
+        "answer": "A Service Portal is an intuitive, mobile-responsive interface that gives users unified self-service access to catalog orders, request logging, and resource knowledge bases."
+      },
+      {
+        "question": "Can we brand the Service Portal to match our company design?",
+        "answer": "Absolutely. We customize CSS colors, typography, logos, layouts, and menus to ensure your service portal reflects your corporate branding seamlessly."
+      },
+      {
+        "question": "How does a modern service portal improve user experience?",
+        "answer": "By consolidating all services (IT, HR, Facilities) into one single search bar and catalog, users get faster answers, reducing ticket desks workloads by up to 35%."
+      },
+      {
+        "question": "Is the Service Portal accessible on mobile devices?",
+        "answer": "Yes, it is fully responsive and optimized for all screen sizes, letting remote teams check service requests and asset details on the go."
+      }
+    ]
+  }
+}
