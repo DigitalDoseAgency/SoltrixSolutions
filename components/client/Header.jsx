@@ -5,7 +5,12 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Mail, Phone, Sparkles, ArrowRight, ShieldCheck, Clock } from "lucide-react";
+import {
+  ChevronDown, Mail, Phone, Sparkles, ArrowRight, ShieldCheck, Clock,
+  Briefcase, Cpu, Headphones, Bot, RefreshCw,
+  Terminal, Users, MessageSquare, Layers,
+  Coins, Landmark, HeartPulse, GraduationCap, Factory, Flame
+} from "lucide-react";
 
 const announcements = [
   { text: "Next-Gen AI Workflow Automation is Live", icon: Sparkles, iconColor: "text-amber-400" },
@@ -45,11 +50,36 @@ export default function Header() {
       href: "/services",
       id: "services",
       submenu: [
-        { name: "Consulting & Strategy", href: "/services/consulting-strategy" },
-        { name: "Implementation & Integration", href: "/services/implementation-integration" },
-        { name: "Post go-live Support", href: "/services/post-go-live-support" },
-        { name: "AI Workflow Automation", href: "/services/ai-workflow-automation" },
-        { name: "Rework", href: "/services/rework" }
+        { 
+          name: "Consulting & Strategy", 
+          href: "/services/consulting-strategy",
+          desc: "Tailored IT roadmap design and ServiceNow advisory services.",
+          icon: Briefcase 
+        },
+        { 
+          name: "Implementation & Integration", 
+          href: "/services/implementation-integration",
+          desc: "Seamless enterprise deployment and integration with existing tools.",
+          icon: Cpu 
+        },
+        { 
+          name: "Post go-live Support", 
+          href: "/services/post-go-live-support",
+          desc: "24/7 dedicated system administration, support, and optimization.",
+          icon: Headphones 
+        },
+        { 
+          name: "AI Workflow Automation", 
+          href: "/services/ai-workflow-automation",
+          desc: "Intelligent automation using AI Agents and predictive workflows.",
+          icon: Bot 
+        },
+        { 
+          name: "Rework", 
+          href: "/services/rework",
+          desc: "Revitalize and upgrade legacy ServiceNow configurations.",
+          icon: RefreshCw 
+        }
       ]
     },
     {
@@ -57,15 +87,29 @@ export default function Header() {
       href: "/solutions",
       id: "solutions",
       submenu: [
-        { name: "IT Workflows", href: "/solutions/it-workflows" },
-        { name: "HR Workflows", href: "/solutions/hr-workflows" },
-        { name: "Customer Workflows", href: "/solutions/customer-workflows" },
-        {
-          name: "Automation",
-          items: [
-            { name: "App Engine", href: "/solutions/automation/app-engine" },
-            { name: "Service Portal", href: "/solutions/automation/service-portal" }
-          ]
+        { 
+          name: "IT Workflows", 
+          href: "/solutions/it-workflows",
+          desc: "Streamline operations with modern ITSM, ITOM, and SPM.",
+          icon: Terminal 
+        },
+        { 
+          name: "HR Workflows", 
+          href: "/solutions/hr-workflows",
+          desc: "Optimize employee lifecycle management and self-service portals.",
+          icon: Users 
+        },
+        { 
+          name: "Customer Workflows", 
+          href: "/solutions/customer-workflows",
+          desc: "Enhance support delivery with unified CSM and case tracking.",
+          icon: MessageSquare 
+        },
+        { 
+          name: "Automation", 
+          href: "/solutions/automation", 
+          desc: "Design elegant employee & customer interfaces.", 
+          icon: Layers 
         }
       ]
     },
@@ -74,17 +118,47 @@ export default function Header() {
       href: "/industries",
       id: "industries",
       submenu: [
-        { name: "Financial Services & Insurance", href: "/industries/financial-services-insurance" },
-        { name: "Public Sector", href: "/industries/public-sector" },
-        { name: "Healthcare", href: "/industries/healthcare" },
-        { name: "Higher Education", href: "/industries/higher-education" },
-        { name: "Manufacturing", href: "/industries/manufacturing" },
-        { name: "Energy & Utilities", href: "/industries/energy-utilities" }
+        { 
+          name: "Financial Services", 
+          href: "/industries/financial-services-insurance",
+          desc: "Secure operations and automated compliance processes.",
+          icon: Coins 
+        },
+        { 
+          name: "Public Sector", 
+          href: "/industries/public-sector",
+          desc: "Modern citizen services and cross-agency workflows.",
+          icon: Landmark 
+        },
+        { 
+          name: "Healthcare", 
+          href: "/industries/healthcare",
+          desc: "HIPAA-aligned service delivery and medical asset management.",
+          icon: HeartPulse 
+        },
+        { 
+          name: "Higher Education", 
+          href: "/industries/higher-education",
+          desc: "Frictionless student administration and registrar requests.",
+          icon: GraduationCap 
+        },
+        { 
+          name: "Manufacturing", 
+          href: "/industries/manufacturing",
+          desc: "Supply chain orchestration and shop floor IT/OT support.",
+          icon: Factory 
+        },
+        { 
+          name: "Energy & Utilities", 
+          href: "/industries/energy-utilities",
+          desc: "Field service dispatch, utility grids, and compliance.",
+          icon: Flame 
+        }
       ]
     },
     
     { name: "Blog", href: "/blog" },
-    { name: "Carrier", href: "/carrier" },
+    { name: "Career", href: "/career" },
   ];
 
   // Staggered container for nav links
@@ -211,9 +285,9 @@ export default function Header() {
               {/* Free Consultation CTA (Emerald Accent) */}
               <Link
                 href="/contact"
-                className="group flex items-center gap-1 bg-emerald-950 hover:bg-emerald-900 text-white font-bold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg shadow-emerald-950/10 hover:shadow-emerald-950/20 transition-all duration-300"
+                className="group flex items-center gap-1 bg-emerald-950 hover:bg-emerald-900 text-white font-bold  uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg shadow-emerald-950/10 hover:shadow-emerald-950/20 transition-all duration-300"
               >
-                <span>Consultation</span>
+                <span>connect </span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
@@ -282,7 +356,7 @@ export default function Header() {
                         {isActive && (
                           <motion.span
                             layoutId="activeNav"
-                            className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
+                            className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]"
                             transition={{
                               type: "spring",
                               stiffness: 380,
@@ -307,7 +381,7 @@ export default function Header() {
                         {isActive && (
                           <motion.span
                             layoutId="activeNav"
-                            className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
+                            className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]"
                             transition={{
                               type: "spring",
                               stiffness: 380,
@@ -317,54 +391,122 @@ export default function Header() {
                         )}
                       </Link>
                     )}
-                    
-                    <AnimatePresence>
+                                       <AnimatePresence>
                       {isOpen && (
-                        <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-56 z-50">
-                          <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-955/95 p-2 shadow-xl backdrop-blur-md"
-                          >
-                            <div className="flex flex-col gap-0.5">
-                              {link.submenu.map((subItem) => {
-                                if (subItem.items) {
+                        <motion.div
+                          key={link.id}
+                          initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                          className={`absolute left-1/2 top-full pt-3 z-50 rounded-[28px] border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/10 dark:shadow-black/40 overflow-hidden ${
+                            link.id === "services" ? "-translate-x-[40%] w-[640px]" :
+                            link.id === "solutions" ? "-translate-x-[60%] w-[680px]" :
+                            "-translate-x-[75%] w-[720px]"
+                          }`}
+                        >
+                          {/* SERVICES DROPDOWN */}
+                          {link.id === "services" && (
+                            <div className="w-full p-6">
+                              <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
+                                Our Core Capabilities
+                              </span>
+                              <div className="grid grid-cols-2 gap-4">
+                                {link.submenu.map((subItem) => {
+                                  const Icon = subItem.icon;
                                   return (
-                                    <div key={subItem.name} className="flex flex-col mt-1.5 first:mt-0">
-                                      <span className="px-3.5 py-2  font-semibold text-zinc-700 dark:text-zinc-300 select-none">
-                                        {subItem.name}
-                                      </span>
-                                      <div className="flex flex-col pl-2 border-l border-zinc-100 dark:border-zinc-800/80 ml-3.5 gap-0.5">
-                                        {subItem.items.map((nestedItem) => (
-                                          <Link
-                                            key={nestedItem.name}
-                                            href={nestedItem.href}
-                                            onClick={() => setActiveDropdown(null)}
-                                            className="block w-full text-left rounded-lg px-3 py-1.5  font-semibold text-zinc-650 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 hover:text-orange-500 dark:hover:text-orange-400 transition-colors"
-                                          >
-                                            {nestedItem.name}
-                                          </Link>
-                                        ))}
+                                    <Link
+                                      key={subItem.name}
+                                      href={subItem.href}
+                                      onClick={() => setActiveDropdown(null)}
+                                      className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
+                                    >
+                                      <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                        <Icon className="h-5 w-5" />
                                       </div>
-                                    </div>
+                                      <div className="flex flex-col">
+                                        <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                                          {subItem.name}
+                                        </span>
+                                        <span className=" text-zinc-550 dark:text-zinc-400 leading-normal mt-0.5">
+                                          {subItem.desc}
+                                        </span>
+                                      </div>
+                                    </Link>
                                   );
-                                }
-                                return (
-                                  <Link
-                                    key={subItem.name}
-                                    href={subItem.href}
-                                    onClick={() => setActiveDropdown(null)}
-                                    className="block w-full text-left rounded-xl px-3.5 py-2  font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 hover:text-orange-500 dark:hover:text-orange-400 transition-colors"
-                                  >
-                                    {subItem.name}
-                                  </Link>
-                                );
-                              })}
+                                })}
+                              </div>
                             </div>
-                          </motion.div>
-                        </div>
+                          )}
+
+                          {/* SOLUTIONS DROPDOWN */}
+                          {link.id === "solutions" && (
+                            <div className="w-full p-6">
+                              <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
+                                Enterprise Solutions
+                              </span>
+                              <div className="grid grid-cols-2 gap-4">
+                                {link.submenu.map((subItem) => {
+                                  const Icon = subItem.icon;
+                                  return (
+                                    <Link
+                                      key={subItem.name}
+                                      href={subItem.href}
+                                      onClick={() => setActiveDropdown(null)}
+                                      className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
+                                    >
+                                      <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                        <Icon className="h-5 w-5" />
+                                      </div>
+                                      <div className="flex flex-col">
+                                        <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                                          {subItem.name}
+                                        </span>
+                                        <span className=" text-zinc-550 dark:text-zinc-400 leading-normal mt-0.5">
+                                          {subItem.desc}
+                                        </span>
+                                      </div>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* INDUSTRIES DROPDOWN */}
+                          {link.id === "industries" && (
+                            <div className="w-full p-6">
+                              <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
+                                Tailored Solutions By Industry
+                              </span>
+                              <div className="grid grid-cols-2 gap-4">
+                                {link.submenu.map((subItem) => {
+                                  const Icon = subItem.icon;
+                                  return (
+                                    <Link
+                                      key={subItem.name}
+                                      href={subItem.href}
+                                      onClick={() => setActiveDropdown(null)}
+                                      className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
+                                    >
+                                      <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                        <Icon className="h-5 w-5" />
+                                      </div>
+                                      <div className="flex flex-col">
+                                        <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                                          {subItem.name}
+                                        </span>
+                                        <span className=" text-zinc-555 dark:text-zinc-400 leading-normal mt-0.5">
+                                          {subItem.desc}
+                                        </span>
+                                      </div>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+                        </motion.div>
                       )}
                     </AnimatePresence>
                   </motion.div>
@@ -388,7 +530,7 @@ export default function Header() {
                     {isActive && (
                       <motion.span
                         layoutId="activeNav"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400"
+                        className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]"
                         transition={{
                           type: "spring",
                           stiffness: 380,
@@ -531,35 +673,8 @@ export default function Header() {
                               </Link>
                             )}
                             {link.submenu.map((subItem) => {
-                              if (subItem.items) {
-                                return (
-                                  <div key={subItem.name} className="flex flex-col pl-3 pt-1">
-                                    <span className="px-3 py-1.5  font-semibold text-zinc-600 dark:text-zinc-450 select-none">
-                                      {subItem.name}
-                                    </span>
-                                    <div className="flex flex-col pl-3 space-y-1 border-l border-zinc-100 dark:border-zinc-800 ml-3">
-                                      {subItem.items.map((nestedItem) => (
-                                        <Link
-                                          key={nestedItem.name}
-                                          href={nestedItem.href}
-                                          onClick={() => {
-                                            setIsOpen(false);
-                                            setSubmenuOpen && setSubmenuOpen(false);
-                                          }}
-                                          className={`block rounded-md px-3 py-1  font-semibold transition-colors ${
-                                            pathname === nestedItem.href
-                                              ? "text-orange-600 dark:text-orange-400"
-                                              : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-300"
-                                          }`}
-                                        >
-                                          {nestedItem.name}
-                                        </Link>
-                                      ))}
-                                    </div>
-                                  </div>
-                                );
-                              }
                               const isSubActive = pathname === subItem.href;
+                              const SubIcon = subItem.icon;
                               return (
                                 <Link
                                   key={subItem.name}
@@ -568,13 +683,14 @@ export default function Header() {
                                     setIsOpen(false);
                                     setSubmenuOpen && setSubmenuOpen(false);
                                   }}
-                                  className={`block rounded-md px-3 py-1.5  font-semibold transition-colors ${
+                                  className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-300 ${
                                     isSubActive
-                                      ? "text-orange-600 dark:text-orange-400"
-                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-300"
+                                      ? "text-orange-600 dark:text-orange-400 bg-orange-50/50 dark:bg-orange-950/20"
+                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50/60 dark:hover:bg-zinc-900/20"
                                   }`}
                                 >
-                                  {subItem.name}
+                                  {SubIcon && <SubIcon className="h-4.5 w-4.5 text-orange-500 dark:text-orange-450" />}
+                                  <span>{subItem.name}</span>
                                 </Link>
                               );
                             })}
@@ -602,9 +718,16 @@ export default function Header() {
                 );
               })}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
-  );
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Unique & aggressive neon glowing bottom divider line */}
+        <div 
+          className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-orange-500/80 to-transparent transition-all duration-500 ${
+            isHeroTransparent ? "opacity-0 scale-x-90" : "opacity-100 scale-x-100"
+          }`} 
+        />
+      </motion.header>
+    );
 }

@@ -22,7 +22,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
         <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-3 z-10">
           <div className="flex items-center gap-2">
             <div className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Live Diagnostics</span>
+            <span className=" font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Live Diagnostics</span>
           </div>
           <div className="h-4 w-12 rounded bg-zinc-100 dark:bg-zinc-800" />
         </div>
@@ -77,7 +77,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
         <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-3 z-10">
           <div className="flex items-center gap-2">
             <div className="h-2.5 w-2.5 rounded-full bg-orange-500" />
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Workflow Engine</span>
+            <span className=" font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Workflow Engine</span>
           </div>
         </div>
         
@@ -129,7 +129,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
         <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-3 z-10">
           <div className="flex items-center gap-2">
             <div className="h-2.5 w-2.5 rounded-full bg-indigo-500" />
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Configuration Matrix</span>
+            <span className=" font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Configuration Matrix</span>
           </div>
         </div>
 
@@ -172,7 +172,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
       <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-3 z-10">
         <div className="flex items-center gap-2">
           <div className="h-2.5 w-2.5 rounded-full bg-purple-500" />
-          <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Self-Service Portal</span>
+          <span className=" font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Self-Service Portal</span>
         </div>
       </div>
 

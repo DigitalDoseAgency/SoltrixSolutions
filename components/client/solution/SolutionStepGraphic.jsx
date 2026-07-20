@@ -86,7 +86,7 @@ export const SolutionStepGraphic = ({ index, category }) => {
           )}
           {index === 5 && (
             <div className="relative flex flex-col items-center justify-center w-full h-full gap-2">
-              <div className="h-10 w-20 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-xs font-bold text-white shadow-md relative">
+              <div className="h-10 w-20 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center  font-bold text-white shadow-md relative">
                 <Activity className="h-4 w-4 text-indigo-500 mr-1 animate-pulse" />
                 <span>99.9%</span>
               </div>

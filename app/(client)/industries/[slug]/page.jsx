@@ -300,7 +300,7 @@ export default function IndustryDetailPage() {
                     <span className="text-2xl sm:text-3xl font-black text-orange-600 dark:text-orange-400 tracking-tight transition-transform duration-200 group-hover:scale-105">
                       {stat.value}
                     </span>
-                    <span className="text-[10px] sm: uppercase tracking-wider font-extrabold text-zinc-400 dark:text-zinc-550 mt-1">
+                    <span className=" sm: uppercase tracking-wider font-extrabold text-zinc-400 dark:text-zinc-550 mt-1">
                       {stat.label}
                     </span>
                   </div>

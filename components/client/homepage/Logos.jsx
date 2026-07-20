@@ -26,7 +26,7 @@ export default function Logos() {
   ];
 
   return (
-    <section className="py-12 overflow-hidden bg-zinc-50 dark:bg-zinc-950 transition-colors duration-300">
+    <section className="py-12 lg:py-20 overflow-hidden bg-zinc-50 dark:bg-zinc-950 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 mb-8">
         {/* Section Header */}
         <div className="relative flex flex-col items-center justify-center text-center select-none">
@@ -55,7 +55,7 @@ export default function Logos() {
           {logos.map((logo, index) => (
             <div
               key={`logo-1-${index}`}
-              className="flex-shrink-0 relative h-14 md:h-16 w-32 md:w-36 transition-all duration-300 hover:scale-105 group cursor-pointer"
+              className="flex-shrink-0 relative h-20 md:h-32 w-32 md:w-36 transition-all duration-300 hover:scale-105 group cursor-pointer"
             >
               <Image
                 src={logo.src}

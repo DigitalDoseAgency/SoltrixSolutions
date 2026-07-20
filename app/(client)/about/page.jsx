@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Sparkles, 
@@ -13,7 +14,6 @@ import {
   BookOpen, 
   UserCheck, 
   CheckCircle, 
-  Mail,
   GitBranch,
   Layers,
   Database
@@ -92,7 +92,8 @@ export default function AboutPage() {
       initials: "RN",
       image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=256&h=256&q=80",
       color: "from-orange-500 to-amber-500",
-      socials: { linkedin: "#", twitter: "#" }
+      socials: { linkedin: "#", twitter: "#" },
+      bio: "Experienced executive leading Soltrix strategic direction and client relationship success across enterprises."
     },
     {
       name: "Kalyan Pamula",
@@ -100,7 +101,8 @@ export default function AboutPage() {
       initials: "KP",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80",
       color: "from-blue-500 to-indigo-500",
-      socials: { linkedin: "#", twitter: "#" }
+      socials: { linkedin: "#", twitter: "#" },
+      bio: "Full-stack engineer crafting high-performance, automated solutions with precision and scalable code."
     },
     {
       name: "Dr. Mohan Venkataramana",
@@ -108,7 +110,8 @@ export default function AboutPage() {
       initials: "MV",
       image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&h=256&q=80",
       color: "from-purple-500 to-pink-500",
-      socials: { linkedin: "#", twitter: "#" }
+      socials: { linkedin: "#", twitter: "#" },
+      bio: "Architecting complex technical ecosystems and guiding long-term digital transformation strategies."
     },
     {
       name: "Gary Dockham",
@@ -116,7 +119,8 @@ export default function AboutPage() {
       initials: "GD",
       image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&h=256&q=80",
       color: "from-teal-500 to-emerald-500",
-      socials: { linkedin: "#", twitter: "#" }
+      socials: { linkedin: "#", twitter: "#" },
+      bio: "Driving business growth and alignment through strategic partnerships and enterprise relationship development."
     },
     {
       name: "Waleed Salha",
@@ -124,7 +128,8 @@ export default function AboutPage() {
       initials: "WS",
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80",
       color: "from-rose-500 to-orange-500",
-      socials: { linkedin: "#", twitter: "#" }
+      socials: { linkedin: "#", twitter: "#" },
+      bio: "Designing intelligent portfolio management frameworks that align operations with business goals."
     },
     {
       name: "Cesar Camacho",
@@ -132,7 +137,8 @@ export default function AboutPage() {
       initials: "CC",
       image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=256&h=256&q=80",
       color: "from-cyan-500 to-blue-500",
-      socials: { linkedin: "#", twitter: "#" }
+      socials: { linkedin: "#", twitter: "#" },
+      bio: "Fostering client success by aligning Soltrix capabilities with unique enterprise operational needs."
     }
   ];
 
@@ -381,14 +387,14 @@ export default function AboutPage() {
       </section>
 
       {/* 3. OUR MISSION */}
-      <section className="py-18 bg-zinc-50 dark:bg-zinc-950/20 ">
+      <section className="py-18 bg-black border-y border-zinc-900">
         <div className="mx-auto px-6 lg:px-12">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-lg font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest block mb-2">
+            <span className="text-lg font-bold text-orange-500 uppercase tracking-widest block mb-2">
               Our Mission
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
              What We Stand For
             </h2>
           </div>
@@ -404,23 +410,23 @@ export default function AboutPage() {
               <motion.div
                 key={idx}
                 variants={fadeInUp}
-                className="group relative pt-8 border-t border-zinc-200/80 dark:border-zinc-800 hover:border-orange-500 dark:hover:border-orange-500/80 transition-colors duration-300"
+                className="group relative pt-8 border-t border-zinc-800 hover:border-orange-500 transition-colors duration-300"
               >
                 {/* Large indicator number in background */}
-                <div className="absolute right-0 top-4 text-6xl font-black text-zinc-150/40 dark:text-zinc-900/20 select-none group-hover:text-orange-500/10 transition-colors duration-300">
+                <div className="absolute right-0 top-4 text-6xl font-black text-zinc-800/60 select-none group-hover:text-orange-500/10 transition-colors duration-300">
                   0{idx + 1}
                 </div>
 
                 <div className="flex items-center gap-3.5 mb-4">
-                  <div className={`h-10 w-10 rounded-xl bg-gradient-to-tr ${card.gradient} flex items-center justify-center border border-zinc-100/50 dark:border-zinc-800/50 group-hover:scale-105 transition-transform duration-300 text-zinc-700 dark:text-zinc-300`}>
+                  <div className={`h-10 w-10 rounded-xl bg-gradient-to-tr ${card.gradient} flex items-center justify-center border border-zinc-700/50 group-hover:scale-105 transition-transform duration-300 text-zinc-200`}>
                     {card.icon}
                   </div>
-                  <h3 className="text-2xl font-bold text-zinc-900 dark:text-white group-hover:text-orange-500 transition-colors duration-250">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-orange-500 transition-colors duration-250">
                     {card.title}
                   </h3>
                 </div>
                 
-                <p className="text-lg text-zinc-650 dark:text-zinc-400  sm:text-base leading-relaxed font-medium px-4">
+                <p className="text-lg text-zinc-400 sm:text-base leading-relaxed font-medium px-4">
                   {card.description}
                 </p>
               </motion.div>
@@ -577,19 +583,14 @@ export default function AboutPage() {
       </section>
 
       {/* 5. MEET OUR EXPERTS */}
-      <section className="py-18 bg-white dark:bg-zinc-950 ">
+      <section className="py-18 bg-white dark:bg-zinc-950">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-20">
-            <span className="text-base font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest block mb-4">
-              Meet Our Experts
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-4">
-              Our Leadership & Tech Team
+          <div className="mb-16 text-left">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              <span className="text-orange-500">Our</span> Team
             </h2>
-            <p className="text-zinc-650 dark:text-zinc-400  sm:text-base font-medium">
-              Our talented team combines strategic design and robust development to bring your unique vision to life.
-            </p>
+            <div className="w-32 h-1 bg-orange-500 mt-4" />
           </div>
 
           {/* Profile grid - Redesigned as cardless team listings */}
@@ -606,49 +607,37 @@ export default function AboutPage() {
                 variants={fadeInUp}
                 className="group flex flex-col items-center text-center relative"
               >
-                {/* Avatar wrapper - modern squircle with hover outline & zoom */}
-                <div className="relative h-44 w-44 rounded-[36px] overflow-hidden bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 group-hover:border-orange-500 shadow-md group-hover:shadow-xl transition-all duration-500">
-                  {member.image ? (
-                    <img 
-                      src={member.image} 
-                      alt={member.name}
-                      className="h-full w-full object-cover group-hover:scale-108 transition-transform duration-500 select-none pointer-events-none"
-                    />
-                  ) : (
-                    <div className={`h-full w-full bg-gradient-to-tr ${member.color} flex items-center justify-center text-white text-3xl font-black tracking-tight`}>
-                      {member.initials}
-                    </div>
-                  )}
-                  {/* Subtle vignette hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                {/* Square grayscale avatar wrapper with solid orange bar */}
+                <div className="w-full max-w-[280px] aspect-square relative bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-md overflow-hidden flex flex-col justify-between">
+                  <div className="flex-1 overflow-hidden relative">
+                    {member.image ? (
+                      <Image 
+                        src={member.image} 
+                        alt={member.name}
+                        fill
+                        className="object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 select-none pointer-events-none"
+                        sizes="280px"
+                      />
+                    ) : (
+                      <div className={`h-full w-full bg-gradient-to-tr ${member.color} flex items-center justify-center text-white text-3xl font-black tracking-tight`}>
+                        {member.initials}
+                      </div>
+                    )}
+                  </div>
+                  {/* Solid orange bar directly under the image */}
+                  <div className="w-full h-2 bg-orange-500 shrink-0" />
                 </div>
                 
-                <h3 className="mt-6 text-xl font-bold text-zinc-900 dark:text-white group-hover:text-orange-500 transition-colors duration-250">
+                <h3 className="mt-6 text-2xl font-bold text-zinc-900 dark:text-white transition-colors duration-250">
                   {member.name}
                 </h3>
-                <p className=" uppercase tracking-wider font-extrabold text-zinc-400 dark:text-zinc-550 mt-1.5">
+                <p className="mt-1 font-bold text-orange-500 uppercase tracking-wider">
                   {member.role}
                 </p>
                 
-                {/* Micro divider indicator */}
-                <div className="w-8 h-[1.5px] bg-zinc-200 dark:bg-zinc-800 my-4 group-hover:w-16 group-hover:bg-orange-500 transition-all duration-350" />
-                
-                {/* Social media connections */}
-                <div className="flex gap-4 items-center">
-                  <a href={member.socials.linkedin} className="text-zinc-400 hover:text-orange-500 hover:scale-110 transition-all duration-200">
-                    <svg className="h-4.5 w-4.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                    </svg>
-                  </a>
-                  <a href={member.socials.twitter} className="text-zinc-400 hover:text-orange-500 hover:scale-110 transition-all duration-200">
-                    <svg className="h-4.5 w-4.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                  </a>
-                  <a href="mailto:contact@soltrix.com" className="text-zinc-400 hover:text-orange-500 hover:scale-110 transition-all duration-200">
-                    <Mail className="h-4.5 w-4.5" />
-                  </a>
-                </div>
+                <p className="mt-4 text-zinc-650 dark:text-zinc-400 text-sm leading-relaxed max-w-[280px]">
+                  {member.bio}
+                </p>
               </motion.div>
             ))}
           </motion.div>
@@ -656,7 +645,7 @@ export default function AboutPage() {
       </section>
 
       {/* 6. CALL TO ACTION */}
-      <section className="py-18 bg-white dark:bg-zinc-950 relative">
+      <section className="py-18 bg-black border-t border-zinc-900 relative">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           
           <motion.div
@@ -664,23 +653,23 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-[40px] border border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl p-8 sm:p-16 text-center relative overflow-hidden bg-[linear-gradient(135deg,#ffdcd0_0%,#f7e3e7_50%,#d7e2ff_100%)] dark:bg-[linear-gradient(135deg,#2e1c16_0%,#19191e_50%,#15192c_100%)]"
+            className="rounded-[40px] border border-zinc-800 shadow-2xl p-8 sm:p-16 text-center relative overflow-hidden bg-zinc-950"
           >
             {/* Glowing blur effects */}
             <div className="absolute -top-12 -left-12 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
             
             <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-              <span className=" uppercase tracking-widest font-black text-zinc-850 dark:text-zinc-300 block mb-6 bg-zinc-900/5 dark:bg-white/5 px-4 py-1.5 rounded-full w-fit">
+              <span className="uppercase tracking-widest font-black text-zinc-400 block mb-6 bg-white/5 px-4 py-1.5 rounded-full w-fit">
                 Career Opportunities
               </span>
               
-              <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-none mb-6">
+              <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-none mb-6">
                 Join us in building workflows <br />
                 that actually perform.
               </h2>
               
-              <p className="text-zinc-800 dark:text-zinc-300 text-base sm:text-lg font-semibold max-w-xl mb-10 leading-relaxed">
+              <p className="text-zinc-400 text-base sm:text-lg font-semibold max-w-xl mb-10 leading-relaxed">
                 Work on large-scale infrastructure systems that solve real-world enterprise problems.
               </p>
               
@@ -688,7 +677,7 @@ export default function AboutPage() {
                 <Link href="/contact">
                   <Button 
                     size="lg" 
-                    className="group bg-zinc-950 text-white hover:bg-zinc-900 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100 rounded-full font-bold uppercase tracking-wider  px-10 py-6 shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
+                    className="group bg-white text-zinc-950 hover:bg-zinc-100 rounded-full font-bold uppercase tracking-wider px-10 py-6 shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
                   >
                     <span>Apply Now</span>
                     <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform" />

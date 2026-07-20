@@ -9,7 +9,7 @@ export default function Stats() {
     {
       targetNum: 530,
       suffix: "+",
-      label: "Global Clients",
+      label: "Global Projects",
       icon: <Users className="h-5 w-5" />,
       type: "network",
       glowColor: "rgba(249,115,22,0.12)", // Orange glow
@@ -33,13 +33,13 @@ export default function Stats() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-black py-16 sm:py-24">
       {/* High-tech Grid Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:24px_24px] dark:bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
       
       {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-0 w-96 h-96 bg-orange-500/[0.03] dark:bg-orange-500/[0.015] rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-indigo-500/[0.03] dark:bg-indigo-500/[0.015] rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-0 w-96 h-96 bg-orange-500/[0.06] rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-indigo-500/[0.06] rounded-full blur-[100px] pointer-events-none" />
 
       <div className="mx-auto px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
@@ -104,7 +104,7 @@ function InteractiveStatCard({ stat, index }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative group flex flex-col justify-between p-6 sm:p-8 rounded-[28px] bg-white/40 dark:bg-zinc-900/15 border border-zinc-200/60 dark:border-zinc-800/40 hover:border-orange-500/30 dark:hover:border-orange-500/20 shadow-[0_8px_30px_rgb(0,0,0,0.015)] backdrop-blur-md overflow-hidden transition-all duration-500 select-none"
+      className="relative group flex flex-col justify-between p-6 sm:p-8 rounded-[28px] bg-zinc-900/20 border border-zinc-800/40 hover:border-orange-500/30 shadow-[0_8px_30px_rgb(0,0,0,0.2)] backdrop-blur-md overflow-hidden transition-all duration-500 select-none"
     >
       {/* Interactive Background Glow layer */}
       <div
@@ -115,10 +115,10 @@ function InteractiveStatCard({ stat, index }) {
       />
 
       {/* Embedded Custom SVG Micro-visualizations in Card Background */}
-      <div className="absolute right-4 bottom-4 w-32 h-32 opacity-10 dark:opacity-[0.06] pointer-events-none z-0 transition-transform duration-500 group-hover:scale-105">
+      <div className="absolute right-4 bottom-4 w-32 h-32 opacity-[0.08] pointer-events-none z-0 transition-transform duration-500 group-hover:scale-105">
         {stat.type === "ring" && (
           <svg viewBox="0 0 100 100" className="w-full h-full transform -rotate-90">
-            <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-zinc-300 dark:text-zinc-700" />
+            <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="4" fill="transparent" className="text-zinc-800" />
             <motion.circle
               cx="50"
               cy="50"
@@ -199,7 +199,7 @@ function InteractiveStatCard({ stat, index }) {
       <div className="relative z-10 space-y-6">
         {/* Header Icon Frame */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center justify-center h-10 w-10 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/50 dark:border-zinc-700/40 text-zinc-700 dark:text-zinc-300 group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white group-hover:border-orange-500 transition-all duration-300">
+          <div className="flex items-center justify-center h-10 w-10 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 text-zinc-400 group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white group-hover:border-orange-500 transition-all duration-300">
             {stat.icon}
           </div>
           
@@ -209,14 +209,14 @@ function InteractiveStatCard({ stat, index }) {
 
         {/* Counter Metric */}
         <div className="space-y-1">
-          <div className="text-4xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-none">
-            <span className="bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-white dark:to-zinc-350 bg-clip-text text-transparent group-hover:from-orange-500 group-hover:to-amber-500 transition-all duration-300">
+          <div className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-none">
+            <span className="bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent group-hover:from-orange-500 group-hover:to-amber-500 transition-all duration-300">
               {count}
             </span>
             <span className="text-orange-500">{stat.suffix}</span>
           </div>
           
-          <h3 className=" font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 pt-1 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300">
+          <h3 className=" font-bold uppercase tracking-wider text-zinc-500 pt-1 group-hover:text-white transition-colors duration-300">
             {stat.label}
           </h3>
         </div>

@@ -337,6 +337,7 @@ export default function Benefits() {
                     src={study.logo}
                     alt={study.name}
                     fill
+                    sizes="(max-width: 768px) 120px, 128px"
                     className="object-contain"
                   />
                 </div>

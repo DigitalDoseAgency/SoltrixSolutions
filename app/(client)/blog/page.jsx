@@ -21,6 +21,18 @@ const categories = ["All", "ServiceNow", "Automation", "Case Studies", "Trends"]
 
 const posts = [
   {
+    id: 7,
+    title: "MassGeneral Brigham: 70% of a Stalled Project, Delivered in Half the Time",
+    excerpt: "When MassGeneral Brigham's ServiceNow rollout stalled under another vendor, Soltrix stepped in mid-project to deliver 70% of the remaining scope in half the time, turning a rescue mission into an ongoing 6+ year partnership.",
+    category: "Case Studies",
+    date: "July 20, 2026",
+    readTime: "6 min read",
+    author: "Soltrix Team",
+    authorInitials: "ST",
+    gradient: "from-cyan-500 to-emerald-500",
+    featured: true
+  },
+  {
     id: 1,
     title: "ServiceNow Upgrades: Bypassing Migration Risks in 2026",
     excerpt: "Bypass standard platform migration pitfalls. Learn how we successfully transition 70,500+ seats ahead of schedule with zero operational downtime.",
@@ -30,7 +42,7 @@ const posts = [
     author: "Kalyan Pamula",
     authorInitials: "KP",
     gradient: "from-orange-500 to-amber-500",
-    featured: true
+    featured: false
   },
   {
     id: 2,
@@ -229,7 +241,7 @@ export default function BlogPage() {
                   <div className="absolute inset-0 bg-zinc-950/10 dark:bg-zinc-950/20" />
                   
                   {/* Float tag */}
-                  <span className="absolute top-6 left-6 px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white text-zinc-900 shadow-md">
+                  <span className="absolute top-6 left-6 px-3.5 py-1.5 rounded-full  font-black uppercase tracking-wider bg-white text-zinc-900 shadow-md">
                     {featuredPost.category}
                   </span>
                 </div>
@@ -354,7 +366,7 @@ export default function BlogPage() {
                         </div>
                         <div>
                           <h5 className="font-bold text-zinc-900 dark:text-white  leading-none">{post.author}</h5>
-                          <p className="text-[10px] text-zinc-450 mt-1">Author</p>
+                          <p className=" text-zinc-450 mt-1">Author</p>
                         </div>
                       </div>
 

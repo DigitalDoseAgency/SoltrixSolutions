@@ -376,7 +376,7 @@ function SolutionRow({ sol, index }) {
           <h3 className="mt-2 text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white uppercase leading-tight">
             {sol.heading}
           </h3>
-          <p className="mt-4 text-zinc-600 dark:text-zinc-400  leading-relaxed">
+          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400  leading-relaxed">
             {sol.description}
           </p>
         
@@ -396,7 +396,7 @@ function SolutionRow({ sol, index }) {
               <span className="text-3xl lg:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
                 {usp.label}
               </span>
-              <span className="text-zinc-600 dark:text-zinc-400 mt-2 leading-snug">
+              <span className="text-lg text-zinc-600 dark:text-zinc-400 mt-2 leading-snug">
                 {usp.text}
               </span>
             </div>
@@ -462,7 +462,7 @@ export default function Features() {
             transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2"
           >
-            Our Solutions
+            Our <span className="text-orange-600 dark:text-orange-400">Solutions </span>
           </motion.h2>
           
           {/* Flat rectangular tech underline (no curves) */}

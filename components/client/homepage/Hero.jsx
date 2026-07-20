@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShieldCheck, Zap, Sparkles, CheckCircle, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 // ─── Slide data (content unchanged) ────────────────────────────────────────
 const slides = [
@@ -93,7 +93,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-zinc-950 lg:aspect-[16/9]"
+      className="relative w-full overflow-hidden bg-zinc-950 h-screen"
       aria-label="Hero carousel"
     >
       {/* ── Background Image Layer ─────────────────────────────────────── */}
@@ -103,7 +103,7 @@ export default function Hero() {
             key={`img-${activeTab}`}
             src={slide.image}
             alt={slide.imageAlt}
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full  object-cover object-center"
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.03 }}
@@ -119,15 +119,6 @@ export default function Hero() {
               "linear-gradient(108deg, rgba(9,9,11,0.94) 0%, rgba(9,9,11,0.82) 38%, rgba(9,9,11,0.35) 68%, rgba(9,9,11,0.08) 100%)",
           }}
         />
-
-        {/* Bottom vignette for dot indicators */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(9,9,11,0.85) 0%, transparent 100%)",
-          }}
-        />
       </div>
 
       {/* ── Brand-colour ambient glow (orange) ────────────────────────── */}
@@ -141,7 +132,7 @@ export default function Hero() {
 
       {/* ── Main content container ────────────────────────────────────── */}
       <div
-        className="relative z-10 flex flex-col justify-between max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-18 min-h-svh lg:min-h-0 lg:h-full"
+        className="relative z-10 flex flex-col justify-between max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-18 mt-20"
         style={{ paddingTop: "4rem", paddingBottom: "2rem" }}
       >
         {/* ── Text block (left-aligned, vertically centered) ─────────── */}
