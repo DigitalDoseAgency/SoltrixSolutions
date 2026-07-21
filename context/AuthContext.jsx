@@ -1,82 +1,56 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAdminStore } from "@/stores/admin-store";
 
 const AuthContext = createContext({
   user: null,
   isAuthenticated: false,
   isLoading: true,
-  login: async (email, password) => false,
+  login: async () => {},
   logout: () => {},
 });
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const store = useAdminStore();
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Check if user is authenticated via localStorage on mount
-    const checkAuth = () => {
-      try {
-        const storedUser = localStorage.getItem("admin_user");
-        if (storedUser) {
-          setUser(JSON.parse(storedUser));
-        }
-      } catch (error) {
-        console.error("Failed to parse stored auth user:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    checkAuth();
+    setMounted(true);
   }, []);
 
-  const login = async (email, password) => {
-    setIsLoading(true);
-    // Simulate API call delay
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
-    // Simple mock credential check
-    if (email === "admin@soltrix.com" && password === "admin123") {
-      const mockUser = {
-        id: "1",
-        email,
-        name: "Senior Administrator",
-        role: "administrator",
-      };
-      setUser(mockUser);
-      localStorage.setItem("admin_user", JSON.stringify(mockUser));
-      setIsLoading(false);
-      return true;
-    }
-    
-    setIsLoading(false);
-    return false;
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("admin_user");
+  const handleLogout = async () => {
+    await store.logout();
     router.push("/admin/login");
   };
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: !!user,
-        isLoading,
-        login,
-        logout,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+  const value = {
+    user: store.user,
+    isAuthenticated: store.isAuthenticated,
+    isLoading: !mounted || store.isLoading,
+    login: store.login,
+    logout: handleLogout,
+  };
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-  return useContext(AuthContext);
+  const store = useAdminStore();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await store.logout();
+    router.push("/admin/login");
+  };
+
+  return {
+    user: store.user,
+    isAuthenticated: store.isAuthenticated,
+    isLoading: store.isLoading,
+    login: store.login,
+    logout: handleLogout,
+  };
 }
