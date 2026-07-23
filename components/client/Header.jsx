@@ -13,9 +13,9 @@ import {
 } from "lucide-react";
 
 const announcements = [
-  { text: "Next-Gen AI Workflow Automation is Live", icon: Sparkles, iconColor: "text-amber-400" },
-  { text: "Enterprise IT, HR & Customer Solutions", icon: ShieldCheck, iconColor: "text-orange-400" },
-  { text: "24/7 Dedicated Post Go-Live Support", icon: Clock, iconColor: "text-amber-500" },
+  { text: "Next-Gen Enterprise Workflows & Automation", icon: Sparkles, iconColor: "text-amber-400" },
+  { text: "Enterprise IT, HR & Security Operations", icon: ShieldCheck, iconColor: "text-orange-400" },
+  { text: "24/7 Dedicated Managed Services & Support", icon: Clock, iconColor: "text-amber-500" },
 ];
 
 export default function Header() {
@@ -63,22 +63,22 @@ export default function Header() {
           icon: Cpu 
         },
         { 
-          name: "Post go-live Support", 
-          href: "/services/post-go-live-support",
-          desc: "24/7 dedicated system administration, support, and optimization.",
+          name: "Managed Services", 
+          href: "/services/managed-services",
+          desc: "24/7 proactive platform administration, ongoing maintenance, and optimization.",
           icon: Headphones 
         },
         { 
-          name: "AI Workflow Automation", 
-          href: "/services/ai-workflow-automation",
-          desc: "Intelligent automation using AI Agents and predictive workflows.",
-          icon: Bot 
+          name: "Enterprise Workflows", 
+          href: "/services/enterprise-workflows",
+          desc: "End-to-end process automation connecting ITSM, HRSD, and CSM.",
+          icon: Layers 
         },
         { 
-          name: "Rework", 
-          href: "/services/rework",
-          desc: "Revitalize and upgrade legacy ServiceNow configurations.",
-          icon: RefreshCw 
+          name: "Security & Risk Operations", 
+          href: "/services/security-risk-operations",
+          desc: "Integrated SecOps, risk management, and automated compliance governance.",
+          icon: ShieldCheck 
         }
       ]
     },
@@ -331,7 +331,7 @@ export default function Header() {
               
               if (link.submenu) {
                 const isOpen = activeDropdown === link.id;
-                const isSolutions = link.id === "solutions";
+                const isSolutionsOrServices = link.id === "solutions" || link.id === "services";
                 
                 return (
                   <motion.div 
@@ -341,7 +341,7 @@ export default function Header() {
                     onMouseEnter={() => setActiveDropdown(link.id)}
                     onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    {isSolutions ? (
+                    {isSolutionsOrServices ? (
                       <span
                         className={`relative text-lg font-semibold transition-colors hover:text-orange-400 py-1 flex items-center gap-1 cursor-pointer select-none ${
                           isActive
@@ -656,7 +656,7 @@ export default function Header() {
                             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                             className="pl-4 space-y-1 overflow-hidden"
                           >
-                            {link.id !== "solutions" && (
+                            {link.id !== "solutions" && link.id !== "services" && (
                               <Link
                                 href={link.href}
                                 onClick={() => {

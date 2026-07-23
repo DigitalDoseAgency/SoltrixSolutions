@@ -3,6 +3,7 @@
 import dbConnect from "@/db/mongodb";
 import Blog from "@/models/blog";
 import { revalidatePath } from "next/cache";
+import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 
 // Helper to extract value from FormData or plain JS object
 function getValue(data, key) {
@@ -28,19 +29,20 @@ export async function createBlogAction(data) {
     const title = getValue(data, "title");
     const excerpt = getValue(data, "excerpt");
     const content = getValue(data, "content");
-    const image = getValue(data, "image");
+    const rawImage = getValue(data, "image");
     const author = getValue(data, "author");
     const rawTags = getValue(data, "tags");
     const status = getValue(data, "status") || "draft";
     const publishedAt = getValue(data, "publishedAt") || (status === "published" ? new Date() : null);
 
     const tags = parseTags(rawTags);
+    const imageUrl = await uploadToCloudinary(rawImage);
 
     const newBlog = await Blog.create({
       title,
       excerpt,
       content,
-      image,
+      image: imageUrl,
       author,
       tags,
       status,
@@ -64,7 +66,7 @@ export async function updateBlogAction(id, data) {
     const title = getValue(data, "title");
     const excerpt = getValue(data, "excerpt");
     const content = getValue(data, "content");
-    const image = getValue(data, "image");
+    const rawImage = getValue(data, "image");
     const author = getValue(data, "author");
     const rawTags = getValue(data, "tags");
     const status = getValue(data, "status");
@@ -74,7 +76,9 @@ export async function updateBlogAction(id, data) {
     if (title !== null && title !== undefined) updateData.title = title;
     if (excerpt !== null && excerpt !== undefined) updateData.excerpt = excerpt;
     if (content !== null && content !== undefined) updateData.content = content;
-    if (image !== null && image !== undefined) updateData.image = image;
+    if (rawImage !== null && rawImage !== undefined) {
+      updateData.image = await uploadToCloudinary(rawImage);
+    }
     if (author !== null && author !== undefined) updateData.author = author;
     if (rawTags !== null && rawTags !== undefined) updateData.tags = parseTags(rawTags);
     if (status !== null && status !== undefined) updateData.status = status;
@@ -101,10 +105,19 @@ export async function deleteBlogAction(id) {
   try {
     await dbConnect();
 
-    const deletedBlog = await Blog.findByIdAndDelete(id);
-    if (!deletedBlog) {
+    // 1. Fetch the blog first to get the image URL
+    const blogToDelete = await Blog.findById(id);
+    if (!blogToDelete) {
       return { success: false, error: "Blog post not found" };
     }
+
+    // 2. Delete the cover image from Cloudinary if present
+    if (blogToDelete.image) {
+      await deleteFromCloudinary(blogToDelete.image);
+    }
+
+    // 3. Delete the blog document from MongoDB
+    await Blog.findByIdAndDelete(id);
 
     revalidatePath("/blog");
     revalidatePath("/admin/blog");
@@ -120,7 +133,15 @@ export async function getBlogAction(id) {
   try {
     await dbConnect();
 
-    const blog = await Blog.findById(id).lean();
+    let blog = null;
+    if (id && typeof id === "string" && id.match(/^[0-9a-fA-F]{24}$/)) {
+      blog = await Blog.findById(id).lean();
+    }
+
+    if (!blog && id) {
+      blog = await Blog.findOne({ _id: id }).lean();
+    }
+
     if (!blog) {
       return { success: false, error: "Blog post not found" };
     }
@@ -154,4 +175,4 @@ export async function getPublishedBlogsAction() {
     console.error("Error fetching published blogs:", error);
     return { success: false, error: error.message };
   }
-}
+}

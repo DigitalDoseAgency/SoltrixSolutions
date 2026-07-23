@@ -5,13 +5,7 @@ import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Monitor,
-  Users,
-  HeartHandshake,
-  Cpu,
-  Layers,
   ArrowRight,
-  Play,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
@@ -23,14 +17,6 @@ import { SolutionRowGraphic } from "@/components/client/solution/SolutionRowGrap
 import { SolutionTabGraphic } from "@/components/client/solution/SolutionTabGraphic";
 import { SolutionStepGraphic } from "@/components/client/solution/SolutionStepGraphic";
 
-const iconMap = {
-  Monitor: <Monitor className="h-10 w-10 text-blue-500" />,
-  Users: <Users className="h-10 w-10 text-orange-500" />,
-  HeartHandshake: <HeartHandshake className="h-10 w-10 text-emerald-500" />,
-  Cpu: <Cpu className="h-10 w-10 text-purple-500" />,
-  Layers: <Layers className="h-10 w-10 text-rose-500" />,
-};
-
 export default function SolutionDetailPage() {
   const params = useParams();
 
@@ -38,16 +24,11 @@ export default function SolutionDetailPage() {
   const slugArray = params.slug || [];
   const slugStr = slugArray.join("/");
 
-  const baseSolution = solutionsData[slugStr];
+  const solution = solutionsData[slugStr];
 
-  if (!baseSolution) {
+  if (!solution) {
     notFound();
   }
-
-  const solution = {
-    ...baseSolution,
-    icon: iconMap[baseSolution.icon] || null,
-  };
 
   const [activeSlide, setActiveSlide] = React.useState(0);
   const [activeTab, setActiveTab] = React.useState(0);
@@ -55,18 +36,7 @@ export default function SolutionDetailPage() {
   const [isStepAutoplayPaused, setIsStepAutoplayPaused] = React.useState(false);
   const [openFaq, setOpenFaq] = React.useState(null);
 
-  const rows = solution.detailedRows || [
-    {
-      title: "Solution Overview",
-      description: solution.detailedOverview,
-      tag: "Solution Details",
-    },
-    ...solution.features.map((feature) => ({
-      title: feature.title,
-      description: feature.desc,
-      tag: "Key Benefit",
-    })),
-  ];
+  const rows = solution.detailedRows || [];
 
   // Auto transition for hero sliders (6 seconds duration)
   React.useEffect(() => {
