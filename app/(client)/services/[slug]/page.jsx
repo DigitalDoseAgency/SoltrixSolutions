@@ -776,7 +776,7 @@ export default function ServiceDetailPage() {
                 <button
                   onClick={() =>
                     setActiveStep((prev) =>
-                      Math.min(service.sectionSixSteps.length - 1, prev + 1)
+                      Math.min(service.sectionSixSteps.length - 1, prev + 1),
                     )
                   }
                   disabled={activeStep === service.sectionSixSteps.length - 1}

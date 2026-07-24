@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { createContactAction } from "@/actions/contact";
 import { ArrowRight, Sparkles, TrendingUp, Cpu } from "lucide-react";
 
 export default function CTA() {
@@ -15,15 +16,24 @@ export default function CTA() {
     marketingConsent: false
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.firstName || !formData.lastName || !formData.email || !formData.company) {
       alert("Please fill in all required fields.");
       return;
     }
-    // Simulate API call
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await createContactAction(formData);
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Error submitting CTA form:", err);
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

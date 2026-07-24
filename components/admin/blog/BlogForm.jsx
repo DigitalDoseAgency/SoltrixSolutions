@@ -196,6 +196,11 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
       if (!validate(currentData)) {
         setIsSubmitting(false);
+        setToast({
+          show: true,
+          type: "error",
+          message: "Please fill in all required fields (Title and Content).",
+        });
         return;
       }
 
@@ -628,13 +633,14 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
                   {formData.image ? (
                     <div className="relative rounded-xl overflow-hidden border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 group shadow-sm">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={formData.image}
                         alt="Cover Image Preview"
-                        width={400}
-                        height={176}
                         className="w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105"
-                        unoptimized
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                         <Button
@@ -685,13 +691,24 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         </svg>
                       </div>
                       <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 text-center">
-                        Click to upload image
+                        Click to upload image file
                       </p>
                       <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center mt-0.5">
-                        or drag and drop PNG, JPG, WEBP
+                        or drag & drop PNG, JPG, WEBP
                       </p>
                     </div>
                   )}
+
+                  <div className="mt-2">
+                    <Input
+                      type="text"
+                      name="image"
+                      value={formData.image}
+                      onChange={handleChange}
+                      placeholder="Or paste image URL (https://... or /industries_3d_city.png)"
+                      className="w-full bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white h-8 text-xs"
+                    />
+                  </div>
                 </div>
 
                 {/* Author */}

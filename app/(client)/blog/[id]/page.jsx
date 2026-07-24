@@ -194,12 +194,14 @@ export default function BlogPostPage() {
           {/* Editorial Cover Image */}
           <div className="relative w-full aspect-[21/9] rounded-[32px] overflow-hidden mb-12 border border-zinc-200/50 dark:border-zinc-800/50 shadow-lg bg-zinc-100 dark:bg-zinc-900">
             {post.image ? (
-              <Image
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
                 src={post.image}
                 alt={post.title}
-                fill
-                unoptimized
-                className="object-cover"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
               />
             ) : (
               <>

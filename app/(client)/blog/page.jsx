@@ -223,12 +223,14 @@ export default function BlogPage() {
                 {/* Visual Cover Left */}
                 <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto overflow-hidden min-h-[280px]">
                   {featuredPost.image ? (
-                    <Image
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
                       src={featuredPost.image}
                       alt={featuredPost.title}
-                      fill
-                      unoptimized
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                     />
                   ) : (
                     <>
@@ -335,12 +337,14 @@ export default function BlogPage() {
                         {/* Cover Image / Gradient Header Banner */}
                         <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden mb-6 bg-zinc-100 dark:bg-zinc-800">
                           {post.image ? (
-                            <Image
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
                               src={post.image}
                               alt={post.title}
-                              fill
-                              unoptimized
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
                             />
                           ) : (
                             <>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   Table,
   TableHeader,
@@ -12,17 +13,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import BlogForm from "@/components/admin/blog/BlogForm";
+import BlogViewModal from "@/components/admin/blog/BlogViewModal";
 import Toast from "@/components/ui/toast";
 import {
   getAllBlogsAction,
   deleteBlogAction,
   updateBlogAction,
 } from "@/actions/blog";
-import { Loader2 } from "lucide-react";
+import { Loader2, Eye } from "lucide-react";
 
 export default function BlogCMSPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingBlog, setEditingBlog] = useState(null);
+  const [viewingBlog, setViewingBlog] = useState(null);
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState({
@@ -259,22 +262,34 @@ export default function BlogCMSPage() {
                         {blog.author || "—"}
                       </TableCell>
                       <TableCell className="px-6 py-4">
-                        <div className="flex flex-wrap gap-1 max-w-[180px]">
-                          {Array.isArray(blog.tags) && blog.tags.length > 0 ? (
-                            blog.tags.map((tag, i) => (
-                              <span
-                                key={i}
-                                className="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                              >
-                                {tag}
+                        {Array.isArray(blog.tags) && blog.tags.length > 0 ? (
+                          <div
+                            className="flex flex-wrap items-center gap-1 max-w-[180px]"
+                            title={blog.tags.join(", ")}
+                          >
+                            {blog.tags.slice(0, 2).map((tag, i) => {
+                              const displayTag =
+                                tag.length > 15 ? tag.slice(0, 15) + "..." : tag;
+                              return (
+                                <span
+                                  key={i}
+                                  className="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium truncate max-w-[120px]"
+                                >
+                                  {displayTag}
+                                </span>
+                              );
+                            })}
+                            {blog.tags.length > 2 && (
+                              <span className="px-1.5 py-0.5 text-[11px] rounded bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 font-semibold">
+                                +{blog.tags.length - 2}
                               </span>
-                            ))
-                          ) : (
-                            <span className="text-zinc-400 dark:text-zinc-600">
-                              —
-                            </span>
-                          )}
-                        </div>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-zinc-400 dark:text-zinc-600">
+                            —
+                          </span>
+                        )}
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         {formatDate(blog.publishedAt || blog.createdAt)}
@@ -287,6 +302,15 @@ export default function BlogCMSPage() {
                         </span>
                       </TableCell>
                       <TableCell className="px-6 py-4 flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-8 cursor-pointer gap-1"
+                          onClick={() => setViewingBlog(blog)}
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          View
+                        </Button>
                         <Button
                           variant="outline"
                           size="sm"
@@ -329,6 +353,18 @@ export default function BlogCMSPage() {
           </Table>
         </CardContent>
       </Card>
+
+      {/* Blog View Modal */}
+      {viewingBlog && (
+        <BlogViewModal
+          blog={viewingBlog}
+          onClose={() => setViewingBlog(null)}
+          onEdit={(blogToEdit) => {
+            setViewingBlog(null);
+            handleOpenEdit(blogToEdit);
+          }}
+        />
+      )}
 
       <Toast
         show={toast.show}

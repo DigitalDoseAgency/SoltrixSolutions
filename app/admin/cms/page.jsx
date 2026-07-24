@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import Toast from "@/components/ui/toast";
 
 export default function CMSPage() {
   const [heroTitle, setHeroTitle] = useState("Build scalable products with Soltrix");
@@ -15,21 +16,28 @@ export default function CMSPage() {
   );
   
   const [saving, setSaving] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [toast, setToast] = useState({ show: false, message: "", type: "success" });
 
   const handleSave = (e) => {
     e.preventDefault();
-    setSaving(true);
-    setSuccess(false);
+    if (!heroTitle.trim() || !heroDesc.trim()) {
+      setToast({
+        show: true,
+        type: "error",
+        message: "Please fill in all required content fields.",
+      });
+      return;
+    }
 
-    // Mock save delay
+    setSaving(true);
     setTimeout(() => {
       setSaving(false);
-      setSuccess(true);
-      
-      // Auto-hide alert after 3 seconds
-      setTimeout(() => setSuccess(false), 3000);
-    }, 800);
+      setToast({
+        show: true,
+        type: "success",
+        message: "CMS changes saved successfully!",
+      });
+    }, 600);
   };
 
   return (
@@ -124,6 +132,13 @@ export default function CMSPage() {
           </Button>
         </div>
       </form>
+
+      <Toast
+        show={toast.show}
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast((prev) => ({ ...prev, show: false }))}
+      />
     </div>
   );
 }

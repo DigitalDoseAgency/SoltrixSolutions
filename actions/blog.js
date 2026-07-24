@@ -63,6 +63,11 @@ export async function updateBlogAction(id, data) {
   try {
     await dbConnect();
 
+    const existingBlog = await Blog.findById(id);
+    if (!existingBlog) {
+      return { success: false, error: "Blog post not found" };
+    }
+
     const title = getValue(data, "title");
     const excerpt = getValue(data, "excerpt");
     const content = getValue(data, "content");
@@ -76,19 +81,21 @@ export async function updateBlogAction(id, data) {
     if (title !== null && title !== undefined) updateData.title = title;
     if (excerpt !== null && excerpt !== undefined) updateData.excerpt = excerpt;
     if (content !== null && content !== undefined) updateData.content = content;
+    
     if (rawImage !== null && rawImage !== undefined) {
-      updateData.image = await uploadToCloudinary(rawImage);
+      const newImageUrl = await uploadToCloudinary(rawImage);
+      if (newImageUrl && existingBlog.image && existingBlog.image !== newImageUrl) {
+        await deleteFromCloudinary(existingBlog.image);
+      }
+      updateData.image = newImageUrl;
     }
+
     if (author !== null && author !== undefined) updateData.author = author;
     if (rawTags !== null && rawTags !== undefined) updateData.tags = parseTags(rawTags);
     if (status !== null && status !== undefined) updateData.status = status;
     if (publishedAt !== null && publishedAt !== undefined) updateData.publishedAt = publishedAt;
 
     const updatedBlog = await Blog.findByIdAndUpdate(id, updateData, { new: true }).lean();
-
-    if (!updatedBlog) {
-      return { success: false, error: "Blog post not found" };
-    }
 
     revalidatePath("/blog");
     revalidatePath(`/blog/${id}`);
