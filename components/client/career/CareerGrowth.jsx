@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import React from "react";
 import { CAREER_GROWTH_PILLARS, CAREER_PROGRESSION_STEPS } from "./careerData";
 import { ShieldCheck, Target, Users, Presentation, Lightbulb, GitBranch, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -23,34 +23,23 @@ export default function CareerGrowth() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
           >
             Continuous Advancement
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
           >
             Learning & <span className="text-orange-500">Career Growth</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+          <p
             className="text-slate-600 text-base sm:text-lg leading-relaxed"
           >
             Your career trajectory is fully in your hands with transparent progression frameworks, unlimited sponsored learning, and executive mentorship.
-          </motion.p>
+          </p>
         </div>
 
         {/* Split Layout: Left Pillars, Right Progression Roadmap */}
@@ -58,16 +47,12 @@ export default function CareerGrowth() {
           
           {/* Left Grid: Growth Pillars */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {CAREER_GROWTH_PILLARS.map((pillar, idx) => {
+            {CAREER_GROWTH_PILLARS.map((pillar) => {
               const IconComponent = ICON_MAP[pillar.iconName] || ShieldCheck;
 
               return (
-                <motion.div
+                <div
                   key={pillar.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
                   className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-200/50 hover:border-orange-500/40 hover:shadow-xl transition-all duration-300 group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300">
@@ -81,17 +66,13 @@ export default function CareerGrowth() {
                   <p className="text-xs text-slate-600 leading-relaxed">
                     {pillar.description}
                   </p>
-                </motion.div>
+                </div>
               );
             })}
           </div>
 
           {/* Right Visual: Step-by-Step Career Progression Pathway */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <div
             className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-8 rounded-3xl shadow-2xl border border-slate-800 relative overflow-hidden"
           >
             {/* Ambient Background Glow */}
@@ -110,12 +91,8 @@ export default function CareerGrowth() {
             {/* Progression Timeline List */}
             <div className="space-y-6 relative before:absolute before:left-5 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-700">
               {CAREER_PROGRESSION_STEPS.map((step, index) => (
-                <motion.div
+                <div
                   key={step.stage}
-                  initial={{ opacity: 0, x: 15 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + index * 0.1 }}
                   className="relative flex items-start gap-4 pl-1 group"
                 >
                   <div className="w-10 h-10 rounded-full bg-slate-800 text-orange-400 border-2 border-orange-500/50 flex items-center justify-center font-bold text-xs shrink-0 z-10 group-hover:bg-orange-500 group-hover:text-white transition-colors">
@@ -130,7 +107,7 @@ export default function CareerGrowth() {
                     <h4 className="text-sm font-bold text-white mb-1">{step.role}</h4>
                     <p className="text-xs text-slate-300">{step.focus}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -141,7 +118,7 @@ export default function CareerGrowth() {
               <span className="text-slate-400 font-medium">Clear KPIs & Goals</span>
             </div>
 
-          </motion.div>
+          </div>
 
         </div>
 

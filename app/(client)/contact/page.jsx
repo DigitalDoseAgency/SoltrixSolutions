@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import ContactForm from "@/components/client/contact/contactForm";
 import { 
   Mail, 
@@ -13,23 +10,6 @@ import {
 } from "lucide-react";
 
 export default function ContactPage() {
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 15 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.12 }
-    }
-  };
-
   return (
     <div className="flex-1 bg-white dark:bg-zinc-950 overflow-hidden font-sans">
       
@@ -56,7 +36,7 @@ export default function ContactPage() {
           {/* Main Title */}
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h1 className="text-4xl sm:text-6xl font-black text-zinc-900 dark:text-white uppercase leading-none tracking-tight mb-6">
-              Let's Accelerate Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">ServiceNow</span> ROI
+              Let&apos;s Accelerate Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">ServiceNow</span> ROI
             </h1>
             <p className="text-zinc-655 dark:text-zinc-400 text-lg sm:text-xl font-medium leading-relaxed">
               Have a complex workflow architecture to build, or an emergency rescue task? Speak directly with our lead implementation architects.
@@ -67,18 +47,13 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             
             {/* Left Column: Contact details */}
-            <motion.div 
-              className="lg:col-span-5 space-y-10"
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-            >
+            <div className="lg:col-span-5 space-y-10">
               <div>
                 <h2 className="text-2xl font-black text-zinc-900 dark:text-white uppercase tracking-tight mb-3">
                   Talk to an Architect
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
-                  We don't route your requests through sales reps. Your initial inquiry is evaluated directly by our technical solution leads.
+                  We don&apos;t route your requests through sales reps. Your initial inquiry is evaluated directly by our technical solution leads.
                 </p>
               </div>
 
@@ -86,7 +61,7 @@ export default function ContactPage() {
               <div className="space-y-6">
                 
                 {/* Node 1: Email */}
-                <motion.div className="flex items-start gap-4" variants={fadeInUp}>
+                <div className="flex items-start gap-4">
                   <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20 shrink-0">
                     <Mail className="h-6 w-6" />
                   </div>
@@ -97,10 +72,10 @@ export default function ContactPage() {
                       info@soltrixsolutions.com
                     </a>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Node 2: Phone */}
-                <motion.div className="flex items-start gap-4" variants={fadeInUp}>
+                <div className="flex items-start gap-4">
                   <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20 shrink-0">
                     <Phone className="h-6 w-6" />
                   </div>
@@ -111,10 +86,10 @@ export default function ContactPage() {
                       +1 (800) 555-0199
                     </a>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Node 3: Location */}
-                <motion.div className="flex items-start gap-4" variants={fadeInUp}>
+                <div className="flex items-start gap-4">
                   <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20 shrink-0">
                     <MapPin className="h-6 w-6" />
                   </div>
@@ -126,14 +101,11 @@ export default function ContactPage() {
                       San Francisco, CA 94111
                     </p>
                   </div>
-                </motion.div>
+                </div>
               </div>
 
               {/* Minimal Trust Stats row */}
-              <motion.div 
-                className="pt-8 border-t border-zinc-150 dark:border-zinc-900 grid grid-cols-2 gap-6"
-                variants={fadeInUp}
-              >
+              <div className="pt-8 border-t border-zinc-150 dark:border-zinc-900 grid grid-cols-2 gap-6">
                 <div className="flex gap-2.5 items-start">
                   <ShieldCheck className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" />
                   <div>
@@ -149,9 +121,9 @@ export default function ContactPage() {
                     <p className="text-[11px] text-zinc-400 mt-1 leading-normal">Response in &lt; 24 hours.</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
-            </motion.div>
+            </div>
 
             {/* Right Column: Glassmorphic Contact Form Component */}
             <ContactForm />

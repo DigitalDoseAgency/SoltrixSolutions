@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import React from "react";
 import { WHY_JOIN_CARDS } from "./careerData";
 import { TrendingUp, Laptop, Globe, Zap, Award, Trophy, HeartPulse, Users, ArrowUpRight } from "lucide-react";
 
@@ -25,50 +25,33 @@ export default function WhyJoin() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
           >
             Empowering Talent
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
           >
             Why Join <span className="text-orange-500">Soltrix?</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+          <p
             className="text-slate-600 text-base sm:text-lg leading-relaxed"
           >
             We combine the agility of an innovation hub with the scale and security of a global enterprise consultancy. Build extraordinary technology with people who inspire you.
-          </motion.p>
+          </p>
         </div>
 
         {/* Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {WHY_JOIN_CARDS.map((card, idx) => {
+          {WHY_JOIN_CARDS.map((card) => {
             const IconComponent = ICON_MAP[card.iconName] || Zap;
 
             return (
-              <motion.div
+              <div
                 key={card.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                whileHover={{ y: -8 }}
                 className="group relative bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 hover:border-orange-500/40 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 flex flex-col justify-between"
               >
                 {/* Background Hover Accent */}
@@ -102,7 +85,7 @@ export default function WhyJoin() {
                   <span>Learn more</span>
                   <ArrowUpRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

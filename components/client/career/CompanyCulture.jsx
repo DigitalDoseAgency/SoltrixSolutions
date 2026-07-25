@@ -1,7 +1,7 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { CULTURE_VALUES, CULTURE_STATS } from "./careerData";
 import { Sparkles, Share2, Heart, BookOpen, ShieldCheck, GraduationCap, CheckCircle2 } from "lucide-react";
 
@@ -25,11 +25,7 @@ export default function CompanyCulture() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Culture Content & Bullets */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <div
             className="lg:col-span-6 space-y-8"
           >
             <div className="space-y-4">
@@ -46,16 +42,12 @@ export default function CompanyCulture() {
 
             {/* 6 Culture Pillar Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CULTURE_VALUES.map((val, idx) => {
+              {CULTURE_VALUES.map((val) => {
                 const IconComponent = ICON_MAP[val.iconName] || CheckCircle2;
 
                 return (
-                  <motion.div
+                  <div
                     key={val.title}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: idx * 0.07 }}
                     className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-orange-500/30 hover:bg-orange-50/20 transition-all duration-300 group flex items-start gap-3.5"
                   >
                     <div className="w-10 h-10 rounded-xl bg-white text-orange-600 border border-slate-200/80 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-orange-500 group-hover:text-white group-hover:border-orange-500 transition-colors">
@@ -69,18 +61,14 @@ export default function CompanyCulture() {
                         {val.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Office Photo & Floating Statistics */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+          <div
             className="lg:col-span-6 relative"
           >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] group">
@@ -105,13 +93,9 @@ export default function CompanyCulture() {
 
             {/* Floating Statistics Grid overlay */}
             <div className="grid grid-cols-2 gap-4 mt-6 sm:-mt-12 relative z-20 sm:px-6">
-              {CULTURE_STATS.map((stat, i) => (
-                <motion.div
+              {CULTURE_STATS.map((stat) => (
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
                   className="bg-white/90 backdrop-blur-md p-5 rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-900/5 hover:border-orange-500/40 hover:-translate-y-1 transition-all"
                 >
                   <div className="text-3xl font-extrabold text-orange-500 tracking-tight">
@@ -123,11 +107,11 @@ export default function CompanyCulture() {
                   <div className="text-xs text-slate-500 mt-0.5">
                     {stat.description}
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
 
-          </motion.div>
+          </div>
 
         </div>
       </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 
 // 1. IT Workflows - Clover Halftone Spheres
 function HalftoneSphere({ cx, cy, radius, lightAngle = 45 }) {
@@ -13,34 +12,32 @@ function HalftoneSphere({ cx, cy, radius, lightAngle = 45 }) {
   const lx = Math.cos(rad);
   const ly = Math.sin(rad);
   const lz = 0.8;
-  
-  for (let xIdx = -gridRange; xIdx <= gridRange; xIdx++) {
-    for (let yIdx = -gridRange; yIdx <= gridRange; yIdx++) {
-      const dx = xIdx * spacing;
-      const dy = yIdx * spacing;
-      const d = Math.sqrt(dx*dx + dy*dy);
+
+  for (let x = -gridRange; x <= gridRange; x++) {
+    for (let y = -gridRange; y <= gridRange; y++) {
+      const px = x * spacing;
+      const py = y * spacing;
+      const distSq = px * px + py * py;
       
-      if (d <= radius) {
-        const nx = dx / radius;
-        const ny = dy / radius;
-        const nz = Math.sqrt(1 - nx*nx - ny*ny);
-        
-        const intensity = (nx * lx + ny * ly + nz * lz) / Math.sqrt(lx*lx + ly*ly + lz*lz);
-        const factor = Math.max(0.05, (intensity + 1) / 2);
-        
-        const dotR = 2.5 * factor * (1 - (d / radius) * 0.25);
-        
-        if (dotR > 0.4) {
-          dots.push({
-            cx: cx + dx,
-            cy: cy + dy,
-            r: dotR
-          });
-        }
+      if (distSq <= radius * radius) {
+        const pz = Math.sqrt(radius * radius - distSq);
+        const nx = px / radius;
+        const ny = py / radius;
+        const nz = pz / radius;
+        const dotProd = nx * lx + ny * ly + nz * lz;
+        const intensity = Math.max(0.15, Math.min(1, dotProd));
+        const r = 0.8 + intensity * 2.2;
+
+        dots.push({
+          cx: cx + px,
+          cy: cy + py,
+          r,
+          opacity: Math.max(0.2, intensity * 0.95),
+        });
       }
     }
   }
-  
+
   return (
     <g>
       {dots.map((dot, idx) => (
@@ -49,7 +46,8 @@ function HalftoneSphere({ cx, cy, radius, lightAngle = 45 }) {
           cx={dot.cx}
           cy={dot.cy}
           r={dot.r}
-          className="fill-zinc-700 dark:fill-zinc-300 transition-colors duration-300"
+          className="fill-zinc-800 dark:fill-zinc-100"
+          style={{ opacity: dot.opacity }}
         />
       ))}
     </g>
@@ -58,20 +56,18 @@ function HalftoneSphere({ cx, cy, radius, lightAngle = 45 }) {
 
 function ITWorkflowVisual({ isHovered }) {
   return (
-    <motion.svg
+    <svg
       width="100%"
       height="100%"
       viewBox="0 0 200 200"
       fill="none"
       className="max-w-[150px] max-h-[150px] w-full h-full"
-      animate={isHovered ? { rotate: [0, 10, -10, 0], scale: 1.05 } : {}}
-      transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
     >
       <HalftoneSphere cx={80} cy={80} radius={26} />
       <HalftoneSphere cx={120} cy={80} radius={26} />
       <HalftoneSphere cx={80} cy={120} radius={26} />
       <HalftoneSphere cx={120} cy={120} radius={26} />
-    </motion.svg>
+    </svg>
   );
 }
 
@@ -112,7 +108,7 @@ function HRWorkflowVisual({ isHovered }) {
       <g>
         {lines.map((line, idx) => (
           <g key={idx}>
-            <motion.line
+            <line
               x1={line.x1}
               y1={line.y1}
               x2={line.x2}
@@ -120,28 +116,12 @@ function HRWorkflowVisual({ isHovered }) {
               stroke="url(#lineGrad)"
               strokeWidth="0.8"
               strokeOpacity="0.4"
-              initial={{ y2: line.y1 }}
-              animate={{ y2: line.y2 }}
-              transition={{
-                delay: line.delay * 0.15,
-                duration: 1.2,
-                ease: "easeOut"
-              }}
             />
-            <motion.circle
+            <circle
               cx={line.x1}
               cy={line.y1}
               r={1.2}
               className="fill-zinc-800 dark:fill-zinc-100"
-              animate={isHovered ? {
-                scale: [1, 1.8, 1],
-                fill: ["#d4d4d8", "#f97316", "#d4d4d8"]
-              } : {}}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                delay: line.delay * 0.15
-              }}
             />
           </g>
         ))}
@@ -167,7 +147,7 @@ function CustomerWorkflowVisual({ isHovered }) {
       fill="none"
       className="max-w-[150px] max-h-[150px] w-full h-full"
     >
-      <motion.circle
+      <circle
         cx="100"
         cy="100"
         r="75"
@@ -175,10 +155,8 @@ function CustomerWorkflowVisual({ isHovered }) {
         className="stroke-zinc-300 dark:stroke-zinc-800"
         strokeWidth="1"
         strokeDasharray="4 8"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
       />
-      <motion.circle
+      <circle
         cx="100"
         cy="100"
         r="55"
@@ -186,22 +164,18 @@ function CustomerWorkflowVisual({ isHovered }) {
         className="stroke-zinc-400 dark:stroke-zinc-700"
         strokeWidth="1.5"
         strokeDasharray="12 6"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       />
-      <motion.circle
+      <circle
         cx="100"
         cy="100"
         r="35"
         stroke="currentColor"
         className="stroke-zinc-500 dark:stroke-zinc-600"
         strokeWidth="1"
-        animate={isHovered ? { scale: [1, 1.05, 1] } : {}}
-        transition={{ duration: 3, repeat: Infinity }}
       />
       
       <circle cx="100" cy="100" r="12" className="fill-orange-500 dark:fill-orange-600" />
-      <circle cx="100" cy="100" r="6" className="fill-white dark:fill-zinc-950" />
+      <circle cx="100" cy="100" r="6" className="fill-white dark:fill-zinc-955" />
       
       {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, idx) => {
         const rad = (angle * Math.PI) / 180;
@@ -222,31 +196,19 @@ function CustomerWorkflowVisual({ isHovered }) {
         );
       })}
 
-      <motion.g
-        style={{ transformOrigin: "100px 100px" }}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-      >
+      <g style={{ transformOrigin: "100px 100px" }}>
         <circle cx="100" cy="25" r="5" className="fill-orange-500" />
         <circle cx="100" cy="25" r="9" className="stroke-orange-500/30" strokeWidth="2" fill="none" />
-      </motion.g>
+      </g>
       
-      <motion.g
-        style={{ transformOrigin: "100px 100px" }}
-        animate={{ rotate: -360 }}
-        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-      >
+      <g style={{ transformOrigin: "100px 100px" }}>
         <circle cx="45" cy="100" r="4" className="fill-zinc-800 dark:fill-white" />
         <circle cx="155" cy="100" r="4" className="fill-zinc-800 dark:fill-white" />
-      </motion.g>
+      </g>
       
-      <motion.g
-        style={{ transformOrigin: "100px 100px" }}
-        animate={{ rotate: 180 }}
-        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-      >
+      <g style={{ transformOrigin: "100px 100px" }}>
         <circle cx="100" cy="155" r="4.5" className="fill-orange-400" />
-      </motion.g>
+      </g>
     </svg>
   );
 }
@@ -326,20 +288,11 @@ function AutomationVisual({ isHovered }) {
         <circle cx="70" cy="50" r="1.5" className="fill-zinc-500 dark:fill-zinc-400" />
       </g>
       
-      <motion.circle
+      <circle
         cx="100"
+        cy="95"
         r="4"
-        className="fill-orange-500"
-        animate={{
-          cy: [130, 95, 60, 95, 130],
-          opacity: [0.3, 1, 0.3, 1, 0.3],
-          scale: [0.8, 1.2, 0.8, 1.2, 0.8]
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
+        className="fill-orange-500 animate-pulse"
       />
     </svg>
   );
@@ -455,15 +408,9 @@ export default function Features() {
           {/* Subtle background glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-12 bg-orange-500/10 dark:bg-orange-500/5 blur-2xl rounded-full pointer-events-none" />
           
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2"
-          >
+          <h2 className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2">
             Our <span className="text-orange-600 dark:text-orange-400">Solutions </span>
-          </motion.h2>
+          </h2>
           
           {/* Flat rectangular tech underline (no curves) */}
           <div className="w-16 h-1 bg-orange-500 mt-4 shadow-[0_2px_10px_rgba(249,115,22,0.4)]" />

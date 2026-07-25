@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { TESTIMONIALS } from "./careerData";
 import { Star, ChevronLeft, ChevronRight, Quote, Sparkles } from "lucide-react";
 
@@ -39,91 +38,74 @@ export default function EmployeeTestimonials() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
           >
             <Sparkles className="w-3.5 h-3.5" /> Real Stories
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
           >
             Hear From Our <span className="text-orange-500">Team</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+          <p
             className="text-slate-600 text-base sm:text-lg leading-relaxed"
           >
             Discover what it’s really like to grow your career, tackle complex engineering challenges, and thrive at Soltrix.
-          </motion.p>
+          </p>
         </div>
 
         {/* Testimonial Card Slider */}
         <div className="max-w-4xl mx-auto relative">
           
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.5 }}
-              className="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-2xl relative"
-            >
-              {/* Quote Icon Graphic */}
-              <Quote className="absolute top-8 right-8 w-16 h-16 text-orange-500/10 pointer-events-none" />
+          <div
+            key={current.id}
+            className="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-2xl relative transition-all duration-500"
+          >
+            {/* Quote Icon Graphic */}
+            <Quote className="absolute top-8 right-8 w-16 h-16 text-orange-500/10 pointer-events-none" />
 
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              
+              {/* Employee Photo Column */}
+              <div className="md:col-span-4 flex flex-col items-center text-center">
+                <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-orange-500 shadow-xl mb-4">
+                  <Image
+                    src={current.avatar}
+                    alt={current.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                <h3 className="text-xl font-extrabold text-slate-900">{current.name}</h3>
+                <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">{current.designation}</p>
+                <p className="text-xs text-slate-500 font-medium mt-0.5">{current.department}</p>
                 
-                {/* Employee Photo Column */}
-                <div className="md:col-span-4 flex flex-col items-center text-center">
-                  <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-orange-500 shadow-xl mb-4">
-                    <Image
-                      src={current.avatar}
-                      alt={current.name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-
-                  <h3 className="text-xl font-extrabold text-slate-900">{current.name}</h3>
-                  <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">{current.designation}</p>
-                  <p className="text-xs text-slate-500 font-medium mt-0.5">{current.department}</p>
-                  
-                  <span className="mt-3 px-3 py-1 bg-slate-900 text-white rounded-full text-[10px] font-bold">
-                    {current.tenure}
-                  </span>
-                </div>
-
-                {/* Quote Content Column */}
-                <div className="md:col-span-8 space-y-6">
-                  {/* Star Rating */}
-                  <div className="flex items-center gap-1">
-                    {[...Array(current.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-
-                  {/* Quote Body */}
-                  <blockquote className="text-slate-700 text-base sm:text-lg italic font-medium leading-relaxed">
-                    &ldquo;{current.quote}&rdquo;
-                  </blockquote>
-                </div>
-
+                <span className="mt-3 px-3 py-1 bg-slate-900 text-white rounded-full text-[10px] font-bold">
+                  {current.tenure}
+                </span>
               </div>
-            </motion.div>
-          </AnimatePresence>
+
+              {/* Quote Content Column */}
+              <div className="md:col-span-8 space-y-6">
+                {/* Star Rating */}
+                <div className="flex items-center gap-1">
+                  {[...Array(current.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+
+                {/* Quote Body */}
+                <blockquote className="text-slate-700 text-base sm:text-lg italic font-medium leading-relaxed">
+                  &ldquo;{current.quote}&rdquo;
+                </blockquote>
+              </div>
+
+            </div>
+          </div>
 
           {/* Navigation Controls & Indicators */}
           <div className="flex items-center justify-between mt-8">
@@ -148,14 +130,14 @@ export default function EmployeeTestimonials() {
             <div className="flex items-center gap-3">
               <button
                 onClick={handlePrev}
-                className="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 flex items-center justify-center transition-colors shadow-md"
+                className="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 flex items-center justify-center transition-colors shadow-md cursor-pointer"
                 aria-label="Previous testimonial"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={handleNext}
-                className="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 flex items-center justify-center transition-colors shadow-md"
+                className="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 flex items-center justify-center transition-colors shadow-md cursor-pointer"
                 aria-label="Next testimonial"
               >
                 <ChevronRight className="w-5 h-5" />

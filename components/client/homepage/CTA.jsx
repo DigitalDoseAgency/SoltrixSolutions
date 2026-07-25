@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createContactAction } from "@/actions/contact";
@@ -46,9 +45,7 @@ export default function CTA() {
       >
         <div className="mx-auto px-6 lg:px-16">
           {submitted ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+            <div
               className="bg-zinc-900/40 border border-zinc-800/80 backdrop-blur-md rounded-2xl p-8 text-center max-w-3xl mx-auto"
             >
               <h4 className="text-2xl font-bold text-white mb-2">
@@ -57,7 +54,7 @@ export default function CTA() {
               <p className="text-zinc-300 text-base font-medium">
                 You have successfully subscribed to the Soltrix newsletter feed. We will keep you updated.
               </p>
-            </motion.div>
+            </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               {/* Left Column */}
@@ -168,11 +165,7 @@ export default function CTA() {
       {/* 3. Lower Banner Section */}
       <section className="bg-zinc-50 py-16 dark:bg-zinc-950/20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="rounded-3xl bg-gradient-to-tr from-orange-50/50 to-amber-50/40 dark:from-zinc-900/60 dark:to-zinc-950/40 border border-orange-200 dark:border-zinc-800/80 p-8 sm:p-12 text-center relative overflow-hidden shadow-xl"
           >
             {/* Deco patterns */}
@@ -194,7 +187,7 @@ export default function CTA() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </>

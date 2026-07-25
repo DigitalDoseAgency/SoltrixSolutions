@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState } from "react";
 import { OPEN_POSITIONS } from "./careerData";
 import ApplyModal from "./ApplyModal";
 import { Search, MapPin, Briefcase, Clock, DollarSign, Filter, Sparkles, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -66,41 +65,30 @@ export default function JobOpenings() {
   return (
     <section id="open-positions" className="py-24 bg-slate-900 text-white relative overflow-hidden">
       {/* Background Gradient & Mesh Overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-600/10 via-slate-900 to-slate-950 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-600/10 via-slate-900 to-slate-955 pointer-events-none" />
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-full text-xs font-bold text-orange-400 uppercase tracking-widest"
           >
             <Sparkles className="w-3.5 h-3.5" /> Global Opportunities
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
           >
             Explore Open <span className="text-orange-500">Positions</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+          <p
             className="text-slate-400 text-base sm:text-lg leading-relaxed"
           >
             Find your next career milestone. Filter by practice area, technology skill set, work model, or geographic preference.
-          </motion.p>
+          </p>
         </div>
 
         {/* Filter Bar Controls */}
@@ -119,7 +107,7 @@ export default function JobOpenings() {
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded cursor-pointer"
               >
                 Clear
               </button>
@@ -230,7 +218,7 @@ export default function JobOpenings() {
             </p>
             <button
               onClick={handleResetFilters}
-              className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded-xl shadow-lg transition-colors"
+              className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded-xl shadow-lg transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -238,12 +226,8 @@ export default function JobOpenings() {
         ) : (
           <div className="space-y-6">
             {filteredJobs.map((job) => (
-              <motion.div
+              <div
                 key={job.id}
-                layout
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
                 className="bg-slate-800/60 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-slate-700/80 hover:border-orange-500/50 hover:bg-slate-800/90 shadow-xl transition-all duration-300 group flex flex-col lg:flex-row lg:items-center justify-between gap-6"
               >
                 {/* Left Role Details */}
@@ -298,13 +282,13 @@ export default function JobOpenings() {
                 <div className="shrink-0 flex items-center lg:flex-col justify-between lg:justify-center gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-700/60">
                   <button
                     onClick={() => handleOpenApplyModal(job)}
-                    className="w-full sm:w-auto px-8 py-4 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-2xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 flex items-center justify-center gap-2 text-sm transition-all duration-300 group/btn"
+                    className="w-full sm:w-auto px-8 py-4 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-2xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 flex items-center justify-center gap-2 text-sm transition-all duration-300 group/btn cursor-pointer"
                   >
                     <span>Apply Now</span>
                     <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                   </button>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

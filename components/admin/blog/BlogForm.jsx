@@ -74,6 +74,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
   useEffect(() => {
     if (initialData) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFormData({
         title: initialData.title || "",
         excerpt: initialData.excerpt || "",
@@ -560,7 +561,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <div className="flex flex-col items-center justify-center py-16 text-zinc-400 dark:text-zinc-500">
                           <Eye className="w-10 h-10 mb-2 opacity-50" />
                           <p className="text-sm font-medium">No Markdown content written yet.</p>
-                          <p className="text-xs text-zinc-400 mt-1">Switch to the "Write" tab to start authoring.</p>
+                          <p className="text-xs text-zinc-400 mt-1">Switch to the &quot;Write&quot; tab to start authoring.</p>
                         </div>
                       )}
                     </div>
@@ -632,15 +633,14 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                   />
 
                   {formData.image ? (
-                    <div className="relative rounded-xl overflow-hidden border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 group shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                    <div className="relative rounded-xl overflow-hidden border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 group shadow-sm h-44 w-full">
+                      <Image
                         src={formData.image}
                         alt="Cover Image Preview"
-                        className="w-full h-44 object-cover transition-transform duration-300 group-hover:scale-105"
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                        }}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                         <Button

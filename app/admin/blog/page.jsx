@@ -63,6 +63,7 @@ export default function BlogCMSPage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBlogs();
   }, []);
 
@@ -345,7 +346,7 @@ export default function BlogCMSPage() {
                     colSpan={headers.length}
                     className="px-6 py-10 text-center text-zinc-400 dark:text-zinc-500"
                   >
-                    No articles found in database. Click "New Article" to create one.
+                    No articles found in database. Click &quot;New Article&quot; to create one.
                   </TableCell>
                 </TableRow>
               )}

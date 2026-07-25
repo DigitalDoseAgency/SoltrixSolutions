@@ -1,5 +1,3 @@
-"use client";
-
 import Hero from "@/components/client/homepage/Hero";
 import Logos from "@/components/client/homepage/Logos";
 import Stats from "@/components/client/homepage/Stats";
@@ -17,7 +15,7 @@ export default function HomePage() {
       <Features />
       <Benefits />
       <Logos />
-      
+
       <Testimonials />
       <CEOQuote />
       <CTA />

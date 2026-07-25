@@ -1,7 +1,7 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Users, Award, ShieldCheck, ChevronDown } from "lucide-react";
 
 export default function CareerHero() {
@@ -23,10 +23,7 @@ export default function CareerHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column - Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+          <div
             className="lg:col-span-6 space-y-8"
           >
             {/* Pill Tag */}
@@ -100,13 +97,10 @@ export default function CareerHero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column - Premium Graphic & Photo Composition */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
+          <div
             className="lg:col-span-6 relative flex justify-center lg:justify-end"
           >
             <div className="relative w-full max-w-lg lg:max-w-none">
@@ -153,7 +147,7 @@ export default function CareerHero() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-orange-950/70 via-slate-900/40 to-transparent flex items-center px-6">
+                  <div className="absolute inset-0 bg-gradient-to-r from-orange-955/70 via-slate-900/40 to-transparent flex items-center px-6">
                     <div>
                       <div className="text-orange-400 font-bold text-xs uppercase tracking-wider">Innovation Culture</div>
                       <div className="text-white font-extrabold text-lg">Diverse. Empowered. Global.</div>
@@ -163,11 +157,9 @@ export default function CareerHero() {
 
               </div>
 
-              {/* Floating Framer Motion Glass Cards */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3.5 z-20"
+              {/* Floating Glass Cards */}
+              <div
+                className="absolute -top-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3.5 z-20 animate-bounce"
               >
                 <div className="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-orange-500/30">
                   ⚡
@@ -176,11 +168,9 @@ export default function CareerHero() {
                   <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Career Acceleration</div>
                   <div className="text-sm font-extrabold text-slate-900">Fast-Track Leadership</div>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              <div
                 className="absolute -bottom-4 -right-4 bg-slate-900/90 text-white backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-slate-800 flex items-center gap-3.5 z-20"
               >
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold">
@@ -190,10 +180,10 @@ export default function CareerHero() {
                   <div className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">100% Sponsored</div>
                   <div className="text-sm font-bold text-white">AWS & ServiceNow Certs</div>
                 </div>
-              </motion.div>
+              </div>
 
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

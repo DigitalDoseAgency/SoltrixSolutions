@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import React from "react";
 import { HIRING_PROCESS_STEPS } from "./careerData";
 import { FileText, Search, MessageSquare, Code, Cpu, UserCheck, Award, Rocket } from "lucide-react";
 
@@ -25,34 +25,23 @@ export default function HiringProcess() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
           >
             Transparent Evaluation
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
           >
             Our Simple <span className="text-orange-500">Hiring Process</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+          <p
             className="text-slate-600 text-base sm:text-lg leading-relaxed"
           >
             We respect your time. Our streamlined 8-step journey is designed to be transparent, collaborative, and completed within 10–14 business days.
-          </motion.p>
+          </p>
         </div>
 
         {/* Timeline Desktop Grid / Mobile Stack */}
@@ -62,17 +51,12 @@ export default function HiringProcess() {
           <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-slate-100 -translate-y-1/2 z-0" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-            {HIRING_PROCESS_STEPS.map((step, idx) => {
+            {HIRING_PROCESS_STEPS.map((step) => {
               const IconComponent = ICON_MAP[step.iconName] || FileText;
 
               return (
-                <motion.div
+                <div
                   key={step.number}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  whileHover={{ y: -6 }}
                   className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/40 hover:border-orange-500/40 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 flex flex-col justify-between group relative"
                 >
                   {/* Top Step Number & Icon */}
@@ -100,7 +84,7 @@ export default function HiringProcess() {
                     <span>Stage {step.number} of 08</span>
                     <span className="text-orange-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Fast Feedback →</span>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>

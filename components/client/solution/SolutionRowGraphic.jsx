@@ -1,21 +1,11 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import { Users, Sparkles, CheckCircle2, ShieldCheck, Cpu, Monitor } from "lucide-react";
 
 export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }) => {
-  // We render custom vector illustrations based on the index (0, 1, 2, 3)
-  const animProps = {
-    animate: { y: [0, -6, 0] },
-    transition: { repeat: Infinity, duration: 4 + index, ease: "easeInOut" }
-  };
-
   if (index === 0) {
     // Overview Illustration: Analytics Dashboard
     return (
-      <motion.div 
-        {...animProps}
+      <div 
         className="w-full max-w-[440px] aspect-[16/10] bg-white/70 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-850 shadow-lg rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between"
       >
         <div className="absolute inset-0 bg-[radial-gradient(#80808008_1px,transparent_1px)] bg-[size:12px_12px]" />
@@ -37,7 +27,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
                 </linearGradient>
               </defs>
               <circle cx="40" cy="40" r="34" className="stroke-zinc-100 dark:stroke-zinc-800" strokeWidth="6" fill="transparent" />
-              <motion.circle 
+              <circle 
                 cx="40" 
                 cy="40" 
                 r="34" 
@@ -45,9 +35,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
                 strokeWidth="6" 
                 fill="transparent" 
                 strokeDasharray="213"
-                initial={{ strokeDashoffset: 213 }}
-                animate={{ strokeDashoffset: 50 }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
+                strokeDashoffset="50"
               />
             </svg>
             <span className="absolute text-sm font-extrabold text-zinc-800 dark:text-white">82%</span>
@@ -62,15 +50,14 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
           <div className="h-2.5 w-16 rounded bg-zinc-200 dark:bg-zinc-800" />
           <div className="h-2 w-8 rounded bg-orange-500/20" />
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   if (index === 1) {
     // Feature 1: Process workflow mapper
     return (
-      <motion.div 
-        {...animProps}
+      <div 
         className="w-full max-w-[440px] aspect-[16/10] bg-white/70 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-850 shadow-lg rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between"
       >
         <div className="absolute inset-0 bg-[radial-gradient(#80808008_1px,transparent_1px)] bg-[size:12px_12px]" />
@@ -90,13 +77,11 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
           {/* Connector SVG */}
           <div className="absolute inset-x-12 top-1/2 -translate-y-1/2 h-4 z-0">
             <svg className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <motion.line 
+              <line 
                 x1="0" y1="8" x2="100%" y2="8" 
                 stroke={svgGradients.stop1} 
                 strokeWidth="2" 
                 strokeDasharray="4 4"
-                animate={{ strokeDashoffset: [0, -16] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
               />
             </svg>
           </div>
@@ -114,15 +99,14 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
           <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
           <div className="h-2.5 w-3/4 rounded bg-zinc-200 dark:bg-zinc-800" />
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   if (index === 2) {
     // Feature 2: Database / Secure CMDB
     return (
-      <motion.div 
-        {...animProps}
+      <div 
         className="w-full max-w-[440px] aspect-[16/10] bg-white/70 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-850 shadow-lg rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between"
       >
         <div className="absolute inset-0 bg-[radial-gradient(#80808008_1px,transparent_1px)] bg-[size:12px_12px]" />
@@ -135,13 +119,13 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
 
         {/* Database table block */}
         <div className="flex gap-4 py-4 z-10">
-          <div className="w-1/2 rounded-xl bg-zinc-50 dark:bg-zinc-955 p-3 border border-zinc-150 p-[12px] rounded-lg">
+          <div className="w-1/2 rounded-xl bg-zinc-50 dark:bg-zinc-955 border border-zinc-150 p-[12px] rounded-lg">
             <div className="h-2.5 w-3/4 rounded bg-indigo-500/20" />
             <div className="h-2 w-full rounded bg-zinc-200 dark:bg-zinc-800" />
             <div className="h-2 w-5/6 rounded bg-zinc-200 dark:bg-zinc-800" />
             <div className="h-2 w-2/3 rounded bg-zinc-200 dark:bg-zinc-800" />
           </div>
-          <div className="w-1/2 rounded-xl bg-zinc-50 dark:bg-zinc-955 p-3 border border-zinc-850 p-[12px] rounded-lg relative">
+          <div className="w-1/2 rounded-xl bg-zinc-50 dark:bg-zinc-955 border border-zinc-850 p-[12px] rounded-lg relative">
             <div className="h-2.5 w-3/4 rounded bg-orange-500/20" />
             <div className="h-2 w-full rounded bg-zinc-200 dark:bg-zinc-800" />
             <div className="h-2 w-5/6 rounded bg-zinc-200 dark:bg-zinc-800" />
@@ -158,14 +142,13 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
           </div>
           <div className="h-4 w-12 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[8px] font-black uppercase tracking-wider flex items-center justify-center">Verified</div>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   // Feature 3: Service Portal / Catalog Mock Grid
   return (
-    <motion.div 
-      {...animProps}
+    <div 
       className="w-full max-w-[440px] aspect-[16/10] bg-white/70 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-850 shadow-lg rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between"
     >
       <div className="absolute inset-0 bg-[radial-gradient(#80808008_1px,transparent_1px)] bg-[size:12px_12px]" />
@@ -187,7 +170,7 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
             <div className="h-1.5 w-1/2 rounded bg-zinc-200 dark:bg-zinc-800" />
           </div>
         </div>
-        <div className="rounded-lg bg-zinc-50 dark:bg-zinc-955 p-2 border border-zinc-100 dark:border-zinc-850 flex items-center gap-2">
+        <div className="rounded-lg bg-zinc-50 dark:bg-zinc-955 p-2 border border-zinc-100 dark:border-zinc-800 flex items-center gap-2">
           <div className="h-7 w-7 rounded bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center shrink-0">
             <Monitor className="h-4 w-4 text-zinc-550" />
           </div>
@@ -201,6 +184,6 @@ export const SolutionRowGraphic = ({ type, index, titleGradients, svgGradients }
         <div className="h-2.5 w-24 rounded bg-zinc-200 dark:bg-zinc-800" />
         <div className="h-6 w-16 rounded-lg bg-orange-500 text-white font-bold text-[9px] uppercase tracking-wider flex items-center justify-center shadow-sm">Order</div>
       </div>
-    </motion.div>
+    </div>
   );
 };

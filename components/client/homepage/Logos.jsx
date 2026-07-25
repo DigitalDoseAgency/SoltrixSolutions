@@ -1,8 +1,5 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function Logos() {
   const logos = [
@@ -33,15 +30,11 @@ export default function Logos() {
           {/* Subtle background glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-12 bg-orange-500/10 dark:bg-orange-500/5 blur-2xl rounded-full pointer-events-none" />
           
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          <h2
             className="relative z-10 text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2"
           >
             Companies that rely on Soltrix to manage customers
-          </motion.h2>
+          </h2>
           
           {/* Flat rectangular tech underline (no curves) */}
           <div className="w-16 h-1 bg-orange-500 mt-4 shadow-[0_2px_10px_rgba(249,115,22,0.4)]" />
@@ -61,7 +54,7 @@ export default function Logos() {
                 src={logo.src}
                 alt={logo.name}
                 fill
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="150px"
                 className="object-contain transition-all duration-300 group-hover:scale-102"
               />
             </div>
@@ -79,7 +72,7 @@ export default function Logos() {
                 src={logo.src}
                 alt={logo.name}
                 fill
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="150px"
                 className="object-contain transition-all duration-300 group-hover:scale-102"
               />
             </div>

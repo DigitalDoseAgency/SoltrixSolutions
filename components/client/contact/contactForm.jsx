@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { createContactAction } from "@/actions/contact";
@@ -15,9 +14,9 @@ export default function ContactForm() {
     subject: "ServiceNow Upgrade",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
+  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
 
   const subjects = [
     "ServiceNow Upgrade",
@@ -26,13 +25,21 @@ export default function ContactForm() {
     "General Inquiry",
   ];
 
-  const processSubmit = async (payload) => {
-    setIsSubmitting(true);
-    setErrorMsg("");
+  const processSubmit = async (dataToSubmit) => {
+    setLoading(true);
+    setError("");
 
     try {
-      const res = await createContactAction(payload);
-      if (res?.success) {
+      const formPayload = new FormData();
+      formPayload.append("firstName", dataToSubmit.name || "");
+      formPayload.append("email", dataToSubmit.email || "");
+      formPayload.append("phone", dataToSubmit.phone || "");
+      formPayload.append("message", dataToSubmit.message || "");
+      formPayload.append("company", dataToSubmit.subject || "Contact Inquiry");
+
+      const result = await createContactAction(formPayload);
+
+      if (result?.success) {
         setSuccess(true);
         setFormData({
           name: "",
@@ -42,13 +49,12 @@ export default function ContactForm() {
           message: "",
         });
       } else {
-        setErrorMsg(res?.error || "Failed to send message. Please try again.");
+        setError(result?.error || "Something went wrong. Please try again.");
       }
     } catch (err) {
-      console.error("Error submitting contact form:", err);
-      setErrorMsg("An unexpected error occurred. Please try again.");
+      setError("An unexpected error occurred. Please try again later.");
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
     }
   };
 
@@ -57,74 +63,37 @@ export default function ContactForm() {
     await processSubmit(formData);
   };
 
-  const handleFormAction = async (formDataPayload) => {
-    if (formDataPayload && typeof formDataPayload.get === "function") {
-      const nameVal = formDataPayload.get("name") || formData.name;
-      const emailVal = formDataPayload.get("email") || formData.email;
-      const phoneVal = formDataPayload.get("phone") || formData.phone;
-      const subjectVal = formDataPayload.get("subject") || formData.subject;
-      const messageVal = formDataPayload.get("message") || formData.message;
-
-      await processSubmit({
-        name: nameVal,
-        email: emailVal,
-        phone: phoneVal,
-        subject: subjectVal,
-        message: messageVal,
-      });
-    } else {
-      await processSubmit(formData);
-    }
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
-    <motion.div
+    <div
       className="lg:col-span-7 bg-white/70 dark:bg-zinc-950/70 border border-zinc-200/50 dark:border-zinc-800/50 backdrop-blur-xl rounded-[32px] p-8 sm:p-12 shadow-2xl relative"
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      <AnimatePresence mode="wait">
-        {success ? (
-          <motion.div
-            key="success"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            className="py-12 text-center flex flex-col items-center justify-center"
+      {success ? (
+        <div className="py-12 text-center flex flex-col items-center justify-center">
+          <p className="text-zinc-600 dark:text-zinc-400 max-w-sm sm:text-base leading-relaxed font-medium mb-8">
+            Thank you for reaching out to Soltrix. One of our lead PPM and ServiceNow solutions architects will follow up with you shortly.
+          </p>
+          <Button
+            variant="outline"
+            onClick={() => setSuccess(false)}
+            className="rounded-xl px-6 py-5 font-bold uppercase tracking-wider hover:scale-105 transition-transform cursor-pointer"
           >
-            <div className="p-4 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 mb-6">
-              <CheckCircle className="h-12 w-12" />
-            </div>
-            <h3 className="text-2xl font-black text-zinc-900 dark:text-white uppercase tracking-tight mb-3">
-              Message Sent Successfully!
-            </h3>
-            <p className="text-zinc-600 dark:text-zinc-400 max-w-sm sm:text-base leading-relaxed font-medium mb-8">
-              Thank you for reaching out to Soltrix. One of our lead PPM and ServiceNow solutions architects will follow up with you shortly.
-            </p>
-            <Button
-              variant="outline"
-              onClick={() => setSuccess(false)}
-              className="rounded-xl px-6 py-5 font-bold uppercase tracking-wider hover:scale-105 transition-transform cursor-pointer"
-            >
-              Send Another Message
-            </Button>
-          </motion.div>
-        ) : (
+            Send Another Message
+          </Button>
+        </div>
+      ) : (
           <form
             key="form"
             onSubmit={handleSubmit}
-            action={handleFormAction}
             className="space-y-8 text-left"
           >
-            {errorMsg && (
+            {error && (
               <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-xs font-semibold">
-                {errorMsg}
+                {error}
               </div>
             )}
 
@@ -224,15 +193,14 @@ export default function ContactForm() {
             {/* Submit Button */}
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={loading}
               className="w-full h-12 bg-zinc-950 text-white hover:bg-zinc-900 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100 rounded-xl font-bold uppercase tracking-wider shadow-lg hover:scale-102 active:scale-98 transition-all duration-200 gap-2 cursor-pointer"
             >
-              <span>{isSubmitting ? "Sending Project Data..." : "Submit Inquiry"}</span>
-              {!isSubmitting && <ArrowRight className="h-4 w-4" />}
+              <span>{loading ? "Sending Project Data..." : "Submit Inquiry"}</span>
+              {!loading && <ArrowRight className="h-4 w-4" />}
             </Button>
           </form>
         )}
-      </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import Image from "next/image";
 
@@ -53,16 +52,7 @@ export default function Testimonials() {
         {/* Testimonials Grid (1 Row on Desktop, Stacked on Mobile) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-10 pt-4 pb-8">
           {reviews.map((rev, index) => (
-            <InteractiveReviewCard
-              key={index}
-              rev={rev}
-              index={index}
-              gradientClass={themeGradient}
-              borderClass={borderGradient}
-              glowColor={glowGradient}
-              lineClass={lineColor}
-              starClass={starColor}
-            />
+            <TestimonialCard key={index} rev={rev} index={index} />
           ))}
         </div>
 
@@ -71,30 +61,54 @@ export default function Testimonials() {
   );
 }
 
-function InteractiveReviewCard({ rev, index, gradientClass, borderClass, glowColor, lineClass, starClass }) {
-  const cardRef = useRef(null);
+function TestimonialCard({ rev, index }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const cardRef = useRef(null);
+
+  // Gradient themes based on card index
+  const cardGradients = [
+    {
+      gradient: "from-orange-500 to-amber-500",
+      border: "border-orange-500/30 dark:border-orange-500/20",
+      glow: "rgba(249,115,22,0.15)",
+      star: "fill-orange-500 text-orange-500",
+      line: "bg-orange-500"
+    },
+    {
+      gradient: "from-indigo-500 to-purple-500",
+      border: "border-indigo-500/30 dark:border-indigo-500/20",
+      glow: "rgba(99,102,241,0.15)",
+      star: "fill-indigo-500 text-indigo-500",
+      line: "bg-indigo-500"
+    },
+    {
+      gradient: "from-emerald-500 to-teal-500",
+      border: "border-emerald-500/30 dark:border-emerald-500/20",
+      glow: "rgba(16,185,129,0.15)",
+      star: "fill-emerald-500 text-emerald-500",
+      line: "bg-emerald-500"
+    }
+  ];
+
+  const currentTheme = cardGradients[index % cardGradients.length];
+  const gradientClass = currentTheme.gradient;
+  const borderClass = currentTheme.border;
+  const glowColor = currentTheme.glow;
+  const starClass = currentTheme.star;
+  const lineClass = currentTheme.line;
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setCoords({ x, y });
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCoords({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
   };
 
   return (
-    <motion.div
+    <div
       ref={cardRef}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        delay: index * 0.1,
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1],
-      }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -109,7 +123,7 @@ function InteractiveReviewCard({ rev, index, gradientClass, borderClass, glowCol
       />
 
       {/* Protruding Avatar Image at Top Right */}
-      <div className="absolute top-[-40px] right-6 h-20 w-20 rounded-full border-4 border-white dark:border-zinc-950 bg-zinc-100 dark:bg-zinc-900 overflow-hidden shadow-xl z-20 hover:scale-105 transition-transform duration-300">
+      <div className="absolute top-[-40px] right-6 h-20 w-20 rounded-full border-4 border-white dark:border-zinc-955 bg-zinc-100 dark:bg-zinc-900 overflow-hidden shadow-xl z-20 hover:scale-105 transition-transform duration-300">
         <Image
           src={rev.image}
           alt={rev.author}
@@ -125,8 +139,7 @@ function InteractiveReviewCard({ rev, index, gradientClass, borderClass, glowCol
           <span className="text-base font-extrabold tracking-wide leading-tight">{rev.author}</span>
           <span className="text-[10px] opacity-90 font-bold uppercase tracking-widest mt-0.5">{rev.company}</span>
         </div>
-        {/* Folding Corner Shadow */}
-        <div className="absolute left-0 top-full w-2 h-2 bg-zinc-950 [clip-path:polygon(100%_0,0_0,100%_100%)] filter brightness-50" />
+        <div className="absolute left-0 top-full w-2 h-2 bg-zinc-955 [clip-path:polygon(100%_0,0_0,100%_100%)] filter brightness-50" />
       </div>
 
       {/* Card Content Wrapper */}
@@ -146,13 +159,13 @@ function InteractiveReviewCard({ rev, index, gradientClass, borderClass, glowCol
           </p>
         </div>
 
-        {/* Footer Details: Designation */}
+        {/* Footer Details */}
         <div className="flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800/60 pt-4 mt-auto">
           <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 tracking-wider">
             {rev.role}
           </span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState } from "react";
 import { FAQ_ITEMS } from "./careerData";
 import { Plus, Minus, HelpCircle, Search } from "lucide-react";
 
@@ -33,34 +32,23 @@ export default function CareerFAQ() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
           >
             Got Questions?
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
           >
             Frequently Asked <span className="text-orange-500">Questions</span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+          <p
             className="text-slate-600 text-base sm:text-lg leading-relaxed"
           >
             Everything you need to know about applying, interviewing, culture, and benefits at Soltrix.
-          </motion.p>
+          </p>
         </div>
 
         {/* Search & Category Filter Controls */}
@@ -104,11 +92,8 @@ export default function CareerFAQ() {
               const isOpen = openId === faq.id;
 
               return (
-                <motion.div
+                <div
                   key={faq.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   className="bg-white rounded-2xl border border-slate-200/80 shadow-md shadow-slate-200/40 overflow-hidden transition-all duration-300"
                 >
                   <button
@@ -126,21 +111,12 @@ export default function CareerFAQ() {
                     </div>
                   </button>
 
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <div className="px-6 pb-6 pt-0 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 mt-2">
-                          <p className="pt-4">{faq.answer}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  {isOpen && (
+                    <div className="px-6 pb-6 pt-0 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 mt-2 transition-all duration-300">
+                      <p className="pt-4">{faq.answer}</p>
+                    </div>
+                  )}
+                </div>
               );
             })
           )}

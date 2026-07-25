@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 
 // ── Per-category image maps ─────────────────────────────────────────────────
 const TAB_IMAGES = {
@@ -38,25 +37,19 @@ export const SolutionTabGraphic = ({ index, category }) => {
     const src = images[index] ?? images[0];
 
     return (
-      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9]  shadow-2xl overflow-hidden select-none p-2 sm:p-3">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${category}-${index}`}
-            initial={{ opacity: 0, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full h-full"
-          >
-            <Image
-              src={src}
-              alt={`${category} tab ${index + 1}`}
-              fill
-              className="object-contain"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          </motion.div>
-        </AnimatePresence>
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] shadow-2xl overflow-hidden select-none p-2 sm:p-3">
+        <div
+          key={`${category}-${index}`}
+          className="relative w-full h-full transition-all duration-300"
+        >
+          <Image
+            src={src}
+            alt={`${category} tab ${index + 1}`}
+            fill
+            className="object-contain"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </div>
       </div>
     );
   }

@@ -98,14 +98,14 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
 
           {/* Featured Image */}
           {blog.image && (
-            <div className="flex items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden my-4 border border-zinc-200 dark:border-zinc-800">
+              <Image
                 src={blog.image}
                 alt={blog.title}
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
+                fill
+                unoptimized
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover"
               />
             </div>
           )}

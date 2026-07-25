@@ -1,18 +1,11 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 export default function CEOQuote() {
   return (
     <section className="bg-zinc-50 dark:bg-zinc-950/20  ">
       <div className="">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className="relative  overflow-hidden bg-zinc-950 border border-zinc-800 shadow-2xl min-h-[500px] grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Background Image with Dark Blue / Orange overlay */}
@@ -21,8 +14,8 @@ export default function CEOQuote() {
               src="/images/city_skyline.png"
               alt="City Skyline"
               fill
+              sizes="100vw"
               className="object-cover opacity-75 filter "
-              priority
             />
             {/* Themed Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-black via-black/75 to-transparent" />
@@ -74,7 +67,7 @@ export default function CEOQuote() {
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

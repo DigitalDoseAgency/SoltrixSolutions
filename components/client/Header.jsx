@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
   Mail,
@@ -254,14 +253,11 @@ export default function Header() {
   const isHeroTransparent = pathname === "/" && !scrolled;
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+    <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
         isHeroTransparent
           ? "bg-transparent backdrop-blur-none shadow-none"
-          : "bg-white/90 backdrop-blur-md dark:bg-zinc-950/90 shadow-lg shadow-zinc-900/5 dark:shadow-zinc-950/30"
+          : "bg-white/90 backdrop-blur-md dark:bg-zinc-955/90 shadow-lg shadow-zinc-900/5 dark:shadow-zinc-955/30"
       }`}
     >
       {/* Top utility row — hidden on homepage hero, visible once scrolled or on other pages */}
@@ -277,28 +273,22 @@ export default function Header() {
             {/* Left Side: Animated Ticker */}
             <div className="flex items-center gap-2 w-full lg:w-auto justify-center lg:justify-start">
               <div className="relative h-5 w-[320px] sm:w-[360px] overflow-hidden flex items-center">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={announcementIndex}
-                    initial={{ y: 12, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -12, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute flex items-center gap-1.5 whitespace-nowrap"
-                  >
-                    {(() => {
-                      const Icon = announcements[announcementIndex].icon;
-                      return (
-                        <>
-                          <Icon className="h-4 w-4 text-white" />
-                          <span className="font-semibold text-white">
-                            {announcements[announcementIndex].text}
-                          </span>
-                        </>
-                      );
-                    })()}
-                  </motion.div>
-                </AnimatePresence>
+                <div
+                  key={announcementIndex}
+                  className="absolute flex items-center gap-1.5 whitespace-nowrap transition-all duration-350"
+                >
+                  {(() => {
+                    const Icon = announcements[announcementIndex].icon;
+                    return (
+                      <>
+                        <Icon className="h-4 w-4 text-white" />
+                        <span className="font-semibold text-white">
+                          {announcements[announcementIndex].text}
+                        </span>
+                      </>
+                    );
+                  })()}
+                </div>
               </div>
             </div>
 
@@ -342,12 +332,7 @@ export default function Header() {
       <div className="mx-auto  px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <motion.div
-            className="flex-shrink-0"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/Soltrix_Logo.png"
@@ -361,15 +346,10 @@ export default function Header() {
                 unoptimized
               />
             </Link>
-          </motion.div>
+          </div>
 
           {/* Desktop Nav */}
-          <motion.nav
-            className="hidden lg:flex items-center gap-8"
-            variants={navContainer}
-            initial="hidden"
-            animate="visible"
-          >
+          <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => {
               const isActive =
                 pathname === link.href ||
@@ -383,9 +363,8 @@ export default function Header() {
                   link.id === "industries";
 
                 return (
-                  <motion.div
+                  <div
                     key={link.name}
-                    variants={navItem}
                     className="relative"
                     onMouseEnter={() => setActiveDropdown(link.id)}
                     onMouseLeave={() => setActiveDropdown(null)}
@@ -405,14 +384,8 @@ export default function Header() {
                           className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                         />
                         {isActive && (
-                          <motion.span
-                            layoutId="activeNav"
+                          <span
                             className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]"
-                            transition={{
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 30,
-                            }}
                           />
                         )}
                       </span>
@@ -432,149 +405,133 @@ export default function Header() {
                           className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                         />
                         {isActive && (
-                          <motion.span
-                            layoutId="activeNav"
+                          <span
                             className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]"
-                            transition={{
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 30,
-                            }}
                           />
                         )}
                       </Link>
                     )}
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          key={link.id}
-                          initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                          transition={{
-                            duration: 0.25,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          className={`absolute left-1/2 top-full pt-3 z-50 rounded-[28px] border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/10 dark:shadow-black/40 overflow-hidden ${
-                            link.id === "services"
-                              ? "-translate-x-[40%] w-[640px]"
-                              : link.id === "solutions"
-                                ? "-translate-x-[60%] w-[680px]"
-                                : "-translate-x-[75%] w-[720px]"
-                          }`}
-                        >
-                          {/* SERVICES DROPDOWN */}
-                          {link.id === "services" && (
-                            <div className="w-full p-6">
-                              <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
-                                Our Core Capabilities
-                              </span>
-                              <div className="grid grid-cols-2 gap-4">
-                                {link.submenu.map((subItem) => {
-                                  const Icon = subItem.icon;
-                                  return (
-                                    <Link
-                                      key={subItem.name}
-                                      href={subItem.href}
-                                      onClick={() => setActiveDropdown(null)}
-                                      className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
-                                    >
-                                      <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
-                                        <Icon className="h-5 w-5" />
-                                      </div>
-                                      <div className="flex flex-col">
-                                        <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
-                                          {subItem.name}
-                                        </span>
-                                        <span className=" text-zinc-550 dark:text-zinc-400 leading-normal mt-0.5">
-                                          {subItem.desc}
-                                        </span>
-                                      </div>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
+                    {isOpen && (
+                      <div
+                        key={link.id}
+                        className={`absolute left-1/2 top-full pt-3 z-50 rounded-[28px] border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-955 shadow-2xl shadow-zinc-900/10 dark:shadow-black/40 overflow-hidden ${
+                          link.id === "services"
+                            ? "-translate-x-[40%] w-[640px]"
+                            : link.id === "solutions"
+                              ? "-translate-x-[60%] w-[680px]"
+                              : "-translate-x-[75%] w-[720px]"
+                        }`}
+                      >
+                        {/* SERVICES DROPDOWN */}
+                        {link.id === "services" && (
+                          <div className="w-full p-6">
+                            <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
+                              Our Core Capabilities
+                            </span>
+                            <div className="grid grid-cols-2 gap-4">
+                              {link.submenu.map((subItem) => {
+                                const Icon = subItem.icon;
+                                return (
+                                  <Link
+                                    key={subItem.name}
+                                    href={subItem.href}
+                                    onClick={() => setActiveDropdown(null)}
+                                    className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
+                                  >
+                                    <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                      <Icon className="h-5 w-5" />
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                                        {subItem.name}
+                                      </span>
+                                      <span className=" text-zinc-550 dark:text-zinc-400 leading-normal mt-0.5">
+                                        {subItem.desc}
+                                      </span>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
                             </div>
-                          )}
+                          </div>
+                        )}
 
-                          {/* SOLUTIONS DROPDOWN */}
-                          {link.id === "solutions" && (
-                            <div className="w-full p-6">
-                              <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
-                                Enterprise Solutions
-                              </span>
-                              <div className="grid grid-cols-2 gap-4">
-                                {link.submenu.map((subItem) => {
-                                  const Icon = subItem.icon;
-                                  return (
-                                    <Link
-                                      key={subItem.name}
-                                      href={subItem.href}
-                                      onClick={() => setActiveDropdown(null)}
-                                      className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
-                                    >
-                                      <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
-                                        <Icon className="h-5 w-5" />
-                                      </div>
-                                      <div className="flex flex-col">
-                                        <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
-                                          {subItem.name}
-                                        </span>
-                                        <span className=" text-zinc-550 dark:text-zinc-400 leading-normal mt-0.5">
-                                          {subItem.desc}
-                                        </span>
-                                      </div>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
+                        {/* SOLUTIONS DROPDOWN */}
+                        {link.id === "solutions" && (
+                          <div className="w-full p-6">
+                            <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
+                              Enterprise Solutions
+                            </span>
+                            <div className="grid grid-cols-2 gap-4">
+                              {link.submenu.map((subItem) => {
+                                const Icon = subItem.icon;
+                                return (
+                                  <Link
+                                    key={subItem.name}
+                                    href={subItem.href}
+                                    onClick={() => setActiveDropdown(null)}
+                                    className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
+                                  >
+                                    <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                      <Icon className="h-5 w-5" />
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                                        {subItem.name}
+                                      </span>
+                                      <span className=" text-zinc-550 dark:text-zinc-400 leading-normal mt-0.5">
+                                        {subItem.desc}
+                                      </span>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
                             </div>
-                          )}
+                          </div>
+                        )}
 
-                          {/* INDUSTRIES DROPDOWN */}
-                          {link.id === "industries" && (
-                            <div className="w-full p-6">
-                              <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
-                                Tailored Solutions By Industry
-                              </span>
-                              <div className="grid grid-cols-2 gap-4">
-                                {link.submenu.map((subItem) => {
-                                  const Icon = subItem.icon;
-                                  return (
-                                    <Link
-                                      key={subItem.name}
-                                      href={subItem.href}
-                                      onClick={() => setActiveDropdown(null)}
-                                      className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
-                                    >
-                                      <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
-                                        <Icon className="h-5 w-5" />
-                                      </div>
-                                      <div className="flex flex-col">
-                                        <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
-                                          {subItem.name}
-                                        </span>
-                                        <span className=" text-zinc-555 dark:text-zinc-400 leading-normal mt-0.5">
-                                          {subItem.desc}
-                                        </span>
-                                      </div>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
+                        {/* INDUSTRIES DROPDOWN */}
+                        {link.id === "industries" && (
+                          <div className="w-full p-6">
+                            <span className=" font-bold uppercase tracking-wider text-orange-500/80 dark:text-orange-400 px-3 block mb-4">
+                              Tailored Solutions By Industry
+                            </span>
+                            <div className="grid grid-cols-2 gap-4">
+                              {link.submenu.map((subItem) => {
+                                const Icon = subItem.icon;
+                                return (
+                                  <Link
+                                    key={subItem.name}
+                                    href={subItem.href}
+                                    onClick={() => setActiveDropdown(null)}
+                                    className="group flex items-start gap-4 rounded-2xl p-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 border border-transparent hover:border-zinc-100 dark:hover:border-zinc-800/60 transition-all duration-300"
+                                  >
+                                    <div className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-xl bg-orange-50 dark:bg-orange-950/30 text-orange-600 dark:text-orange-400 group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                                      <Icon className="h-5 w-5" />
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <span className="text-lg font-medium text-zinc-900 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors duration-200">
+                                        {subItem.name}
+                                      </span>
+                                      <span className=" text-zinc-555 dark:text-zinc-400 leading-normal mt-0.5">
+                                        {subItem.desc}
+                                      </span>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
                             </div>
-                          )}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 );
               }
 
               return (
-                <motion.div
+                <div
                   key={link.name}
-                  variants={navItem}
                   className="relative"
                 >
                   <Link
@@ -588,31 +545,20 @@ export default function Header() {
                     }`}
                   >
                     {link.name}
-                    {/* Animated active underline */}
+                    {/* Active underline */}
                     {isActive && (
-                      <motion.span
-                        layoutId="activeNav"
+                      <span
                         className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 shadow-[0_0_8px_rgba(249,115,22,0.8)]"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
                       />
                     )}
                   </Link>
-                </motion.div>
+                </div>
               );
             })}
-          </motion.nav>
+          </nav>
 
           {/* Mobile menu button */}
-          <motion.div
-            className="flex lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
+          <div className="flex lg:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={`inline-flex items-center justify-center rounded-xl p-2.5 focus:outline-none transition-colors ${
@@ -622,184 +568,156 @@ export default function Header() {
               }`}
             >
               <span className="sr-only">Open main menu</span>
-              <AnimatePresence mode="wait" initial={false}>
-                {isOpen ? (
-                  <motion.svg
-                    key="close"
-                    className="h-8 w-8"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="1.5"
-                    stroke="currentColor"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </motion.svg>
-                ) : (
-                  <motion.svg
-                    key="menu"
-                    className="h-8 w-8"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="1.5"
-                    stroke="currentColor"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                    />
-                  </motion.svg>
-                )}
-              </AnimatePresence>
+              {isOpen ? (
+                <svg
+                  className="h-8 w-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="h-8 w-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.5"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                  />
+                </svg>
+              )}
             </button>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="lg:hidden border-t border-zinc-100 bg-white px-2 pt-2 pb-4 dark:border-zinc-800 dark:bg-zinc-950 overflow-hidden"
-            variants={mobileMenuVariants}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-          >
-            <div className="space-y-1">
-              {navLinks.map((link) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.submenu && pathname.startsWith(link.href));
+      {isOpen && (
+        <div
+          className="lg:hidden border-t border-zinc-100 bg-white px-2 pt-2 pb-4 dark:border-zinc-800 dark:bg-zinc-955 overflow-hidden"
+        >
+          <div className="space-y-1">
+            {navLinks.map((link) => {
+              const isActive =
+                pathname === link.href ||
+                (link.submenu && pathname.startsWith(link.href));
 
-                if (link.submenu) {
-                  let isSubmenuOpen = false;
-                  let setSubmenuOpen = null;
-                  if (link.id === "services") {
-                    isSubmenuOpen = mobileServicesOpen;
-                    setSubmenuOpen = setMobileServicesOpen;
-                  } else if (link.id === "solutions") {
-                    isSubmenuOpen = mobileSolutionsOpen;
-                    setSubmenuOpen = setMobileSolutionsOpen;
-                  } else if (link.id === "industries") {
-                    isSubmenuOpen = mobileIndustriesOpen;
-                    setSubmenuOpen = setMobileIndustriesOpen;
-                  }
-
-                  return (
-                    <motion.div
-                      key={link.name}
-                      variants={mobileNavItem}
-                      className="space-y-1"
-                    >
-                      <button
-                        onClick={() =>
-                          setSubmenuOpen && setSubmenuOpen(!isSubmenuOpen)
-                        }
-                        className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-base font-medium transition-colors ${
-                          isActive
-                            ? "bg-orange-50 text-orange-600 border-l-2 border-orange-500 dark:bg-orange-950/30 dark:text-orange-400"
-                            : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
-                        }`}
-                      >
-                        <span>{link.name}</span>
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${isSubmenuOpen ? "rotate-180" : ""}`}
-                        />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isSubmenuOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{
-                              duration: 0.3,
-                              ease: [0.16, 1, 0.3, 1],
-                            }}
-                            className="pl-4 space-y-1 overflow-hidden"
-                          >
-                            {link.id !== "solutions" &&
-                              link.id !== "services" &&
-                              link.id !== "industries" && (
-                                <Link
-                                  href={link.href}
-                                  onClick={() => {
-                                    setIsOpen(false);
-                                    setSubmenuOpen && setSubmenuOpen(false);
-                                  }}
-                                  className={`block rounded-md px-3 py-1.5  font-semibold transition-colors ${
-                                    pathname === link.href
-                                      ? "text-orange-600 dark:text-orange-400"
-                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-300"
-                                  }`}
-                                >
-                                  All {link.name} Overview
-                                </Link>
-                              )}
-                            {link.submenu.map((subItem) => {
-                              const isSubActive = pathname === subItem.href;
-                              const SubIcon = subItem.icon;
-                              return (
-                                <Link
-                                  key={subItem.name}
-                                  href={subItem.href}
-                                  onClick={() => {
-                                    setIsOpen(false);
-                                    setSubmenuOpen && setSubmenuOpen(false);
-                                  }}
-                                  className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-300 ${
-                                    isSubActive
-                                      ? "text-orange-600 dark:text-orange-400 bg-orange-50/50 dark:bg-orange-950/20"
-                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50/60 dark:hover:bg-zinc-900/20"
-                                  }`}
-                                >
-                                  {SubIcon && (
-                                    <SubIcon className="h-4.5 w-4.5 text-orange-500 dark:text-orange-450" />
-                                  )}
-                                  <span>{subItem.name}</span>
-                                </Link>
-                              );
-                            })}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
-                  );
+              if (link.submenu) {
+                let isSubmenuOpen = false;
+                let setSubmenuOpen = null;
+                if (link.id === "services") {
+                  isSubmenuOpen = mobileServicesOpen;
+                  setSubmenuOpen = setMobileServicesOpen;
+                } else if (link.id === "solutions") {
+                  isSubmenuOpen = mobileSolutionsOpen;
+                  setSubmenuOpen = setMobileSolutionsOpen;
+                } else if (link.id === "industries") {
+                  isSubmenuOpen = mobileIndustriesOpen;
+                  setSubmenuOpen = setMobileIndustriesOpen;
                 }
 
                 return (
-                  <motion.div key={link.name} variants={mobileNavItem}>
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                  <div
+                    key={link.name}
+                    className="space-y-1"
+                  >
+                    <button
+                      onClick={() =>
+                        setSubmenuOpen && setSubmenuOpen(!isSubmenuOpen)
+                      }
+                      className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-base font-medium transition-colors ${
                         isActive
                           ? "bg-orange-50 text-orange-600 border-l-2 border-orange-500 dark:bg-orange-950/30 dark:text-orange-400"
                           : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
                       }`}
                     >
-                      {link.name}
-                    </Link>
-                  </motion.div>
+                      <span>{link.name}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${isSubmenuOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {isSubmenuOpen && (
+                      <div
+                        className="pl-4 space-y-1 overflow-hidden"
+                      >
+                        {link.id !== "solutions" &&
+                          link.id !== "services" &&
+                          link.id !== "industries" && (
+                            <Link
+                              href={link.href}
+                              onClick={() => {
+                                setIsOpen(false);
+                                setSubmenuOpen && setSubmenuOpen(false);
+                              }}
+                              className={`block rounded-md px-3 py-1.5  font-semibold transition-colors ${
+                                pathname === link.href
+                                  ? "text-orange-600 dark:text-orange-400"
+                                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-300"
+                              }`}
+                            >
+                              All {link.name} Overview
+                            </Link>
+                          )}
+                        {link.submenu.map((subItem) => {
+                          const isSubActive = pathname === subItem.href;
+                          const SubIcon = subItem.icon;
+                          return (
+                            <Link
+                              key={subItem.name}
+                              href={subItem.href}
+                              onClick={() => {
+                                setIsOpen(false);
+                                setSubmenuOpen && setSubmenuOpen(false);
+                              }}
+                              className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-300 ${
+                                isSubActive
+                                  ? "text-orange-600 dark:text-orange-400 bg-orange-50/50 dark:bg-orange-950/20"
+                                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-zinc-50/60 dark:hover:bg-zinc-900/20"
+                              }`}
+                            >
+                              {SubIcon && (
+                                <SubIcon className="h-4.5 w-4.5 text-orange-500 dark:text-orange-450" />
+                              )}
+                              <span>{subItem.name}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              }
+
+              return (
+                <div key={link.name}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                      isActive
+                        ? "bg-orange-50 text-orange-600 border-l-2 border-orange-500 dark:bg-orange-950/30 dark:text-orange-400"
+                        : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Unique & aggressive neon glowing bottom divider line */}
       <div
@@ -807,6 +725,6 @@ export default function Header() {
           isHeroTransparent ? "opacity-0 scale-x-90" : "opacity-100 scale-x-100"
         }`}
       />
-    </motion.header>
+    </header>
   );
 }

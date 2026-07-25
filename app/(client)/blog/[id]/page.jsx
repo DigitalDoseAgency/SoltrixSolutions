@@ -1,117 +1,93 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import React from "react";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import Link from "next/link";
 import { 
   ArrowLeft, 
   Calendar, 
   Clock, 
   BookOpen,
   Share2,
-  ChevronRight,
-  Loader2
+  ChevronRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { parseMarkdown } from "@/lib/markdown";
 import { getBlogAction, getPublishedBlogsAction } from "@/actions/blog";
 
-export default function BlogPostPage() {
-  const params = useParams();
-  const rawId = params?.id;
+export default async function BlogPostPage({ params }) {
+  const resolvedParams = await params;
+  const rawId = resolvedParams?.id;
 
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  let post = null;
 
-  useEffect(() => {
-    async function fetchPost() {
-      if (!rawId) return;
-      setLoading(true);
-      try {
-        // Try fetching single blog by ID
-        const res = await getBlogAction(rawId);
-        if (res?.success && res.blog) {
-          const b = res.blog;
-          const initials = b.author
-            ? b.author.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
+  if (rawId) {
+    try {
+      const res = await getBlogAction(rawId);
+      if (res?.success && res.blog) {
+        const b = res.blog;
+        const initials = b.author
+          ? b.author.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
+          : "ST";
+        const dateFormatted = b.publishedAt || b.createdAt
+          ? new Date(b.publishedAt || b.createdAt).toLocaleDateString("en-US", {
+              month: "short",
+              day: "2-digit",
+              year: "numeric",
+            })
+          : "Recent";
+        const tagsList = Array.isArray(b.tags) ? b.tags : [];
+        const category = tagsList[0] || "ServiceNow";
+
+        post = {
+          id: String(b._id || b.id),
+          title: b.title,
+          excerpt: b.excerpt || "",
+          content: b.content || "",
+          category: category,
+          date: dateFormatted,
+          readTime: "5 min read",
+          author: b.author || "Soltrix Team",
+          authorInitials: initials,
+          gradient: "from-cyan-500 to-emerald-500",
+          image: b.image || "",
+        };
+      } else {
+        const allRes = await getPublishedBlogsAction();
+        if (allRes?.success && allRes.blogs?.length > 0) {
+          const found = allRes.blogs.find(
+            (b) => String(b._id) === String(rawId) || String(b.id) === String(rawId)
+          ) || allRes.blogs[0];
+
+          const initials = found.author
+            ? found.author.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
             : "ST";
-          const dateFormatted = b.publishedAt || b.createdAt
-            ? new Date(b.publishedAt || b.createdAt).toLocaleDateString("en-US", {
+          const dateFormatted = found.publishedAt || found.createdAt
+            ? new Date(found.publishedAt || found.createdAt).toLocaleDateString("en-US", {
                 month: "short",
                 day: "2-digit",
                 year: "numeric",
               })
             : "Recent";
-          const tagsList = Array.isArray(b.tags) ? b.tags : [];
+          const tagsList = Array.isArray(found.tags) ? found.tags : [];
           const category = tagsList[0] || "ServiceNow";
 
-          setPost({
-            id: b._id || b.id,
-            title: b.title,
-            excerpt: b.excerpt || "",
-            content: b.content || "",
+          post = {
+            id: String(found._id || found.id),
+            title: found.title,
+            excerpt: found.excerpt || "",
+            content: found.content || "",
             category: category,
             date: dateFormatted,
             readTime: "5 min read",
-            author: b.author || "Soltrix Team",
+            author: found.author || "Soltrix Team",
             authorInitials: initials,
             gradient: "from-cyan-500 to-emerald-500",
-            image: b.image || "",
-          });
-        } else {
-          // Fallback to fetch all published blogs if string ID vs numeric mismatch
-          const allRes = await getPublishedBlogsAction();
-          if (allRes?.success && allRes.blogs?.length > 0) {
-            const found = allRes.blogs.find(
-              (b) => String(b._id) === String(rawId) || String(b.id) === String(rawId)
-            ) || allRes.blogs[0];
-
-            const initials = found.author
-              ? found.author.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
-              : "ST";
-            const dateFormatted = found.publishedAt || found.createdAt
-              ? new Date(found.publishedAt || found.createdAt).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "2-digit",
-                  year: "numeric",
-                })
-              : "Recent";
-            const tagsList = Array.isArray(found.tags) ? found.tags : [];
-            const category = tagsList[0] || "ServiceNow";
-
-            setPost({
-              id: found._id || found.id,
-              title: found.title,
-              excerpt: found.excerpt || "",
-              content: found.content || "",
-              category: category,
-              date: dateFormatted,
-              readTime: "5 min read",
-              author: found.author || "Soltrix Team",
-              authorInitials: initials,
-              gradient: "from-cyan-500 to-emerald-500",
-              image: found.image || "",
-            });
-          }
+            image: found.image || "",
+          };
         }
-      } catch (err) {
-        console.error("Error fetching blog post details:", err);
-      } finally {
-        setLoading(false);
       }
+    } catch (err) {
+      console.error("Error fetching blog post details on server:", err);
     }
-
-    fetchPost();
-  }, [rawId]);
-
-  if (loading) {
-    return (
-      <div className="flex-1 bg-white dark:bg-zinc-950 min-h-screen flex flex-col items-center justify-center gap-3 text-zinc-500">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
-        <p className="text-sm font-semibold">Loading article details...</p>
-      </div>
-    );
   }
 
   if (!post) {
@@ -130,6 +106,8 @@ export default function BlogPostPage() {
       </div>
     );
   }
+
+  const htmlContent = parseMarkdown(post.content);
 
   return (
     <div className="flex-1 bg-white dark:bg-zinc-950 overflow-hidden font-sans">
@@ -194,14 +172,14 @@ export default function BlogPostPage() {
           {/* Editorial Cover Image */}
           <div className="relative w-full aspect-[21/9] rounded-[32px] overflow-hidden mb-12 border border-zinc-200/50 dark:border-zinc-800/50 shadow-lg bg-zinc-100 dark:bg-zinc-900">
             {post.image ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
+              <Image
                 src={post.image}
                 alt={post.title}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 80vw"
+                unoptimized={post.image.startsWith("http")}
+                className="object-cover"
               />
             ) : (
               <>
@@ -216,7 +194,7 @@ export default function BlogPostPage() {
           {/* Main Article Content (Markdown formatted) */}
           <div
             className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-black prose-headings:uppercase prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:text-zinc-655 dark:prose-p:text-zinc-350 prose-p:leading-relaxed prose-p:mb-6 prose-blockquote:border-l-4 prose-blockquote:border-orange-500 prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:font-semibold prose-blockquote:my-8 text-zinc-850 dark:text-zinc-200"
-            dangerouslySetInnerHTML={{ __html: parseMarkdown(post.content) }}
+            dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
 
           {/* Bottom Call to action back to blog */}
