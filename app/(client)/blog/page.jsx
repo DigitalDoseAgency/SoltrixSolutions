@@ -2,6 +2,8 @@ import React from "react";
 import { getPublishedBlogsAction } from "@/actions/blog";
 import BlogListClient from "@/components/client/blog/BlogListClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function BlogPage() {
   let formattedPosts = [];
 

@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { parseMarkdown } from "@/lib/markdown";
 import { getBlogAction, getPublishedBlogsAction } from "@/actions/blog";
 
+export const dynamic = "force-dynamic";
+
 export default async function BlogPostPage({ params }) {
   const resolvedParams = await params;
   const rawId = resolvedParams?.id;

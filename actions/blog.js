@@ -140,13 +140,13 @@ export async function getBlogAction(id) {
   try {
     await dbConnect();
 
-    let blog = null;
-    if (id && typeof id === "string" && id.match(/^[0-9a-fA-F]{24}$/)) {
-      blog = await Blog.findById(id).lean();
+    if (!id || typeof id !== "string") {
+      return { success: false, error: "Invalid blog ID" };
     }
 
-    if (!blog && id) {
-      blog = await Blog.findOne({ _id: id }).lean();
+    let blog = null;
+    if (id.match(/^[0-9a-fA-F]{24}$/)) {
+      blog = await Blog.findById(id).lean();
     }
 
     if (!blog) {
