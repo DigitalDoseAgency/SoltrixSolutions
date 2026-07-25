@@ -1,198 +1,19 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { useParams, notFound } from "next/navigation";
-import { motion } from "framer-motion";
-import { 
-  Landmark, 
-  Building2, 
-  Activity, 
-  GraduationCap, 
-  Factory, 
-  Fuel, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles,
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import {
+  ArrowRight,
+  TrendingUp,
+  Zap,
   ShieldCheck,
-  Zap
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { industriesData } from "../_data/industries";
+import IndustryFAQ from "@/components/client/industries/IndustryFAQ";
 
-const industriesData = {
-  "financial-services-insurance": {
-    title: "Financial Services & Insurance",
-    badge: "Financial Core",
-    icon: <Landmark className="h-10 w-10 text-emerald-500" />,
-    tagline: "Secure, compliant financial operational systems.",
-    description: "Automate loan approvals, claims routing, and regulatory audits with secure, low-latency records systems built to strict SEC, GDPR, and PCI-DSS compliance requirements.",
-    detailedOverview: "Financial systems require high security and transaction accuracy. We configure ServiceNow platforms to automate credit evaluations and claims processing loops while maintaining auditable, role-based database records that eliminate compliance risks.",
-    features: [
-      {
-        title: "Automated Credit & Claims Routing",
-        desc: "Automated verification triggers that reduce manual loan and insurance processing timelines by 40%."
-      },
-      {
-        title: "Audit & Regulatory Trails",
-        desc: "Role-based logging and immutable database updates ensuring clean compliance audits."
-      },
-      {
-        title: "Secure Customer Data Sync",
-        desc: "High-grade tokenized connections to banking and CRM databases with complete data validation."
-      }
-    ],
-    stats: [
-      { label: "Claims Cycle Reduced", value: "-45%" },
-      { label: "Audit Compliance", value: "100%" },
-      { label: "Security Incidents", value: "Zero" }
-    ],
-    gradient: "from-emerald-500/10 to-teal-500/10"
-  },
-  "public-sector": {
-    title: "Public Sector",
-    badge: "Government Portals",
-    icon: <Building2 className="h-10 w-10 text-blue-500" />,
-    tagline: "Modern citizens' portals & secure state data.",
-    description: "Streamline citizen requests, digitize legacy municipal files, and secure departmental communications under FEDRAMP and state-level safety guidelines.",
-    detailedOverview: "Government offices deserve modern, fast citizen support. We design and build public service desks that catalog permit requests, coordinate municipal dispatches, and secure data access according to public safety standards.",
-    features: [
-      {
-        title: "Citizen Request Portals",
-        desc: "Sleek public-facing portals for license ordering, permit tracking, and issue reporting."
-      },
-      {
-        title: "Cross-Agency Dispatch",
-        desc: "Automated ticket routing between municipal divisions to accelerate response speed."
-      },
-      {
-        title: "FEDRAMP Compliance Config",
-        desc: "Platform configurations designed to meet strict security and access controls for public data."
-      }
-    ],
-    stats: [
-      { label: "Permit Wait Time", value: "-60%" },
-      { label: "Citizen Satisfaction", value: "92%" },
-      { label: "FEDRAMP Aligned", value: "100%" }
-    ],
-    gradient: "from-blue-500/10 to-indigo-500/10"
-  },
-  "healthcare": {
-    title: "Healthcare",
-    badge: "Medical Workflows",
-    icon: <Activity className="h-10 w-10 text-rose-500" />,
-    tagline: "HIPAA-compliant workflows & medical portals.",
-    description: "Digitize patient intake loops, coordinate clinical staff scheduling, and automate supplier transactions safely under rigid HIPAA privacy regulations.",
-    detailedOverview: "Patient care operations must be fast, accurate, and completely secure. We build medical support systems that integrate hospital scheduling with device supply lines, reducing administrative tasks so doctors can focus on care.",
-    features: [
-      {
-        title: "HIPAA-Compliant Case Management",
-        desc: "Role-based records encryption protecting patient health information (PHI) across all channels."
-      },
-      {
-        title: "Device Supply Chain Automation",
-        desc: "Automated ordering alerts when critical clinical items drop below minimum supply limits."
-      },
-      {
-        title: "Clinical Service Desk",
-        desc: "Central support portals for doctors and nurses to report system errors and request setup support."
-      }
-    ],
-    stats: [
-      { label: "Admin Tasks Reduced", value: "-35%" },
-      { label: "HIPAA Alignment", value: "100%" },
-      { label: "Device Uptime SLA", value: "99.9%" }
-    ],
-    gradient: "from-rose-500/10 to-orange-500/10"
-  },
-  "higher-education": {
-    title: "Higher Education",
-    badge: "Campus Ecosystem",
-    icon: <GraduationCap className="h-10 w-10 text-purple-500" />,
-    tagline: "Scalable student enrollment & support tracks.",
-    description: "Automate student registration, manage multi-building equipment maintenance, and optimize financial aid processing loops.",
-    detailedOverview: "Colleges coordinate complex student, faculty, and maintenance networks. We deploy university portals that let students order technical equipment, request housing maintenance, and contact academic advisors.",
-    features: [
-      {
-        title: "Student Support Hubs",
-        desc: "Interactive portals for advising requests, transcript orders, and tech equipment checkout."
-      },
-      {
-        title: "Facilities & Dorm Maintenance",
-        desc: "Proactive building inspection triggers and automated contractor dispatch programs."
-      },
-      {
-        title: "Admissions Workflow Routing",
-        desc: "Accelerate application reviews by automatically routing transcripts to department review heads."
-      }
-    ],
-    stats: [
-      { label: "Housing Ticket Speed", value: "2x Faster" },
-      { label: "Student Portal Seats", value: "85K+" },
-      { label: "Admissions Review Lag", value: "-50%" }
-    ],
-    gradient: "from-purple-500/10 to-pink-500/10"
-  },
-  "manufacturing": {
-    title: "Manufacturing",
-    badge: "Factory Operations",
-    icon: <Factory className="h-10 w-10 text-orange-500" />,
-    tagline: "Automated logistics & production tracking.",
-    description: "Integrate assembly floor incidents directly into supply chain ordering, minimizing factory downtime through predictive machinery alerts.",
-    detailedOverview: "Factory floors require high uptime. We connect machinery incident systems directly to supplier ordering portals, triggering parts procurement automatically when equipment diagnostics indicate failure risk.",
-    features: [
-      {
-        title: "Predictive Equipment Alerts",
-        desc: "Automate repair tickets when hardware heat or vibration metrics cross safety boundaries."
-      },
-      {
-        title: "Supply Chain Ordering Sync",
-        desc: "Automatically alert parts suppliers when production lines log hardware faults."
-      },
-      {
-        title: "Assembly Floor Service Desk",
-        desc: "Ruggedized, simple mobile incident reporting applications for floor workers."
-      }
-    ],
-    stats: [
-      { label: "Factory Downtime Cut", value: "-30%" },
-      { label: "Supplier Lead Time", value: "-25%" },
-      { label: "Floor Safety Compliance", value: "100%" }
-    ],
-    gradient: "from-orange-500/10 to-amber-500/10"
-  },
-  "energy-utilities": {
-    title: "Energy & Utilities",
-    badge: "Utility Infrastructure",
-    icon: <Fuel className="h-10 w-10 text-amber-500" />,
-    tagline: "High-uptime utility incident response portals.",
-    description: "Coordinate field maintenance dispatches, automate grid health reports, and deploy fast citizen power/water failure tickets.",
-    detailedOverview: "Grid maintenance requires immediate action. We configure ServiceNow platforms to organize emergency field dispatch dispatches, optimizing travel pathing and device delivery during power, water, or gas incidents.",
-    features: [
-      {
-        title: "Emergency Field Dispatch",
-        desc: "Automated technician scheduling and navigation planning during grid incident reports."
-      },
-      {
-        title: "Grid Diagnostic Automation",
-        desc: "Consolidate telemetry feeds from sub-stations directly into actionable operations dashboards."
-      },
-      {
-        title: "Citizen Outage Reporting",
-        desc: "High-scale, load-tested reporting forms that update interactive utility outage maps in real time."
-      }
-    ],
-    stats: [
-      { label: "Field Response Time", value: "-40%" },
-      { label: "System Hydration", value: "10x Faster" },
-      { label: "Dispatcher Load Cut", value: "50%" }
-    ],
-    gradient: "from-amber-500/10 to-yellow-500/10"
-  }
-};
-
-export default function IndustryDetailPage() {
-  const params = useParams();
-  const slug = params.slug;
+export default async function IndustryDetailPage({ params }) {
+  const resolvedParams = await params;
+  const slug = resolvedParams?.slug;
 
   const industry = industriesData[slug];
 
@@ -200,179 +21,308 @@ export default function IndustryDetailPage() {
     notFound();
   }
 
-  // Animation variants
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      }
-    }
-  };
-
   return (
     <div className="flex-1 bg-white dark:bg-zinc-955 overflow-hidden font-sans pb-16">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-24 pb-16 bg-gradient-to-b from-zinc-50 via-white to-white dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-950 border-b border-zinc-100 dark:border-zinc-900/60">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)]" />
-        
-        <div className={`absolute top-20 left-1/4 w-96 h-96 bg-gradient-to-tr ${industry.gradient} opacity-[0.2] rounded-full blur-3xl pointer-events-none`} />
-        
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
-          <motion.div 
-            className="max-w-4xl mx-auto flex flex-col items-center text-center"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            <motion.div 
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-orange-500/20 bg-orange-500/5 text-orange-600 dark:text-orange-400  font-semibold mb-6"
-              variants={fadeInUp}
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>{industry.badge}</span>
-            </motion.div>
+      {/* 1. HERO BANNER SECTION */}
+      <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-amber-50/20 text-zinc-900 border-b border-zinc-200/70">
+        {/* Background Design Layer 1: Soft Dot Matrix Texture */}
+        <div className="absolute inset-0 opacity-[0.35] bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [bg-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] pointer-events-none" />
 
-            <motion.div 
-              className="h-16 w-16 rounded-2xl bg-white dark:bg-zinc-900 shadow-xl border border-zinc-150 dark:border-zinc-800 flex items-center justify-center mb-6"
-              variants={fadeInUp}
-            >
-              {industry.icon}
-            </motion.div>
+        {/* Background Design Layer 2: Concentric Radar / Orbit Rings */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[550px] sm:h-[550px] rounded-full border border-orange-500/15 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[820px] sm:h-[820px] rounded-full border border-orange-500/15 border-dashed animate-[spin_60s_linear_infinite] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] sm:w-[1100px] sm:h-[1100px] rounded-full border border-slate-200/80 pointer-events-none" />
 
-            <motion.h1 
-              className="text-4xl sm:text-6xl font-black tracking-tight text-zinc-900 dark:text-white leading-none mb-6 uppercase"
-              variants={fadeInUp}
-            >
-              {industry.title}
-            </motion.h1>
+        {/* Background Design Layer 3: Multi-Tone Ambient Light Aura */}
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[320px] sm:w-[900px] h-[300px] sm:h-[450px] bg-gradient-to-r from-orange-500/15 via-amber-400/10 to-blue-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-5 w-48 sm:w-96 h-48 sm:h-96 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-5 w-48 sm:w-96 h-48 sm:h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
 
-            <motion.p 
-              className="text-xl sm:text-2xl font-bold text-zinc-800 dark:text-zinc-300 leading-tight mb-6 max-w-2xl"
-              variants={fadeInUp}
-            >
-              {industry.tagline}
-            </motion.p>
+        {/* Background Design Layer 4: Decorative Rays */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-30">
+          <div className="absolute -top-24 left-1/4 w-[1px] h-[500px] bg-gradient-to-b from-transparent via-orange-500/25 to-transparent transform rotate-45" />
+          <div className="absolute top-12 right-1/4 w-[1px] h-[600px] bg-gradient-to-b from-transparent via-amber-500/25 to-transparent transform -rotate-45" />
 
-            <motion.p 
-              className="text-lg text-zinc-650 dark:text-zinc-400 leading-relaxed mb-8 max-w-3xl"
-              variants={fadeInUp}
-            >
-              {industry.description}
-            </motion.p>
-          </motion.div>
+          {/* Crosshair Accents */}
+          <div className="absolute top-1/3 left-6 sm:left-16 w-3 h-3 border-l border-t border-orange-500/40" />
+          <div className="absolute bottom-1/3 right-6 sm:right-20 w-3 h-3 border-r border-b border-orange-500/40" />
         </div>
-      </section>
 
-      {/* 2. OVERVIEW & FEATURES */}
-      <section className="py-20 relative">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
-            {/* Left Narrative Column */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <span className="text-base font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest block mb-4">
-                Industry Solutions
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center flex flex-col items-center">
+          <div className="flex flex-col items-center text-center max-w-4xl">
+            {/* Title with Gradient Highlight */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight text-zinc-900 leading-[1.1] sm:leading-[1.08] mb-5 sm:mb-8">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-zinc-950 via-zinc-900 to-orange-600">
+                {industry.herotitle}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-6">
-                Designed for high compliance & continuous runtime.
-              </h2>
-              
-              <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8 font-medium">
-                {industry.detailedOverview}
-              </p>
+            </h1>
 
-              {/* Stats Row */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-100 dark:border-zinc-900">
-                {industry.stats.map((stat, idx) => (
-                  <div key={idx} className="flex flex-col group">
-                    <span className="text-2xl sm:text-3xl font-black text-orange-600 dark:text-orange-400 tracking-tight transition-transform duration-200 group-hover:scale-105">
-                      {stat.value}
-                    </span>
-                    <span className="text-[10px] sm: uppercase tracking-wider font-extrabold text-zinc-400 dark:text-zinc-550 mt-1">
-                      {stat.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+            {/* Description */}
+            <p className="text-base sm:text-xl lg:text-2xl text-zinc-600/90 leading-relaxed mb-8 sm:mb-10 max-w-3xl font-normal px-2">
+              {industry.herosubtitle}
+            </p>
+
+            {/* CTA Button */}
+            <div className="w-full sm:w-auto">
+              <Link
+                href="/contact"
+                className="relative inline-flex items-center justify-center gap-3.5 px-7 py-4 sm:px-10 sm:py-5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm sm:text-lg transition-all duration-300 shadow-[0_10px_30px_-5px_rgba(249,115,22,0.4)] hover:shadow-[0_15px_35px_-5px_rgba(249,115,22,0.5)] hover:scale-[1.04] active:scale-[0.98] group overflow-hidden w-full sm:w-auto text-center"
+              >
+                <span className="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
+                <span className="relative z-10">Request Demo</span>
+                <ArrowRight className="h-5 w-5 relative z-10 group-hover:translate-x-1.5 transition-transform duration-300" />
+              </Link>
             </div>
-
-            {/* Right Features Column */}
-            <div className="lg:col-span-6 space-y-8 pl-0 lg:pl-8">
-              <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-6 uppercase tracking-wider">Operational Focus</h3>
-              <div className="space-y-6">
-                {industry.features.map((feature, index) => (
-                  <div key={index} className="relative flex gap-4 p-5 rounded-2xl border border-zinc-150 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/10 backdrop-blur-sm shadow-sm hover:border-orange-500/30 transition-colors duration-300">
-                    <div className="shrink-0 mt-1">
-                      <CheckCircle2 className="h-6 w-6 text-orange-500" />
-                    </div>
-                    <div>
-                      <h4 className="font-extrabold text-lg text-zinc-900 dark:text-white mb-1">
-                        {feature.title}
-                      </h4>
-                      <p className="text-zinc-655 dark:text-zinc-400  leading-relaxed">
-                        {feature.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
 
-      {/* 3. CALL TO ACTION */}
-      <section className="py-12 bg-white dark:bg-zinc-950 relative">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-[40px] border border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl p-8 sm:p-16 text-center relative overflow-hidden bg-[linear-gradient(135deg,#ffdcd0_0%,#f7e3e7_50%,#d7e2ff_100%)] dark:bg-[linear-gradient(135deg,#2e1c16_0%,#19191e_50%,#15192c_100%)]"
-          >
-            <div className="absolute -top-12 -left-12 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-            
-            <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-              <span className=" uppercase tracking-widest font-black text-zinc-850 dark:text-zinc-300 block mb-6 bg-zinc-900/5 dark:bg-white/5 px-4 py-1.5 rounded-full w-fit">
-                Consult an Architect
-              </span>
-              
-              <h2 className="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-none mb-6">
-                Let&apos;s build a compliance-ready platform.
-              </h2>
-              
-              <p className="text-zinc-800 dark:text-zinc-300 text-base sm:text-lg font-semibold max-w-xl mb-10 leading-relaxed">
-                Connect with our certified architects to design your compliance system map.
-              </p>
-              
-              <div>
-                <Link href="/contact">
-                  <Button 
-                    size="lg" 
-                    className="group bg-zinc-950 text-white hover:bg-zinc-900 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100 rounded-full font-bold uppercase tracking-wider  px-10 py-6 shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
-                  >
-                    <span>Connect with industry lead</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
+      {/* 2. STATS & IMPACT SECTION */}
+      {industry.section2 && (
+        <section className="relative py-14 sm:py-20 lg:py-28 overflow-hidden bg-white text-zinc-900 border-b border-zinc-100">
+          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-64 sm:w-96 h-64 sm:h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-10 right-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 opacity-[0.25] bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [bg-size:20px_20px] pointer-events-none" />
+
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            {industry.section2.title && (
+              <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-16">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 leading-[1.15]">
+                  {industry.section2.title}
+                </h2>
               </div>
+            )}
+
+            {industry.section2.stats && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+                {industry.section2.stats.map((stat, idx) => {
+                  const icons = [TrendingUp, Zap, ShieldCheck];
+                  const IconComponent = icons[idx % icons.length];
+                  const borderGlows = [
+                    "bg-orange-500/5 group-hover:bg-orange-500/10",
+                    "bg-amber-500/5 group-hover:bg-amber-500/10",
+                    "bg-blue-500/5 group-hover:bg-blue-500/10",
+                  ];
+                  const iconColors = [
+                    "bg-orange-500/10 text-orange-600",
+                    "bg-amber-500/10 text-amber-600",
+                    "bg-blue-500/10 text-blue-600",
+                  ];
+
+                  return (
+                    <div
+                      key={idx}
+                      className="relative group p-6 sm:p-10 rounded-3xl bg-slate-50/80 hover:bg-white border border-zinc-200/80 hover:border-orange-500/30 transition-all duration-500 shadow-sm hover:shadow-xl hover:-translate-y-1 overflow-hidden flex flex-col justify-between"
+                    >
+                      <div
+                        className={`absolute top-0 right-0 w-28 sm:w-32 h-28 sm:h-32 ${borderGlows[idx % borderGlows.length]} rounded-bl-full pointer-events-none group-hover:scale-110 transition-all duration-500`}
+                      />
+                      <div className="relative z-10">
+                        <div
+                          className={`inline-flex items-center justify-center p-3 sm:p-3.5 rounded-2xl ${iconColors[idx % iconColors.length]} mb-5 sm:mb-6 group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300`}
+                        >
+                          <IconComponent className="h-5 sm:h-6 w-5 sm:w-6" />
+                        </div>
+                        <div className="text-3xl sm:text-5xl font-black text-zinc-900 tracking-tight mb-2 group-hover:text-orange-600 transition-colors">
+                          {stat.value}
+                        </div>
+                        <h3 className="text-base sm:text-lg font-bold text-zinc-800 mb-2">
+                          {stat.label}
+                        </h3>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 3. SOLUTION DETAIL ROW SECTION */}
+      {industry.section3 && (
+        <section className="relative py-12 sm:py-16 lg:py-24 overflow-hidden bg-slate-50/50 text-zinc-900 border-b border-zinc-200/70">
+          <div className="absolute top-1/3 right-10 w-64 sm:w-96 h-64 sm:h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-10 left-10 w-64 sm:w-96 h-64 sm:h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 opacity-[0.2] bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [bg-size:24px_24px] pointer-events-none" />
+
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            {industry.section3.title && (
+              <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 leading-[1.15]">
+                  {industry.section3.title}
+                </h2>
+              </div>
+            )}
+
+            {industry.section3.solutions && (
+              <div className="space-y-12 sm:space-y-16 lg:space-y-24">
+                {industry.section3.solutions.map((item, sIdx) => {
+                  const isEven = sIdx % 2 === 0;
+                  return (
+                    <div
+                      key={sIdx}
+                      className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center"
+                    >
+                      <div
+                        className={`lg:col-span-7 flex flex-col items-start text-left order-1 ${
+                          isEven ? "lg:order-1" : "lg:order-2"
+                        }`}
+                      >
+                        <span className="text-xs font-extrabold tracking-widest text-orange-600 uppercase mb-2.5 px-3.5 py-1 rounded-full bg-orange-500/10">
+                          Solution 0{sIdx + 1}
+                        </span>
+                        <h3 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 tracking-tight leading-snug mb-3 sm:mb-5">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm sm:text-lg text-zinc-600 leading-relaxed font-normal">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      <div
+                        className={`lg:col-span-5 flex justify-center items-center order-2 ${
+                          isEven ? "lg:order-2" : "lg:order-1"
+                        }`}
+                      >
+                        <div className="w-full max-w-full sm:max-w-lg flex items-center justify-center">
+                          <Image
+                            src={item.image || "/industries_3d_city.png"}
+                            alt={item.title}
+                            width={600}
+                            height={400}
+                            className="w-full h-auto object-contain transition-transform duration-300"
+                            unoptimized
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 4. KEY FEATURES GRID SECTION */}
+      {industry.section4 && (
+        <section className="relative py-14 sm:py-20 lg:py-28 overflow-hidden bg-white text-zinc-900 border-b border-zinc-100">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-[800px] h-64 sm:h-[500px] bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 opacity-[0.15] bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [bg-size:24px_24px] pointer-events-none" />
+
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            {industry.section4.title && (
+              <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-16 lg:mb-20">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 leading-[1.15]">
+                  {industry.section4.title}
+                </h2>
+                {industry.section4.subtitle && (
+                  <p className="text-sm sm:text-lg text-zinc-600 leading-relaxed font-normal mt-3 sm:mt-4">
+                    {industry.section4.subtitle}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {industry.section4.features && (
+              <div
+                className={`grid grid-cols-1 ${
+                  industry.section4.features.length === 4
+                    ? "sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+                    : industry.section4.features.length === 2
+                      ? "sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-10"
+                      : "sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10"
+                }`}
+              >
+                {industry.section4.features.map((feature, fIdx) => (
+                  <div
+                    key={fIdx}
+                    className="flex flex-col items-center text-center group"
+                  >
+                    <div className="relative w-full rounded-2xl  shadow-xl mb-5 sm:mb-6 border border-[#0d3138] group-hover:shadow-2xl group-hover:scale-[1.02] transition-all duration-300 overflow-hidden">
+                      <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
+                        <Image
+                          src={feature.image || "/industries_3d_city.png"}
+                          alt={feature.title || "Feature screenshot"}
+                          fill
+                          className="object-cover object-top w-full h-full group-hover:scale-105 transition-transform duration-500 ease-out"
+                          unoptimized
+                        />
+                      </div>
+                    </div>
+
+                    <h3 className="text-base sm:text-xl font-black text-zinc-900 tracking-tight mb-2 sm:mb-2.5">
+                      {feature.title}
+                    </h3>
+
+                    {feature.description && (
+                      <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-sm font-normal">
+                        {feature.description}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 5. OUR HAPPY CUSTOMERS LOGOS SECTION */}
+      <section className="relative py-12 sm:py-16 lg:py-24 overflow-hidden bg-slate-50/60 text-zinc-900 border-b border-zinc-200/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
+          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-900 mb-8 sm:mb-12">
+            Our happy customer
+          </h2>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-8 lg:gap-12">
+            {["Logo 1", "Logo 2", "Logo 3", "Logo 4", "Logo 5"].map(
+              (logoText, lIdx) => (
+                <div
+                  key={lIdx}
+                  className="px-5 py-3.5 sm:px-8 sm:py-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm text-sm sm:text-xl font-extrabold text-zinc-400 hover:text-zinc-900 hover:border-orange-500/40 hover:shadow-md transition-all duration-300 tracking-wider select-none min-w-[100px] sm:min-w-[140px] text-center"
+                >
+                  {logoText}
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FREQUENTLY ASKED QUESTIONS (FAQ CLIENT COMPONENT) */}
+      <IndustryFAQ faq={industry.faq} />
+
+      {/* 7. FINAL CTA BANNER SECTION */}
+      <section className="relative py-12 sm:py-20 lg:py-28 overflow-hidden bg-white text-zinc-900">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="relative rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-orange-950 p-6 sm:p-12 lg:p-20 overflow-hidden shadow-2xl border border-zinc-800 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
+            <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-64 sm:w-96 h-64 sm:h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [bg-size:20px_20px] pointer-events-none" />
+
+            <div className="relative z-10 max-w-2xl text-center lg:text-left">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-3 sm:mb-4">
+                Let’s Connect
+              </h2>
+              <p className="text-sm sm:text-lg lg:text-xl text-zinc-300 leading-relaxed font-normal">
+                Book a call with our human agents to quickly discover how
+                Soltrix can help you grow revenue.
+              </p>
             </div>
-          </motion.div>
+
+            <div className="relative z-10 flex-shrink-0 w-full sm:w-auto text-center">
+              <Link
+                href="/contact"
+                className="relative inline-flex items-center justify-center gap-3.5 px-8 py-4 sm:px-9 sm:py-5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-base sm:text-lg transition-all duration-300 shadow-[0_10px_30px_-5px_rgba(249,115,22,0.5)] hover:shadow-[0_15px_35px_-5px_rgba(249,115,22,0.6)] hover:scale-[1.05] active:scale-[0.98] group overflow-hidden w-full sm:w-auto"
+              >
+                <span className="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
+                <span className="relative z-10">Contact us</span>
+                <ArrowRight className="h-5 w-5 relative z-10 group-hover:translate-x-1.5 transition-transform duration-300" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

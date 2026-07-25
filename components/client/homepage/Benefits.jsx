@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight, Play, Pause, ChevronLeft, ChevronRight } from "lucide-react";
 
 const caseStudies = [
@@ -191,15 +190,9 @@ export default function Benefits() {
           {/* Subtle background glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-12 bg-orange-500/10 dark:bg-orange-500/5 blur-2xl rounded-full pointer-events-none" />
           
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2"
-          >
+          <h2 className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2">
             Partner in Meaningful Change
-          </motion.h2>
+          </h2>
           
           {/* Flat rectangular tech underline (no curves) */}
           <div className="w-16 h-1 bg-orange-500 mt-4 shadow-[0_2px_10px_rgba(249,115,22,0.4)]" />
@@ -263,10 +256,14 @@ export default function Benefits() {
               /* Image Card Style with Text Overlay */
               <div className="w-full relative overflow-hidden rounded-[32px] border border-zinc-200 dark:border-zinc-800/80 shadow-xl min-h-[360px] flex flex-col group hover:-translate-y-1 transition-all duration-300">
                 {/* Background image */}
-                <div 
-                  className="absolute inset-0 w-full h-full bg-cover bg-center" 
-                  style={{ backgroundImage: `url('${study.bgImage}')` }}
-                >
+                <div className="absolute inset-0 w-full h-full">
+                  <Image
+                    src={study.bgImage}
+                    alt={study.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
                   <div className="absolute inset-0 bg-black/35" />
                 </div>
 
@@ -337,6 +334,7 @@ export default function Benefits() {
                     src={study.logo}
                     alt={study.name}
                     fill
+                    sizes="(max-width: 768px) 120px, 128px"
                     className="object-contain"
                   />
                 </div>

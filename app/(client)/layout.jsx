@@ -1,5 +1,6 @@
 import Header from "@/components/client/Header";
 import Footer from "@/components/client/Footer";
+import ScrollToTop from "@/components/client/ScrollToTop";
 
 export default function ClientLayout({ children }) {
   return (
@@ -7,6 +8,7 @@ export default function ClientLayout({ children }) {
       <Header />
       <main className="flex-1 flex flex-col">{children}</main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

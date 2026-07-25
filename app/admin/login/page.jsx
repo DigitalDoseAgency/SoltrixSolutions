@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useActionState } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,9 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  
+
   const { login, isAuthenticated } = useAuth();
   const router = useRouter();
 
@@ -23,24 +21,35 @@ export default function AdminLoginPage() {
     }
   }, [isAuthenticated, router]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+  // Form action handler using React 19's useActionState hook
+  const [state, formAction, isPending] = useActionState(
+    async (prevState, formData) => {
+      try {
+        const usernameOrEmail =
+          formData.get("username") || formData.get("email") || email;
+        const pass = formData.get("password") || password;
 
-    try {
-      const success = await login(email, password);
-      if (success) {
-        router.push("/admin");
-      } else {
-        setError("Invalid email address or passcode. Try again.");
+        const result = await login(usernameOrEmail, pass);
+        if (result === true || result?.success) {
+          router.push("/admin");
+          return { success: true, error: null };
+        } else {
+          return {
+            success: false,
+            error:
+              result?.error ||
+              "Invalid username/email or password. Please try again.",
+          };
+        }
+      } catch (err) {
+        return {
+          success: false,
+          error: "An unexpected error occurred. Please try again.",
+        };
       }
-    } catch (err) {
-      setError("An unexpected error occurred. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    { success: false, error: null }
+  );
 
   return (
     <div className="dark flex flex-1 flex-col items-center justify-center p-6 sm:p-12 bg-zinc-950">
@@ -56,20 +65,21 @@ export default function AdminLoginPage() {
 
         <Card className="bg-zinc-900 border-zinc-800 text-white shadow-xl">
           <CardContent className="pt-6">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {error && (
+            <form action={formAction} className="space-y-6">
+              {state?.error && (
                 <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-4 font-semibold text-red-400">
-                  {error}
+                  {state.error}
                 </div>
               )}
 
               <div className="flex flex-col gap-1.5 w-full">
                 <label htmlFor="email" className="font-medium text-zinc-300">
-                  Email Address <span className="text-red-500">*</span>
+                  Username or Email <span className="text-red-500">*</span>
                 </label>
                 <Input
                   id="email"
-                  type="email"
+                  name="username"
+                  type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -84,6 +94,7 @@ export default function AdminLoginPage() {
                 </label>
                 <Input
                   id="password"
+                  name="password"
                   type="password"
                   required
                   value={password}
@@ -96,17 +107,13 @@ export default function AdminLoginPage() {
               <Button
                 type="submit"
                 className="w-full h-11 bg-white hover:bg-zinc-200 text-zinc-950 font-semibold cursor-pointer"
-                disabled={loading}
+                disabled={isPending}
               >
-                {loading ? "Authenticating..." : "Login to Control Board"}
+                {isPending ? "Authenticating..." : "Login to Control Board"}
               </Button>
             </form>
           </CardContent>
         </Card>
-        
-        <p className="text-center text-zinc-500 mt-6 font-medium">
-          Demo Credentials: <span className="text-zinc-400 font-semibold">admin@soltrix.com / admin123</span>
-        </p>
       </div>
     </div>
   );

@@ -1,24 +1,5 @@
 {
   "it-workflows": {
-    "title": "IT Workflows",
-    "icon": "Monitor",
-    "tagline": "Proactive engines for high-performance digital operations.",
-    "description": "Modernize legacy IT service management and operations into a single, automated system of record. Replace manual ticketing bottlenecking with smart, 1-click self-service.",
-    "detailedOverview": "IT service desks are often weighed down by legacy databases and disconnected operational processes. We re-engineer IT operational tracks to leverage automated categorization, predictive incident routing, and clean, certified ServiceNow ITSM dashboards that keep user workflows moving.",
-    "features": [
-      {
-        "title": "Predictive Incident Triage",
-        "desc": "Machine learning algorithms that analyze ticket descriptions to route issues to the correct team instantly."
-      },
-      {
-        "title": "Configuration Management Database (CMDB)",
-        "desc": "Build a single, clean system of record with fully verified configuration item dependencies."
-      },
-      {
-        "title": "1-Click Service Catalog",
-        "desc": "Intuitive IT provisioning systems allowing employees to order hardware or request access with ease."
-      }
-    ],
     "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their IT Solution",
     "stats": [
       { "label": "Faster Case Resolution", "value": "40%" },
@@ -82,9 +63,6 @@
         "description": "We build intelligent IT operations that map your estate, detect anomalies, compress alerts and automate resolutions for 24/7 reliability."
       }
     ],
-    "logoSectionHeading": "Many Fortune 500® companies",
-    "logoSectionSubheading": "Rely on Soltrix for their IT Solutions",
-    "gradient": "from-blue-500/10 to-indigo-500/10",
     "steps": [
       {
         "label": "Discover",
@@ -141,25 +119,6 @@
     ]
   },
   "hr-workflows": {
-    "title": "HR Workflows",
-    "icon": "Users",
-    "tagline": "Transform manual HR requests into streamlined digital tracks.",
-    "description": "Transform manual employee service tracks into intuitive, structured, and fast-acting digital workflows. Deliver standard HR requests instantly without administrative delay.",
-    "detailedOverview": "Employee satisfaction relies on transparent, rapid support. By digitizing onboarding, document signatures, benefits elections, and general HR queries, we replace complex paperwork with automated, secure, and user-friendly employee service portals.",
-    "features": [
-      {
-        "title": "Automated Onboarding Tracks",
-        "desc": "Coordinate IT setup, legal clearance, and HR verification tasks simultaneously on day one."
-      },
-      {
-        "title": "Secure Case Management",
-        "desc": "Protected channels for sensitive employee issues, ensuring strict compliance and privacy."
-      },
-      {
-        "title": "HR Knowledge Bases",
-        "desc": "Centralized self-service hubs to resolve standard employee policy questions instantly."
-      }
-    ],
     "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their HR Workflows Solution",
     "stats": [
       { "label": "Faster Employee Onboarding", "value": "50%" },
@@ -223,9 +182,6 @@
         "description": "Provide employees with confidential, secure channels to log sensitive HR cases, automating routing while ensuring data privacy."
       }
     ],
-    "logoSectionHeading": "Many Fortune 500® companies",
-    "logoSectionSubheading": "Rely on Soltrix for their HR Solutions",
-    "gradient": "from-orange-500/10 to-amber-500/10",
     "steps": [
       {
         "label": "Assess",
@@ -278,25 +234,6 @@
     ]
   },
   "customer-workflows": {
-    "title": "Customer Workflows",
-    "icon": "HeartHandshake",
-    "tagline": "Scalable customer operations and increased agent productivity.",
-    "description": "End-to-end customer service workflows that turn complex, disconnected customer requests into structured, transparent solutions.",
-    "detailedOverview": "Customer retention requires fast, transparent support. We bridge customer service channels with backend operations, enabling agents to track root causes directly and resolve incidents with complete cross-team visibility.",
-    "features": [
-      {
-        "title": "Omnichannel Engagement",
-        "desc": "Support customer cases seamlessly across email, portals, chat, and phone channels."
-      },
-      {
-        "title": "Backend Root Cause Sync",
-        "desc": "Link customer support cases directly to engineering and operations tasks for fast fixes."
-      },
-      {
-        "title": "Visual Customer Portals",
-        "desc": "Enable customers to track case status, request services, and view order histories online."
-      }
-    ],
     "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Customer Workflows Solution",
     "stats": [
       { "label": "Reduction in Customer Churn", "value": "20%" },
@@ -350,9 +287,6 @@
         "description": "Turn your field operations from reactive to predictive with AI. Empower technicians with asset data, service history and trigger maintenance plans ahead of SLAs."
       }
     ],
-    "logoSectionHeading": "Many Fortune 500® companies",
-    "logoSectionSubheading": "Rely on Soltrix for their CRM Solutions",
-    "gradient": "from-emerald-500/10 to-teal-500/10",
     "steps": [
       {
         "label": "Diagnose",
@@ -404,26 +338,7 @@
       }
     ]
   },
-  "automation/app-engine": {
-    "title": "Automation App Engine",
-    "icon": "Monitor",
-    "tagline": "Proactive engines for high-performance digital operations.",
-    "description": "Modernize legacy IT service management and operations into a single, automated system of record. Replace manual ticketing bottlenecking with smart, 1-click self-service.",
-    "detailedOverview": "IT service desks are often weighed down by legacy databases and disconnected operational processes. We re-engineer IT operational tracks to leverage automated categorization, predictive incident routing, and clean, certified ServiceNow ITSM dashboards that keep user workflows moving.",
-    "features": [
-      {
-        "title": "Predictive Incident Triage",
-        "desc": "Machine learning algorithms that analyze ticket descriptions to route issues to the correct team instantly."
-      },
-      {
-        "title": "Configuration Management Database (CMDB)",
-        "desc": "Build a single, clean system of record with fully verified configuration item dependencies."
-      },
-      {
-        "title": "1-Click Service Catalog",
-        "desc": "Intuitive IT provisioning systems allowing employees to order hardware or request access with ease."
-      }
-    ],
+  "automation": {
     "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Automation",
     "stats": [
       { "label": "Faster App Development & Onboarding", "value": "2X" },
@@ -447,6 +362,7 @@
     "sectionThreeHeading": "Discover How Our Automation Solutions Power Your Business From Build to Delivery",
     "detailedRows": [
       {
+        "sectionHeader": "App Engine",
         "title": "Build Apps Without the Backlog",
         "description": "Skip months of dev hassle. Design, build, and deploy custom applications using low-code tools that even non-coders can use. Solve business problems by the people who understand them best."
       },
@@ -461,6 +377,23 @@
       {
         "title": "Govern With Confidence",
         "description": "Set guardrails across every app your teams build, so innovation scales without sacrificing security, compliance, or control."
+      },
+      {
+        "sectionHeader": "Service Portal",
+        "title": "One Front Door for Every Request",
+        "description": "Replace scattered logins and disconnected tools with a single, unified portal where employees find apps, information, and services in one search."
+      },
+      {
+        "title": "Search That Actually Understands",
+        "description": "Users leverage AI-powered search to find answers fast. No need to dig through a knowledge base or guess the right keyword."
+      },
+      {
+        "title": "Built for Any Device, Any Time",
+        "description": "A responsive, mobile-ready design means a seamless experience for all users, whether they're at a desk or on the move."
+      },
+      {
+        "title": "Launch Faster With Modular Design",
+        "description": "Quickly configure and deploy engaging self-service experiences through a flexible, ready-to-adapt interface instead of building from scratch."
       }
     ],
     "sectionFourHeading": "Leverage AI Automation To Cut Development Cycle by Half ",
@@ -487,9 +420,6 @@
         "description": "We set governance guardrails across every app in your portfolio. It helps you track usage, manage risk, and keep your automation audit-ready as it scales."
       }
     ],
-    "logoSectionHeading": "Many Fortune 500® companies",
-    "logoSectionSubheading": "Rely on Soltrix for their IT Solutions",
-    "gradient": "from-blue-500/10 to-indigo-500/10",
     "steps": [
       {
         "label": "Discover",
@@ -538,89 +468,6 @@
       {
         "question": "What happens if our app needs to change after launch?",
         "answer": "As everything is built on low-code foundations, we can iterate and extend your app or portal quickly with additional features or customised workflows without a full rebuild."
-      }
-    ]
-  },
-  "automation/service-portal": {
-    "title": "Automation: Service Portal",
-    "icon": "Layers",
-    "tagline": "Consumer-grade interfaces customized to your brand.",
-    "description": "Sleek, responsive service portal widgets that match modern consumer aesthetics, drastically increasing end-user platform adoption.",
-    "detailedOverview": "Enterprise tools do not have to look outdated. We design and build modern, responsive Service Portals utilizing custom HTML, CSS, and AngularJS widgets, transforming rigid interfaces into slick portals that employees actually enjoy using.",
-    "features": [
-      {
-        "title": "Custom Widget Development",
-        "desc": "Interactive visual widgets designed to streamline ordering, approvals, and incident logging."
-      },
-      {
-        "title": "Mobile-First Design",
-        "desc": "Fully responsive interfaces optimized for seamless operation on tablets and mobile screens."
-      },
-      {
-        "title": "Advanced Brand Integration",
-        "desc": "Custom layouts and styles that match your company's design system and logo specifications."
-      }
-    ],
-    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Service Portal Solution",
-    "stats": [
-      { "label": "User Adoption Rate Boost", "value": "+85%" },
-      { "label": "IT Ordering Steps Cut", "value": "60%" },
-      { "label": "Mobile Accessibility", "value": "105%" }
-    ],
-    "sectionThreeHeading": "Discover How Our Service Portal Improves User Experience",
-    "sectionFourHeading": "Deliver Modern Employee Service Portals",
-    "sectionFourSubheading": "Transform rigid enterprise interfaces into consumer-grade portals that your employees actually enjoy using.",
-    "logoSectionHeading": "Many Fortune 500® companies",
-    "logoSectionSubheading": "Rely on Soltrix for Service Portal Solutions",
-    "gradient": "from-rose-500/10 to-orange-500/10",
-    "steps": [
-      {
-        "label": "Audit",
-        "title": "Evaluate user feedback",
-        "description": "Audit current service portal performance, bounce rates, and navigation pain points."
-      },
-      {
-        "label": "UX Design",
-        "title": "Draft mockup structures",
-        "description": "Design clean mockup interfaces and widget structures optimized for employee journeys."
-      },
-      {
-        "label": "Develop",
-        "title": "Build custom widgets",
-        "description": "Build fast-loading custom components using HTML, CSS, and modern portal widgets."
-      },
-      {
-        "label": "Connect",
-        "title": "Automate form processing",
-        "description": "Connect catalog forms to back-end automated approvals and routing queues."
-      },
-      {
-        "label": "User Test",
-        "title": "Verify form validations",
-        "description": "Verify pilot form validations and accessibility options for testing teams."
-      },
-      {
-        "label": "Launch",
-        "title": "Deploy portals wide",
-        "description": "Go live across the enterprise and refine configurations based on search analytics."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "What is a ServiceNow Service Portal?",
-        "answer": "A Service Portal is an intuitive, mobile-responsive interface that gives users unified self-service access to catalog orders, request logging, and resource knowledge bases."
-      },
-      {
-        "question": "Can we brand the Service Portal to match our company design?",
-        "answer": "Absolutely. We customize CSS colors, typography, logos, layouts, and menus to ensure your service portal reflects your corporate branding seamlessly."
-      },
-      {
-        "question": "How does a modern service portal improve user experience?",
-        "answer": "By consolidating all services (IT, HR, Facilities) into one single search bar and catalog, users get faster answers, reducing ticket desks workloads by up to 35%."
-      },
-      {
-        "question": "Is the Service Portal accessible on mobile devices?",
-        "answer": "Yes, it is fully responsive and optimized for all screen sizes, letting remote teams check service requests and asset details on the go."
       }
     ]
   }

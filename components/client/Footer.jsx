@@ -1,33 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function Footer() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1], // elegant custom ease-out
-      },
-    },
-  };
-
   return (
     <footer className="relative overflow-hidden border-t border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
       {/* Decorative background element */}
@@ -36,21 +10,18 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <motion.div 
+        <div 
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
         >
           {/* Logo Section */}
-          <motion.div className="col-span-1 sm:col-span-2 lg:col-span-2" variants={itemVariants}>
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2">
             <div className="inline-block transition-transform hover:scale-102 duration-300">
               <Image
                 src="/Soltrix_Logo.png"
                 alt="Soltrix Logo"
                 width={320}
                 height={72}
+                sizes="160px"
                 className="object-contain"
                 style={{ width: "auto", height: "48px" }}
                 unoptimized
@@ -62,14 +33,13 @@ export default function Footer() {
             <div className="mt-4 flex items-center gap-3 ">
               {/* service now Badge */}
               <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50/60 px-2.5 py-1  font-medium text-orange-600 dark:bg-orange-950/30 dark:text-orange-400 ring-1 ring-inset ring-orange-500/10">
-               
                 Service Now
               </span>
             </div>
-          </motion.div>
+          </div>
           
           {/* Navigation Links */}
-          <motion.div variants={itemVariants}>
+          <div>
             <h3 className="font-semibold tracking-wider text-zinc-900 uppercase dark:text-zinc-300 ">
               Company
             </h3>
@@ -99,12 +69,12 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </motion.div>
+          </div>
 
 
 
           {/* USA Office */}
-          <motion.div variants={itemVariants}>
+          <div>
             <h3 className="font-semibold tracking-wider text-zinc-900 uppercase dark:text-zinc-300  flex items-center gap-1.5">
               <svg className="h-3.5 w-3.5 text-orange-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                 <path fillRule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-2.003 3.5-4.697 3.5-8.327a8 8 0 10-16 0c0 3.63 1.556 6.326 3.5 8.327a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd"/>
@@ -127,10 +97,10 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </motion.div>
+          </div>
 
           {/* India Office */}
-          <motion.div variants={itemVariants}>
+          <div>
             <h3 className="font-semibold tracking-wider text-zinc-900 uppercase dark:text-zinc-300  flex items-center gap-1.5">
               <svg className="h-3.5 w-3.5 text-orange-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                 <path fillRule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-2.003 3.5-4.697 3.5-8.327a8 8 0 10-16 0c0 3.63 1.556 6.326 3.5 8.327a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd"/>
@@ -153,16 +123,12 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
         
         {/* Footer bottom */}
-        <motion.div 
+        <div 
           className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.8 }}
         >
           <p className=" text-zinc-400 dark:text-zinc-500">
             &copy; {new Date().getFullYear()} Soltrix Solutions. All rights reserved.
@@ -199,7 +165,7 @@ export default function Footer() {
               </svg>
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

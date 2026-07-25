@@ -1,6 +1,6 @@
 "use client";
 
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { usePathname } from "next/navigation";
 
 export default function AdminNavbar() {
@@ -40,10 +40,15 @@ export default function AdminNavbar() {
             {user?.role || "Staff Member"}
           </span>
         </div>
-        
+
         {/* User avatar */}
         <div className="h-9 w-9 rounded-full bg-zinc-900 text-white flex items-center justify-center font-bold uppercase tracking-tight shadow-sm dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-          {user?.name ? user.name.split(" ").map(w => w[0]).join("") : "AD"}
+          {user?.name
+            ? user.name
+                .split(" ")
+                .map((w) => w[0])
+                .join("")
+            : "AD"}
         </div>
       </div>
     </header>

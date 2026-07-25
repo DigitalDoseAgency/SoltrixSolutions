@@ -1,5 +1,4 @@
 import "./globals.css";
-import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata = {
   title: "Soltrix Solutions",
@@ -14,7 +13,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-zinc-50 dark:bg-zinc-955 text-zinc-900 dark:text-zinc-100" suppressHydrationWarning>
-        <AuthProvider>{children}</AuthProvider>
+        {children}
       </body>
     </html>
   );
