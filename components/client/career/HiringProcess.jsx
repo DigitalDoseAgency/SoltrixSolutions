@@ -2,7 +2,16 @@
 
 import React from "react";
 import { HIRING_PROCESS_STEPS } from "./careerData";
-import { FileText, Search, MessageSquare, Code, Cpu, UserCheck, Award, Rocket } from "lucide-react";
+import {
+  FileText,
+  Search,
+  MessageSquare,
+  Code,
+  Cpu,
+  UserCheck,
+  Award,
+  Rocket,
+} from "lucide-react";
 
 const ICON_MAP = {
   FileText: FileText,
@@ -22,31 +31,25 @@ export default function HiringProcess() {
       <div className="absolute top-1/2 -left-32 w-80 h-80 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full  font-bold text-orange-600 uppercase tracking-widest">
             Transparent Evaluation
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             Our Simple <span className="text-orange-500">Hiring Process</span>
           </h2>
 
-          <p
-            className="text-slate-600 text-base sm:text-lg leading-relaxed"
-          >
-            We respect your time. Our streamlined 8-step journey is designed to be transparent, collaborative, and completed within 10–14 business days.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            We respect your time. Our streamlined 8-step journey is designed to
+            be transparent, collaborative, and completed within 10–14 business
+            days.
           </p>
         </div>
 
         {/* Timeline Desktop Grid / Mobile Stack */}
         <div className="relative">
-          
           {/* Connector Line for Desktop */}
           <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-slate-100 -translate-y-1/2 z-0" />
 
@@ -74,7 +77,7 @@ export default function HiringProcess() {
                       {step.title}
                     </h3>
 
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className=" text-slate-600 leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -82,14 +85,15 @@ export default function HiringProcess() {
                   {/* Step status footer */}
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-400">
                     <span>Stage {step.number} of 08</span>
-                    <span className="text-orange-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Fast Feedback →</span>
+                    <span className="text-orange-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                      Fast Feedback →
+                    </span>
                   </div>
                 </div>
               );
             })}
           </div>
         </div>
-
       </div>
     </section>
   );

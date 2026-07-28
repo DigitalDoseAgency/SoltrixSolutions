@@ -1,7 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Upload, CheckCircle2, Briefcase, User, Mail, Phone, Link2, FileText, Send, Sparkles } from "lucide-react";
+import {
+  X,
+  Upload,
+  CheckCircle2,
+  Briefcase,
+  User,
+  Mail,
+  Phone,
+  Link2,
+  FileText,
+  Send,
+  Sparkles,
+} from "lucide-react";
 
 export default function ApplyModal({ isOpen, onClose, job }) {
   const [formData, setFormData] = useState({
@@ -62,9 +74,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
       />
 
       {/* Modal dialog */}
-      <div
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden z-10 my-8 transition-all duration-300"
-      >
+      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden z-10 my-8 transition-all duration-300">
         {/* Top header bar */}
         <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
@@ -77,18 +87,21 @@ export default function ApplyModal({ isOpen, onClose, job }) {
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-orange-400 mb-2">
+          <div className="flex items-center gap-2  font-semibold uppercase tracking-wider text-orange-400 mb-2">
             <Sparkles className="w-4 h-4" /> Soltrix Careers
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{job.title}</h2>
-          <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-slate-300">
-            <span className="flex items-center gap-1 bg-white/10 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm">
-              <Briefcase className="w-3.5 h-3.5 text-orange-400" /> {job.department}
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            {job.title}
+          </h2>
+          <div className="flex flex-wrap items-center gap-3 mt-3  text-slate-300">
+            <span className="flex items-center gap-1 bg-white/10 px-3 py-1 rounded-full  font-medium backdrop-blur-sm">
+              <Briefcase className="w-3.5 h-3.5 text-orange-400" />{" "}
+              {job.department}
             </span>
-            <span className="bg-white/10 px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm">
+            <span className="bg-white/10 px-3 py-1 rounded-full  font-medium backdrop-blur-sm">
               📍 {job.location}
             </span>
-            <span className="bg-orange-500/20 text-orange-300 border border-orange-500/30 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">
+            <span className="bg-orange-500/20 text-orange-300 border border-orange-500/30 px-3 py-1 rounded-full  font-semibold backdrop-blur-sm">
               {job.type}
             </span>
           </div>
@@ -97,15 +110,18 @@ export default function ApplyModal({ isOpen, onClose, job }) {
         {/* Modal Content */}
         <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto">
           {isSubmitted ? (
-            <div
-              className="py-12 text-center flex flex-col items-center"
-            >
+            <div className="py-12 text-center flex flex-col items-center">
               <div className="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/10">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">Application Received!</h3>
-              <p className="text-slate-600 max-w-md mx-auto mb-8 text-sm leading-relaxed">
-                Thank you for applying for the <strong className="text-slate-900">{job.title}</strong> role at Soltrix. Our Talent Acquisition team will review your profile and reach out within 48 hours.
+              <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                Application Received!
+              </h3>
+              <p className="text-slate-600 max-w-md mx-auto mb-8  leading-relaxed">
+                Thank you for applying for the{" "}
+                <strong className="text-slate-900">{job.title}</strong> role at
+                Soltrix. Our Talent Acquisition team will review your profile
+                and reach out within 48 hours.
               </p>
               <button
                 onClick={handleResetAndClose}
@@ -119,7 +135,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Full Name *
                   </label>
                   <div className="relative">
@@ -131,14 +147,14 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                       value={formData.fullName}
                       onChange={handleInputChange}
                       placeholder="e.g. Alex Morgan"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Email Address *
                   </label>
                   <div className="relative">
@@ -150,7 +166,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="alex.morgan@example.com"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -159,7 +175,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Phone */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Phone Number *
                   </label>
                   <div className="relative">
@@ -171,14 +187,14 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
 
                 {/* LinkedIn */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     LinkedIn Profile
                   </label>
                   <div className="relative">
@@ -189,7 +205,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                       value={formData.linkedin}
                       onChange={handleInputChange}
                       placeholder="https://linkedin.com/in/profile"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -197,7 +213,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
 
               {/* Portfolio URL */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Portfolio / GitHub URL
                 </label>
                 <div className="relative">
@@ -208,22 +224,24 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                     value={formData.portfolio}
                     onChange={handleInputChange}
                     placeholder="https://github.com/username or portfolio link"
-                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
                   />
                 </div>
               </div>
 
               {/* Resume Upload */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Attach Resume / CV (PDF, DOCX) *
                 </label>
                 <label className="relative flex flex-col items-center justify-center p-5 border-2 border-dashed border-slate-200 hover:border-orange-500 bg-slate-50 hover:bg-orange-50/30 rounded-2xl cursor-pointer transition-all">
                   <Upload className="w-8 h-8 text-orange-500 mb-2" />
-                  <span className="text-sm font-semibold text-slate-700">
+                  <span className=" font-semibold text-slate-700">
                     {file ? file.name : "Click to upload or drag & drop resume"}
                   </span>
-                  <span className="text-xs text-slate-400 mt-1">PDF or Word format, up to 10MB</span>
+                  <span className=" text-slate-400 mt-1">
+                    PDF or Word format, up to 10MB
+                  </span>
                   <input
                     type="file"
                     required
@@ -236,7 +254,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
 
               {/* Cover Letter */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Cover Letter / Additional Notes
                 </label>
                 <div className="relative">
@@ -247,7 +265,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                     value={formData.coverLetter}
                     onChange={handleInputChange}
                     placeholder="Briefly tell us why you are a great fit for Soltrix..."
-                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all resize-none"
+                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all resize-none"
                   />
                 </div>
               </div>
@@ -257,14 +275,14 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition-colors"
+                  className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl  transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-8 py-3 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-xl text-sm shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all disabled:opacity-70"
+                  className="px-8 py-3 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-xl  shadow-lg shadow-orange-500/25 flex items-center gap-2 transition-all disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <>

@@ -9,10 +9,19 @@ export default function CareerFAQ() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const categories = ["All", "Application", "Process", "Workplace", "Growth", "Benefits", "Tech"];
+  const categories = [
+    "All",
+    "Application",
+    "Process",
+    "Workplace",
+    "Growth",
+    "Benefits",
+    "Tech",
+  ];
 
   const filteredFaqs = FAQ_ITEMS.filter((item) => {
-    const matchesCategory = activeCategory === "All" || item.category === activeCategory;
+    const matchesCategory =
+      activeCategory === "All" || item.category === activeCategory;
     const matchesSearch =
       item.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.answer.toLowerCase().includes(searchQuery.toLowerCase());
@@ -29,25 +38,19 @@ export default function CareerFAQ() {
       <div className="absolute top-1/3 -right-32 w-80 h-80 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full  font-bold text-orange-600 uppercase tracking-widest">
             Got Questions?
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             Frequently Asked <span className="text-orange-500">Questions</span>
           </h2>
 
-          <p
-            className="text-slate-600 text-base sm:text-lg leading-relaxed"
-          >
-            Everything you need to know about applying, interviewing, culture, and benefits at Soltrix.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Everything you need to know about applying, interviewing, culture,
+            and benefits at Soltrix.
           </p>
         </div>
 
@@ -60,7 +63,7 @@ export default function CareerFAQ() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions (e.g. remote work, certs, salary)..."
-              className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-sm"
+              className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl  text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-sm"
             />
           </div>
 
@@ -69,7 +72,7 @@ export default function CareerFAQ() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                className={`px-3.5 py-1.5 rounded-full  font-bold transition-all ${
                   activeCategory === cat
                     ? "bg-slate-900 text-white"
                     : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
@@ -84,7 +87,7 @@ export default function CareerFAQ() {
         {/* FAQ Accordion List */}
         <div className="max-w-3xl mx-auto space-y-4">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-12 text-slate-500 text-sm">
+            <div className="text-center py-12 text-slate-500 ">
               No questions found matching &quot;{searchQuery}&quot;.
             </div>
           ) : (
@@ -104,15 +107,23 @@ export default function CareerFAQ() {
                       <HelpCircle className="w-5 h-5 text-orange-500 shrink-0" />
                       {faq.question}
                     </span>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                      isOpen ? "bg-orange-500 text-white" : "bg-slate-100 text-slate-600"
-                    }`}>
-                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                        isOpen
+                          ? "bg-orange-500 text-white"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <Minus className="w-4 h-4" />
+                      ) : (
+                        <Plus className="w-4 h-4" />
+                      )}
                     </div>
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-6 pt-0 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100 mt-2 transition-all duration-300">
+                    <div className="px-6 pb-6 pt-0 text-slate-600  sm:text-base leading-relaxed border-t border-slate-100 mt-2 transition-all duration-300">
                       <p className="pt-4">{faq.answer}</p>
                     </div>
                   )}
@@ -121,7 +132,6 @@ export default function CareerFAQ() {
             })
           )}
         </div>
-
       </div>
     </section>
   );

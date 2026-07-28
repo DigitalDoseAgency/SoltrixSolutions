@@ -57,7 +57,7 @@ export const SolutionTabGraphic = ({ index, category }) => {
   // ── Fallback placeholder (unknown category) ──────────────────────────────
   return (
     <div className="relative w-full aspect-[4/3] rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center select-none">
-      <span className="text-zinc-400 text-sm font-mono">No preview</span>
+      <span className="text-zinc-400  font-mono">No preview</span>
     </div>
   );
 };

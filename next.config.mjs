@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   reactCompiler: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react", "motion", "radix-ui"],
+  },
   images: {
     remotePatterns: [
       {
@@ -17,3 +19,4 @@ const nextConfig = {
 };
 
 export default nextConfig;
+

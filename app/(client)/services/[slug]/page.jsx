@@ -5,11 +5,30 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { servicesData } from "../_data/service";
+import { getServicesPageCMSAction } from "@/actions/cms";
 import {
   ServiceCapabilities,
   ServiceShowcaseTabs,
   ServiceApproachStepper,
 } from "@/components/client/services/ServiceInteractiveSections";
+import FAQLayout from "@/components/client/FAQLayout";
+import CTABanner from "@/components/client/CTABanner";
+
+export async function generateStaticParams() {
+  try {
+    const res = await getServicesPageCMSAction();
+    if (res?.success && res?.data && Object.keys(res.data).length > 0) {
+      return Object.keys(res.data).map((slug) => ({
+        slug,
+      }));
+    }
+  } catch (err) {
+    console.error("Error generating static params from DB for services:", err);
+  }
+  return Object.keys(servicesData).map((slug) => ({
+    slug,
+  }));
+}
 
 const clientLogos = [
   { name: "Logo 1" },
@@ -20,14 +39,86 @@ const clientLogos = [
 ];
 
 export default async function ServiceDetailPage({ params }) {
-  const resolvedParams = await params;
-  const slug = resolvedParams?.slug;
+  const resolvedParams = params ? await params : {};
+  const rawSlug = resolvedParams?.slug
+    ? decodeURIComponent(resolvedParams.slug)
+    : "";
+  const slugKey = rawSlug.trim().toLowerCase();
 
-  const service = servicesData[slug];
+  let cmsServiceData = null;
+  try {
+    const cmsRes = await getServicesPageCMSAction();
+    if (cmsRes?.success && cmsRes?.data) {
+      const data = cmsRes.data;
+      const matchedKey = Object.keys(data).find(
+        (k) => k.toLowerCase() === slugKey,
+      );
+      cmsServiceData = matchedKey ? data[matchedKey] : data[rawSlug];
+    }
+  } catch (err) {
+    console.error("Failed to load CMS service data from database:", err);
+  }
 
-  if (!service) {
+  const baseService = servicesData[slugKey] || servicesData[rawSlug];
+
+  if (!cmsServiceData && !baseService) {
     notFound();
   }
+
+  const service = {
+    ...(baseService || {}),
+    ...(cmsServiceData || {}),
+    title:
+      cmsServiceData?.title ||
+      cmsServiceData?.name ||
+      baseService?.title ||
+      baseService?.name,
+    tagline:
+      cmsServiceData?.hero?.tagline ||
+      cmsServiceData?.tagline ||
+      baseService?.tagline,
+    description:
+      cmsServiceData?.hero?.description ||
+      cmsServiceData?.description ||
+      baseService?.description,
+    heroImage:
+      cmsServiceData?.hero?.heroImage ||
+      cmsServiceData?.heroImage ||
+      baseService?.heroImage,
+    whyChooseTitle:
+      cmsServiceData?.whyChooseTitle || baseService?.whyChooseTitle,
+    stats:
+      cmsServiceData?.stats && cmsServiceData.stats.length > 0
+        ? cmsServiceData.stats
+        : baseService?.stats || [],
+    capabilities:
+      cmsServiceData?.capabilities && cmsServiceData.capabilities.length > 0
+        ? cmsServiceData.capabilities
+        : baseService?.capabilities || [],
+    sectionFourHeading:
+      cmsServiceData?.sectionFourHeading || baseService?.sectionFourHeading,
+    sectionFourSubheading:
+      cmsServiceData?.sectionFourSubheading ||
+      baseService?.sectionFourSubheading,
+    sectionFourTabs:
+      cmsServiceData?.sectionFourTabs &&
+      cmsServiceData.sectionFourTabs.length > 0
+        ? cmsServiceData.sectionFourTabs
+        : baseService?.sectionFourTabs || [],
+    sectionSixSteps:
+      cmsServiceData?.approachCards && cmsServiceData.approachCards.length > 0
+        ? cmsServiceData.approachCards
+        : cmsServiceData?.sectionSixSteps &&
+            cmsServiceData.sectionSixSteps.length > 0
+          ? cmsServiceData.sectionSixSteps
+          : baseService?.sectionSixSteps || [],
+    faqs:
+      cmsServiceData?.faqs && cmsServiceData.faqs.length > 0
+        ? cmsServiceData.faqs
+        : baseService?.faqs && baseService.faqs.length > 0
+          ? baseService.faqs
+          : cmsServiceData?.faq?.items || baseService?.faq?.items || [],
+  };
 
   return (
     <div className="flex-1 bg-white dark:bg-zinc-955 overflow-hidden font-sans">
@@ -138,7 +229,7 @@ export default async function ServiceDetailPage({ params }) {
                   >
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-white/80 via-white to-white/40 group-hover:h-1.5 transition-all duration-300" />
                     <div className="flex items-center justify-between mb-3 sm:mb-4">
-                      <span className="text-xs font-mono font-bold tracking-widest text-white/70 uppercase">
+                      <span className=" font-mono font-bold tracking-widest text-white/70 uppercase">
                         0{idx + 1}
                       </span>
                       <div className="w-2 h-2 rounded-full bg-white/60 group-hover:bg-white group-hover:scale-125 transition-all duration-300" />
@@ -149,7 +240,7 @@ export default async function ServiceDetailPage({ params }) {
                         {stat.value}
                       </span>
                       <div className="w-10 sm:w-12 h-0.5 bg-white/40 my-2.5 sm:my-3 group-hover:w-20 group-hover:bg-white/70 transition-all duration-300" />
-                      <span className="text-xs sm:text-sm font-medium text-white/95 leading-snug tracking-wide">
+                      <span className=" sm: font-medium text-white/95 leading-snug tracking-wide">
                         {stat.label}
                       </span>
                     </div>
@@ -219,6 +310,18 @@ export default async function ServiceDetailPage({ params }) {
 
       {/* 6. STEP-BY-STEP PROCESS SECTION (CLIENT LEAF) */}
       <ServiceApproachStepper sectionSixSteps={service.sectionSixSteps} />
+
+      {/* 7. FREQUENTLY ASKED QUESTIONS */}
+      {service.faqs && service.faqs.length > 0 && (
+        <FAQLayout
+          title="Frequently Asked Questions"
+          subtitle={`Everything you need to know about our ${service.title || "service"}.`}
+          items={service.faqs}
+        />
+      )}
+
+      {/* 8. CALL TO ACTION BANNER */}
+      <CTABanner />
     </div>
   );
 }

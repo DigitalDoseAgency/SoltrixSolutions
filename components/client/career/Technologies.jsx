@@ -2,7 +2,24 @@
 
 import React, { useState } from "react";
 import { TECHNOLOGIES_LIST } from "./careerData";
-import { Server, Cloud, CloudLightning, Globe2, Code2, Layers, Cpu, FileCode, Terminal, Box, Network, Workflow, Bot, GitMerge, CloudCog, Cpu as CpuIcon } from "lucide-react";
+import {
+  Server,
+  Cloud,
+  CloudLightning,
+  Globe2,
+  Code2,
+  Layers,
+  Cpu,
+  FileCode,
+  Terminal,
+  Box,
+  Network,
+  Workflow,
+  Bot,
+  GitMerge,
+  CloudCog,
+  Cpu as CpuIcon,
+} from "lucide-react";
 
 const ICON_MAP = {
   Server: Server,
@@ -22,14 +39,22 @@ const ICON_MAP = {
   CloudCog: CloudCog,
 };
 
-const TECH_CATEGORIES = ["All Tech", "Enterprise Platform", "Cloud & DevOps", "Frontend & Mobile", "Backend & Data", "AI & Data"];
+const TECH_CATEGORIES = [
+  "All Tech",
+  "Enterprise Platform",
+  "Cloud & DevOps",
+  "Frontend & Mobile",
+  "Backend & Data",
+  "AI & Data",
+];
 
 export default function Technologies() {
   const [selectedCategory, setSelectedCategory] = useState("All Tech");
 
-  const filteredTech = selectedCategory === "All Tech"
-    ? TECHNOLOGIES_LIST
-    : TECHNOLOGIES_LIST.filter((t) => t.category === selectedCategory);
+  const filteredTech =
+    selectedCategory === "All Tech"
+      ? TECHNOLOGIES_LIST
+      : TECHNOLOGIES_LIST.filter((t) => t.category === selectedCategory);
 
   return (
     <section className="py-24 bg-slate-955 text-white relative overflow-hidden">
@@ -37,25 +62,20 @@ export default function Technologies() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-full text-xs font-bold text-orange-400 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-full  font-bold text-orange-400 uppercase tracking-widest">
             <CpuIcon className="w-3.5 h-3.5" /> Modern Engineering Stack
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Technologies We <span className="text-orange-500">Work With</span>
           </h2>
 
-          <p
-            className="text-slate-400 text-base sm:text-lg leading-relaxed"
-          >
-            Master cutting-edge platforms and modern architectures. We partner with industry leaders to deliver cloud-native, AI-driven digital transformation.
+          <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
+            Master cutting-edge platforms and modern architectures. We partner
+            with industry leaders to deliver cloud-native, AI-driven digital
+            transformation.
           </p>
         </div>
 
@@ -65,7 +85,7 @@ export default function Technologies() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 ${
+              className={`px-4 py-2 rounded-full  font-bold transition-all duration-300 ${
                 selectedCategory === cat
                   ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30"
                   : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
@@ -87,7 +107,9 @@ export default function Technologies() {
                 className="bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-slate-800 hover:border-orange-500/50 hover:bg-slate-900 shadow-xl hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 flex flex-col items-center text-center group"
               >
                 {/* Tech Icon Container */}
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${tech.color} text-white flex items-center justify-center shadow-lg mb-4 group-hover:rotate-6 transition-transform duration-300`}>
+                <div
+                  className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${tech.color} text-white flex items-center justify-center shadow-lg mb-4 group-hover:rotate-6 transition-transform duration-300`}
+                >
                   <IconComponent className="w-7 h-7" />
                 </div>
 
@@ -109,7 +131,6 @@ export default function Technologies() {
             );
           })}
         </div>
-
       </div>
     </section>
   );

@@ -58,13 +58,13 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-3">
             <span
-              className={`px-3 py-0.5 text-xs font-semibold rounded-full border capitalize ${getStatusBadge(
+              className={`px-3 py-0.5  font-semibold rounded-full border capitalize ${getStatusBadge(
                 blog.status,
               )}`}
             >
               {blog.status || "Draft"}
             </span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+            <span className=" text-zinc-500 dark:text-zinc-400 font-mono">
               ID: {keyId}
             </span>
           </div>
@@ -85,7 +85,7 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
           </h1>
 
           {/* Meta Info */}
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+          <div className="flex flex-wrap items-center gap-4  sm: text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 pb-4">
             <div className="flex items-center gap-1.5 font-medium">
               <User className="w-4 h-4 text-orange-500" />
               <span>{blog.author || "Soltrix Team"}</span>
@@ -112,7 +112,7 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
 
           {/* Excerpt */}
           {blog.excerpt && (
-            <div className="p-4 rounded-xl bg-orange-500/5 border border-orange-500/20 text-zinc-700 dark:text-zinc-300 italic text-sm sm:text-base leading-relaxed">
+            <div className="p-4 rounded-xl bg-orange-500/5 border border-orange-500/20 text-zinc-700 dark:text-zinc-300 italic  sm:text-base leading-relaxed">
               <strong className="not-italic text-orange-600 dark:text-orange-400 font-bold block mb-1">
                 Summary / Excerpt:
               </strong>
@@ -127,7 +127,7 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
               {tagsList.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                  className="px-2.5 py-1  font-medium rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
                 >
                   #{tag}
                 </span>
@@ -137,11 +137,11 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
 
           {/* Main Article Content */}
           <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-4">
+            <h3 className=" font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-4">
               Article Content Preview
             </h3>
             <div
-              className="prose dark:prose-invert max-w-none text-zinc-800 dark:text-zinc-200 leading-relaxed text-sm sm:text-base space-y-4"
+              className="prose dark:prose-invert max-w-none text-zinc-800 dark:text-zinc-200 leading-relaxed  sm:text-base space-y-4"
               dangerouslySetInnerHTML={{
                 __html: parseMarkdown(blog.content || "*No content provided.*"),
               }}

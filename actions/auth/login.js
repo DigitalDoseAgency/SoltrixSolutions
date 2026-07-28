@@ -17,53 +17,43 @@ function getValue(data, key) {
 
 /**
  * ADMIN LOGIN SERVER ACTION
- *
- * Supports flexible parameter invocation:
- * - adminLoginAction(data) where data is FormData or { username/email, password }
- * - adminLoginAction(usernameOrEmail, password)
- *
- * @param {FormData|Object|string} arg1 - FormData, object payload, or username/email string
- * @param {string} [arg2] - Password string if arg1 is username/email
- * @returns {Promise<{success: boolean, admin?: Object, error?: string, message?: string}>}
+ * Authenticates admin users strictly via Email Address and Password
  */
 export async function adminLoginAction(arg1, arg2) {
   try {
     await dbConnect();
 
-    let usernameOrEmail = "";
+    let rawEmail = "";
     let password = "";
 
     if (typeof arg1 === "string") {
-      usernameOrEmail = arg1;
+      rawEmail = arg1;
       password = arg2 || "";
     } else {
-      usernameOrEmail =
-        getValue(arg1, "username") ||
+      rawEmail =
         getValue(arg1, "email") ||
         getValue(arg1, "identifier") ||
         "";
       password = getValue(arg1, "password") || "";
     }
 
-    usernameOrEmail = String(usernameOrEmail).trim();
+    const emailInput = String(rawEmail).trim().toLowerCase();
     password = String(password);
 
-    if (!usernameOrEmail || !password) {
+    if (!emailInput || !password) {
       return {
         success: false,
-        error: "Username/email and password are required.",
+        error: "Email address and password are required.",
       };
     }
 
-    // Query admin by username or email
-    const admin = await Admin.findOne({
-      $or: [{ username: usernameOrEmail }, { email: usernameOrEmail }],
-    });
+    // Query admin strictly by email address
+    const admin = await Admin.findOne({ email: emailInput });
 
     if (!admin) {
       return {
         success: false,
-        error: "Invalid credentials.",
+        error: "Invalid email address or password.",
       };
     }
 
@@ -84,7 +74,7 @@ export async function adminLoginAction(arg1, arg2) {
     if (!isPasswordValid) {
       return {
         success: false,
-        error: "Invalid credentials.",
+        error: "Invalid email address or password.",
       };
     }
 
@@ -94,8 +84,9 @@ export async function adminLoginAction(arg1, arg2) {
 
     const sessionData = {
       id: sanitizedAdmin._id.toString(),
-      username: sanitizedAdmin.username,
-      role: "admin",
+      name: sanitizedAdmin.name || "Admin",
+      email: sanitizedAdmin.email || "",
+      role: sanitizedAdmin.role || "admin",
     };
 
     // Set secure HTTP-only session cookie
@@ -124,8 +115,4 @@ export async function adminLoginAction(arg1, arg2) {
       error: error.message || "An unexpected error occurred during login.",
     };
   }
-}
-
-export async function adminLogin(arg1, arg2) {
-  return adminLoginAction(arg1, arg2);
 }

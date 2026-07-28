@@ -2,14 +2,28 @@ import mongoose from "mongoose";
 
 const adminSchema = new mongoose.Schema(
   {
-    username: {
+    name: {
+      type: String,
+      required: true,
+    },
+    email: {
       type: String,
       required: true,
       unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    number: {
+      type: String,
+      default: "",
     },
     password: {
       type: String,
       required: true,
+    },
+    role: {
+      type: String,
+      default: "admin",
     },
   },
   { timestamps: true }
@@ -18,5 +32,3 @@ const adminSchema = new mongoose.Schema(
 const Admin = mongoose.models.Admin || mongoose.model("Admin", adminSchema);
 
 export default Admin;
-
-

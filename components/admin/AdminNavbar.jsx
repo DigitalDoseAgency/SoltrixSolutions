@@ -16,6 +16,10 @@ export default function AdminNavbar() {
         return "Blog CMS Control";
       case "/admin/cms":
         return "Site Page Configuration";
+      case "/admin/company-details":
+        return "Company Details Management";
+      case "/admin/settings":
+        return "Admin Account Settings";
       default:
         return "System Settings";
     }

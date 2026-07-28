@@ -2,7 +2,20 @@
 
 import React from "react";
 import { BENEFITS_LIST } from "./careerData";
-import { Shield, Calendar, Home, Clock, BookMarked, CheckCircle2, DollarSign, Star, Smile, Monitor, Activity, Compass } from "lucide-react";
+import {
+  Shield,
+  Calendar,
+  Home,
+  Clock,
+  BookMarked,
+  CheckCircle2,
+  DollarSign,
+  Star,
+  Smile,
+  Monitor,
+  Activity,
+  Compass,
+} from "lucide-react";
 
 const ICON_MAP = {
   Shield: Shield,
@@ -27,25 +40,20 @@ export default function EmployeeBenefits() {
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-full text-xs font-bold text-orange-400 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-500/20 border border-orange-500/30 rounded-full  font-bold text-orange-400 uppercase tracking-widest">
             Comprehensive Rewards
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             Perks & <span className="text-orange-500">Employee Benefits</span>
           </h2>
 
-          <p
-            className="text-slate-400 text-base sm:text-lg leading-relaxed"
-          >
-            We take care of our team members so they can do their best work. Here is a snapshot of our global benefit ecosystem designed for your health, wealth, and work-life balance.
+          <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
+            We take care of our team members so they can do their best work.
+            Here is a snapshot of our global benefit ecosystem designed for your
+            health, wealth, and work-life balance.
           </p>
         </div>
 
@@ -73,7 +81,7 @@ export default function EmployeeBenefits() {
                     {benefit.title}
                   </h3>
 
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className=" text-slate-400 leading-relaxed">
                     {benefit.description}
                   </p>
                 </div>
@@ -81,7 +89,6 @@ export default function EmployeeBenefits() {
             );
           })}
         </div>
-
       </div>
     </section>
   );

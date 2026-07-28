@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { Users, CheckCircle, Lightbulb, MapPin, Activity, Radio, Cpu, Workflow } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Users, CheckCircle, Lightbulb, MapPin } from "lucide-react";
 
 export default function Stats() {
   const stats = [
@@ -40,7 +40,11 @@ export default function Stats() {
   ];
 
   return (
-    <section className="bg-zinc-950 border-t border-zinc-900/80 relative overflow-hidden py-16">
+    <section className="relative pt-14 md:py-8 lg:py-20 bg-slate-50/70 dark:bg-zinc-950/40  overflow-hidden">
+      {/* Subtle background ambient mesh glow */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-orange-500/5 blur-3xl rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-amber-500/5 blur-3xl rounded-full pointer-events-none" />
+
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {stats.map((stat, index) => (
@@ -59,14 +63,21 @@ function StatCard({ stat, index }) {
   useEffect(() => {
     let start = 0;
     const duration = 1500;
-    const stepTime = Math.abs(Math.floor(duration / stat.targetNum));
+    const stepTime = Math.max(Math.floor(duration / stat.targetNum), 16);
+    const increment = Math.max(
+      1,
+      Math.floor(stat.targetNum / (duration / stepTime)),
+    );
+
     const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
+      start += increment;
       if (start >= stat.targetNum) {
+        setCount(stat.targetNum);
         clearInterval(timer);
+      } else {
+        setCount(start);
       }
-    }, Math.max(stepTime, 20));
+    }, stepTime);
 
     return () => clearInterval(timer);
   }, [stat.targetNum]);
@@ -82,34 +93,38 @@ function StatCard({ stat, index }) {
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="relative group flex flex-col justify-between p-6 sm:p-8 rounded-[28px] bg-zinc-900/20 border border-zinc-800/40 hover:border-orange-500/30 shadow-[0_8px_30px_rgb(0,0,0,0.2)] backdrop-blur-md overflow-hidden transition-all duration-500 select-none"
+      className="relative group flex flex-col justify-between p-7 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900/90  shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] hover:shadow-2xl hover:shadow-orange-500/10 hover:border-orange-500/40 backdrop-blur-md overflow-hidden transition-all duration-500 hover:-translate-y-1.5 select-none"
     >
-      {/* Interactive Background Glow layer */}
+      {/* Top hover accent bar */}
+      <div className="absolute top-0 left-8 right-8 h-0.5 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
+
+      {/* Interactive Spotlight Glow layer */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-500 z-0"
         style={{
-          background: `radial-gradient(130px circle at ${coords.x}px ${coords.y}px, ${stat.glowColor}, transparent 80%)`,
+          background: `radial-gradient(160px circle at ${coords.x}px ${coords.y}px, ${stat.glowColor}, transparent 80%)`,
         }}
       />
 
-      {/* Card Content */}
-      <div className="relative z-10 space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center justify-center h-10 w-10 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 text-zinc-400 group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white group-hover:border-orange-500 transition-all duration-300">
+      {/* Card Content: 2-Column Row inside card on Mobile ONLY, Vertical Stack on Desktop */}
+      <div className="relative z-10 flex flex-row sm:flex-col items-center sm:items-start gap-4 sm:gap-6">
+        {/* Column 1: Icon */}
+        <div className="flex-shrink-0">
+          <div className="flex items-center justify-center h-12 w-12 rounded-2xl bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-orange-100/80 dark:border-orange-900/40 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:text-white group-hover:border-transparent transition-all duration-300 shadow-xs">
             {stat.icon}
           </div>
-          <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-pulse" />
         </div>
 
-        <div className="space-y-1">
-          <div className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-none">
-            <span className="bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent group-hover:from-orange-500 group-hover:to-amber-500 transition-all duration-300">
+        {/* Column 2: Count, Suffix, & Label */}
+        <div className="flex flex-col space-y-1 sm:space-y-1.5 min-w-0">
+          <div className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-none">
+            <span className="text-zinc-900 dark:text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-orange-500 group-hover:to-amber-500 transition-all duration-300">
               {count}
             </span>
-            <span className="text-orange-500">{stat.suffix}</span>
+            <span className="text-orange-500 ml-0.5">{stat.suffix}</span>
           </div>
 
-          <h3 className="font-bold uppercase tracking-wider text-zinc-500 pt-1 group-hover:text-white transition-colors duration-300">
+          <h3 className="font-bold uppercase text-zinc-500 dark:text-zinc-400 text-xs sm:text-base pt-0.5 sm:pt-1 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors duration-300 leading-snug sm:leading-normal">
             {stat.label}
           </h3>
         </div>
