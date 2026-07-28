@@ -91,13 +91,12 @@ export default function ServicesPageCMS(props) {
     serviceKeys[0] || "consulting-strategy",
   );
 
-  useEffect(() => {
-    if (serviceKeys.length > 0 && !serviceKeys.includes(activeServiceTab)) {
-      setActiveServiceTab(serviceKeys[0]);
-    }
-  }, [servicesCMSData]);
+  const effectiveTab =
+    serviceKeys.length > 0 && !serviceKeys.includes(activeServiceTab)
+      ? serviceKeys[0]
+      : activeServiceTab;
 
-  const activeService = servicesCMSData[activeServiceTab] || {
+  const activeService = servicesCMSData[effectiveTab] || {
     name: "Service",
     hero: {
       tag: "Enterprise Consulting",

@@ -178,13 +178,12 @@ export default function SolutionsPageCMS(props) {
     solutionKeys[0] || "itsm",
   );
 
-  useEffect(() => {
-    if (solutionKeys.length > 0 && !solutionKeys.includes(activeSolutionTab)) {
-      setActiveSolutionTab(solutionKeys[0]);
-    }
-  }, [solutionsCMSData]);
+  const effectiveTab =
+    solutionKeys.length > 0 && !solutionKeys.includes(activeSolutionTab)
+      ? solutionKeys[0]
+      : activeSolutionTab;
 
-  const activeSolution = solutionsCMSData[activeSolutionTab] || {
+  const activeSolution = solutionsCMSData[effectiveTab] || {
     name: "Solution",
     hero: {
       tag: "Enterprise Capability",
@@ -412,7 +411,7 @@ export default function SolutionsPageCMS(props) {
         <CardContent className="p-6 space-y-4">
           {steps.length === 0 ? (
             <p className=" text-zinc-400 italic text-center py-4">
-              No steps configured. Click "Add Step" to create one.
+              No steps configured. Click &quot;Add Step&quot; to create one.
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

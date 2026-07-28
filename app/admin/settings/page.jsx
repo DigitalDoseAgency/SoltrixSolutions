@@ -53,7 +53,7 @@ export default function SettingsPage() {
   const [selectedAdmin, setSelectedAdmin] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // Fetch all admins on mount
+  // Fetch all admins on mount & after edits
   const fetchAdmins = async () => {
     setLoading(true);
     setError("");
@@ -73,7 +73,32 @@ export default function SettingsPage() {
   };
 
   useEffect(() => {
-    fetchAdmins();
+    let isMounted = true;
+    getAllAdminsAction()
+      .then((res) => {
+        if (isMounted) {
+          if (res.success) {
+            setAdmins(res.admins || []);
+          } else {
+            setError(res.error || "Failed to load admin accounts.");
+          }
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          console.error("Error loading admins:", err);
+          setError("An unexpected error occurred while fetching admins.");
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Open Add Modal
@@ -283,7 +308,7 @@ export default function SettingsPage() {
                 No admin accounts found in database.
               </p>
               <p className=" text-zinc-400">
-                Click "Add New Admin" to create the first account.
+                Click &quot;Add New Admin&quot; to create the first account.
               </p>
             </div>
           ) : (

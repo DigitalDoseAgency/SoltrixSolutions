@@ -845,7 +845,7 @@ export default function HomePageCMS(props) {
         <CardContent className="p-6 space-y-4">
           {feedbacks.length === 0 ? (
             <p className=" text-zinc-400 italic text-center py-4">
-              No feedback testimonials configured. Click "Add Feedback" to
+              No feedback testimonials configured. Click &quot;Add Feedback&quot; to
               create one.
             </p>
           ) : (

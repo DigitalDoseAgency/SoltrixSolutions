@@ -63,7 +63,35 @@ export default function OurTeamCMS({ hideSaveButton = false }) {
   };
 
   useEffect(() => {
-    fetchTeamMembers();
+    let isMounted = true;
+    getAllTeamMembersAction()
+      .then((res) => {
+        if (isMounted) {
+          if (res.success && Array.isArray(res.data)) {
+            setTeamMembers(res.data);
+          } else {
+            setTeamMembers([]);
+          }
+        }
+      })
+      .catch((err) => {
+        if (isMounted) {
+          console.error(
+            "Error loading team members from CompanyDetails model:",
+            err,
+          );
+          setError("Failed to load team members from database.");
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Add new empty team member slot
@@ -227,7 +255,7 @@ export default function OurTeamCMS({ hideSaveButton = false }) {
                 No team members found in database.
               </p>
               <p className=" text-zinc-400">
-                Click "Add Team Member" to create the first profile.
+                Click &quot;Add Team Member&quot; to create the first profile.
               </p>
             </div>
           ) : (
@@ -345,6 +373,7 @@ export default function OurTeamCMS({ hideSaveButton = false }) {
 
                       {member.image ? (
                         <div className="flex items-center gap-4">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={member.image}
                             alt={member.name || "Team Member"}

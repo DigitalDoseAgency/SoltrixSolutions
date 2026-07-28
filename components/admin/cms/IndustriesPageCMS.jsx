@@ -124,13 +124,12 @@ export default function IndustriesPageCMS(props) {
     industryKeys[0] || "financial-services",
   );
 
-  useEffect(() => {
-    if (industryKeys.length > 0 && !industryKeys.includes(activeIndustryTab)) {
-      setActiveIndustryTab(industryKeys[0]);
-    }
-  }, [industriesCMSData]);
+  const effectiveTab =
+    industryKeys.length > 0 && !industryKeys.includes(activeIndustryTab)
+      ? industryKeys[0]
+      : activeIndustryTab;
 
-  const activeIndustry = industriesCMSData[activeIndustryTab] || {
+  const activeIndustry = industriesCMSData[effectiveTab] || {
     name: "Industry",
     heroTitle: "",
     heroSubtitle: "",
@@ -267,8 +266,8 @@ export default function IndustriesPageCMS(props) {
         <CardContent className="p-6 space-y-4">
           {section3Cards.length === 0 ? (
             <p className=" text-zinc-400 italic text-center py-4">
-              No capability cards configured for this industry. Click "Add
-              Capability Card" to create one.
+              No capability cards configured for this industry. Click &quot;Add
+              Capability Card&quot; to create one.
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
