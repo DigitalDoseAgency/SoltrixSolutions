@@ -3,7 +3,15 @@
 import React from "react";
 import Image from "next/image";
 import { CULTURE_VALUES, CULTURE_STATS } from "./careerData";
-import { Sparkles, Share2, Heart, BookOpen, ShieldCheck, GraduationCap, CheckCircle2 } from "lucide-react";
+import {
+  Sparkles,
+  Share2,
+  Heart,
+  BookOpen,
+  ShieldCheck,
+  GraduationCap,
+  CheckCircle2,
+} from "lucide-react";
 
 const ICON_MAP = {
   Sparkles: Sparkles,
@@ -21,22 +29,23 @@ export default function CompanyCulture() {
       <div className="absolute top-1/2 -right-40 w-96 h-96 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
           {/* Left Column: Culture Content & Bullets */}
-          <div
-            className="lg:col-span-6 space-y-8"
-          >
+          <div className="lg:col-span-6 space-y-8">
             <div className="space-y-4">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full  font-bold text-orange-600 uppercase tracking-widest">
                 Our Ethos
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Our Culture & <span className="text-orange-500">Core Values</span>
+                Our Culture &{" "}
+                <span className="text-orange-500">Core Values</span>
               </h2>
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                At Soltrix, culture isn&apos;t a poster on the wall&mdash;it&apos;s how we code, collaborate, solve problems, and celebrate wins together. We foster an environment where autonomy meets accountability and bold ideas turn into enterprise realities.
+                At Soltrix, culture isn&apos;t a poster on the
+                wall&mdash;it&apos;s how we code, collaborate, solve problems,
+                and celebrate wins together. We foster an environment where
+                autonomy meets accountability and bold ideas turn into
+                enterprise realities.
               </p>
             </div>
 
@@ -54,10 +63,10 @@ export default function CompanyCulture() {
                       <IconComponent className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-orange-600 transition-colors mb-1">
+                      <h3 className=" font-bold text-slate-900 group-hover:text-orange-600 transition-colors mb-1">
                         {val.title}
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className=" text-slate-600 leading-relaxed">
                         {val.description}
                       </p>
                     </div>
@@ -68,9 +77,7 @@ export default function CompanyCulture() {
           </div>
 
           {/* Right Column: Office Photo & Floating Statistics */}
-          <div
-            className="lg:col-span-6 relative"
-          >
+          <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] group">
               <Image
                 src="/career/companyculture1.jpg"
@@ -80,13 +87,14 @@ export default function CompanyCulture() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent" />
-              
+
               <div className="absolute bottom-6 left-6 right-6 text-white">
-                <span className="text-xs font-bold uppercase tracking-widest text-orange-400 bg-slate-900/80 px-3 py-1 rounded-full backdrop-blur-md">
+                <span className=" font-bold uppercase tracking-widest text-orange-400 bg-slate-900/80 px-3 py-1 rounded-full backdrop-blur-md">
                   Life Inside Soltrix
                 </span>
-                <p className="mt-2 text-sm sm:text-base font-semibold text-slate-100">
-                  State-of-the-art innovation centers built for creative problem solving.
+                <p className="mt-2  sm:text-base font-semibold text-slate-100">
+                  State-of-the-art innovation centers built for creative problem
+                  solving.
                 </p>
               </div>
             </div>
@@ -101,18 +109,16 @@ export default function CompanyCulture() {
                   <div className="text-3xl font-extrabold text-orange-500 tracking-tight">
                     {stat.value}
                   </div>
-                  <div className="text-sm font-bold text-slate-900 mt-1">
+                  <div className=" font-bold text-slate-900 mt-1">
                     {stat.label}
                   </div>
-                  <div className="text-xs text-slate-500 mt-0.5">
+                  <div className=" text-slate-500 mt-0.5">
                     {stat.description}
                   </div>
                 </div>
               ))}
             </div>
-
           </div>
-
         </div>
       </div>
     </section>

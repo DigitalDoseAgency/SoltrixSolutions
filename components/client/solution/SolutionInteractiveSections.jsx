@@ -86,7 +86,10 @@ export function SolutionInteractiveTabs({ tabs, slugStr }) {
   if (!tabs || tabs.length === 0) return null;
 
   return (
-    <section id="overview-details" className="py-12 md:py-18 bg-black text-white relative overflow-hidden">
+    <section
+      id="overview-details"
+      className="py-12 md:py-18 bg-black text-white relative overflow-hidden"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         <div className="flex flex-col items-center">
           {/* Tab Navigation Buttons */}
@@ -95,7 +98,7 @@ export function SolutionInteractiveTabs({ tabs, slugStr }) {
               <button
                 key={idx}
                 onClick={() => setActiveTab(idx)}
-                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full  sm: font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   activeTab === idx
                     ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25"
                     : "text-zinc-400 hover:text-white hover:bg-zinc-800/60"
@@ -112,10 +115,7 @@ export function SolutionInteractiveTabs({ tabs, slugStr }) {
             <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-              <div
-                key={activeTab}
-                className="transition-all duration-300"
-              >
+              <div key={activeTab} className="transition-all duration-300">
                 <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-5 leading-tight">
                   {tabs[activeTab].title}
                 </h3>
@@ -190,7 +190,7 @@ export function SolutionStepProcess({ steps, slugStr }) {
                 >
                   <div className="relative flex items-center justify-center">
                     <div
-                      className={`h-8 w-8 sm:h-12 sm:w-12 rounded-full border-2 transition-all duration-350 flex items-center justify-center bg-white dark:bg-zinc-955 font-bold font-mono  sm:text-sm shadow-md ${
+                      className={`h-8 w-8 sm:h-12 sm:w-12 rounded-full border-2 transition-all duration-350 flex items-center justify-center bg-white dark:bg-zinc-955 font-bold font-mono  sm: shadow-md ${
                         isActive
                           ? "border-orange-500 bg-orange-500  ring-4 sm:ring-8 ring-orange-500/10 shadow-[0_0_20px_rgba(249,115,22,0.4)] scale-110"
                           : isCompleted
@@ -282,8 +282,7 @@ export function SolutionFAQAccordion({ faqs }) {
             </h2>
             <p className="text-zinc-400 text-base sm:text-lg leading-relaxed font-medium max-sm:mb-0">
               Have questions about integration, methodology, compliance, or
-              setup? Explore our quick directory of frequently asked
-              inquiries.
+              setup? Explore our quick directory of frequently asked inquiries.
             </p>
 
             <div className="hidden lg:block p-6 rounded-3xl bg-zinc-900 border border-zinc-800 backdrop-blur-md relative overflow-hidden group">
@@ -293,8 +292,7 @@ export function SolutionFAQAccordion({ faqs }) {
                 </h4>
                 <p className="text-lg text-zinc-400 leading-normal font-medium">
                   Our certified solutions consultants are available to walk
-                  through custom architectural requirements for your
-                  enterprise.
+                  through custom architectural requirements for your enterprise.
                 </p>
                 <Link
                   href="/contact"
@@ -344,9 +342,7 @@ export function SolutionFAQAccordion({ faqs }) {
                   </button>
 
                   {isOpen && (
-                    <div
-                      className="overflow-hidden pb-5 text-zinc-300 leading-relaxed transition-all duration-300"
-                    >
+                    <div className="overflow-hidden pb-5 text-zinc-300 leading-relaxed transition-all duration-300">
                       {faq.answer}
                     </div>
                   )}

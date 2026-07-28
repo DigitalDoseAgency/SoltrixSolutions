@@ -41,7 +41,11 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [toast, setToast] = useState({ show: false, message: "", type: "success" });
+  const [toast, setToast] = useState({
+    show: false,
+    message: "",
+    type: "success",
+  });
   const [editorTab, setEditorTab] = useState("write"); // 'write' | 'preview' | 'guide'
   const fileInputRef = useRef(null);
   const formRef = useRef(null);
@@ -67,7 +71,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
       textarea.focus();
       textarea.setSelectionRange(
         start + prefix.length,
-        start + prefix.length + selectedText.length
+        start + prefix.length + selectedText.length,
       );
     }, 0);
   };
@@ -80,7 +84,9 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
         excerpt: initialData.excerpt || "",
         author: initialData.author || "",
         content: initialData.content || "",
-        tags: Array.isArray(initialData.tags) ? initialData.tags.join(", ") : initialData.tags || "",
+        tags: Array.isArray(initialData.tags)
+          ? initialData.tags.join(", ")
+          : initialData.tags || "",
         image: initialData.image || "",
         status: initialData.status || "draft",
         publishedAt: initialData.publishedAt
@@ -206,11 +212,18 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
       }
 
       let res;
-      const isUpdate = Boolean(initialData && (initialData._id || initialData.id));
+      const isUpdate = Boolean(
+        initialData && (initialData._id || initialData.id),
+      );
       if (isUpdate) {
-        res = await updateBlogAction(initialData._id || initialData.id, currentData);
+        res = await updateBlogAction(
+          initialData._id || initialData.id,
+          currentData,
+        );
       } else {
-        res = await createBlogAction(formDataPayload instanceof FormData ? formDataPayload : currentData);
+        res = await createBlogAction(
+          formDataPayload instanceof FormData ? formDataPayload : currentData,
+        );
       }
 
       if (res?.success) {
@@ -286,7 +299,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
               {initialData ? "Edit Article" : "Create New Article"}
             </h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className=" text-zinc-500 dark:text-zinc-400 mt-0.5">
               Fill in the article details below to publish or update content.
             </p>
           </div>
@@ -311,8 +324,8 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
             {isSubmitting
               ? "Saving..."
               : initialData
-              ? "Update Article"
-              : "Publish / Save"}
+                ? "Update Article"
+                : "Publish / Save"}
           </Button>
         </div>
       </div>
@@ -329,7 +342,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
               <div className="lg:col-span-2 space-y-6">
                 {/* Title */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
                     Article Title <span className="text-red-500">*</span>
                   </label>
                   <Input
@@ -345,15 +358,13 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                     } focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-white h-11 px-4 text-base`}
                   />
                   {errors.title && (
-                    <p className="text-xs text-red-500 mt-1.5">
-                      {errors.title}
-                    </p>
+                    <p className=" text-red-500 mt-1.5">{errors.title}</p>
                   )}
                 </div>
 
                 {/* Excerpt */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
                     Excerpt / Summary
                   </label>
                   <textarea
@@ -362,7 +373,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                     value={formData.excerpt}
                     onChange={handleChange}
                     placeholder="Provide a brief summary of the article for blog feeds, search engines, and previews..."
-                    className="w-full rounded-lg bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-300 dark:border-zinc-700 p-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors resize-y"
+                    className="w-full rounded-lg bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-300 dark:border-zinc-700 p-3  text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors resize-y"
                   />
                 </div>
 
@@ -370,11 +381,13 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                 <div className="space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
                     <div>
-                      <label className="block text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                      <label className="block  font-bold text-zinc-800 dark:text-zinc-200">
                         Main Content <span className="text-red-500">*</span>
                       </label>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                        Supports standard Markdown formatting (`# Heading`, `**bold**`, `*italic*`, `[Link](url)`, `![Image](url)`, `- list`, `&gt; quote`)
+                      <p className=" text-zinc-500 dark:text-zinc-400 mt-0.5">
+                        Supports standard Markdown formatting (`# Heading`,
+                        `**bold**`, `*italic*`, `[Link](url)`, `![Image](url)`,
+                        `- list`, `&gt; quote`)
                       </p>
                     </div>
 
@@ -383,7 +396,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                       <button
                         type="button"
                         onClick={() => setEditorTab("write")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1.5  font-semibold rounded-lg transition-all cursor-pointer ${
                           editorTab === "write"
                             ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
                             : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
@@ -396,7 +409,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                       <button
                         type="button"
                         onClick={() => setEditorTab("preview")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1.5  font-semibold rounded-lg transition-all cursor-pointer ${
                           editorTab === "preview"
                             ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
                             : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
@@ -409,7 +422,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                       <button
                         type="button"
                         onClick={() => setEditorTab("guide")}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1.5  font-semibold rounded-lg transition-all cursor-pointer ${
                           editorTab === "guide"
                             ? "bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm"
                             : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
@@ -430,7 +443,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                           type="button"
                           title="Heading 1"
                           onClick={() => insertMarkdown("# ", "", "Heading 1")}
-                          className="p-1.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
+                          className="p-1.5 rounded  font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <Heading1 className="w-4 h-4" />
                         </button>
@@ -438,15 +451,17 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                           type="button"
                           title="Heading 2"
                           onClick={() => insertMarkdown("## ", "", "Heading 2")}
-                          className="p-1.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
+                          className="p-1.5 rounded  font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <Heading2 className="w-4 h-4" />
                         </button>
                         <button
                           type="button"
                           title="Heading 3"
-                          onClick={() => insertMarkdown("### ", "", "Heading 3")}
-                          className="p-1.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
+                          onClick={() =>
+                            insertMarkdown("### ", "", "Heading 3")
+                          }
+                          className="p-1.5 rounded  font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <Heading3 className="w-4 h-4" />
                         </button>
@@ -456,7 +471,9 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <button
                           type="button"
                           title="Bold (**text**)"
-                          onClick={() => insertMarkdown("**", "**", "bold text")}
+                          onClick={() =>
+                            insertMarkdown("**", "**", "bold text")
+                          }
                           className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <Bold className="w-4 h-4" />
@@ -464,7 +481,9 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <button
                           type="button"
                           title="Italic (*text*)"
-                          onClick={() => insertMarkdown("*", "*", "italic text")}
+                          onClick={() =>
+                            insertMarkdown("*", "*", "italic text")
+                          }
                           className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <Italic className="w-4 h-4" />
@@ -483,7 +502,9 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <button
                           type="button"
                           title="Numbered List (1. item)"
-                          onClick={() => insertMarkdown("1. ", "", "Numbered item")}
+                          onClick={() =>
+                            insertMarkdown("1. ", "", "Numbered item")
+                          }
                           className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <ListOrdered className="w-4 h-4" />
@@ -494,7 +515,13 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <button
                           type="button"
                           title="Link ([Text](url))"
-                          onClick={() => insertMarkdown("[", "](https://example.com)", "Link text")}
+                          onClick={() =>
+                            insertMarkdown(
+                              "[",
+                              "](https://example.com)",
+                              "Link text",
+                            )
+                          }
                           className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <LinkIcon className="w-4 h-4" />
@@ -502,7 +529,13 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <button
                           type="button"
                           title="Image (![Alt](url))"
-                          onClick={() => insertMarkdown("![", "](https://images.unsplash.com/photo-1558494949-ef010cbdcc31)", "Image description")}
+                          onClick={() =>
+                            insertMarkdown(
+                              "![",
+                              "](https://images.unsplash.com/photo-1558494949-ef010cbdcc31)",
+                              "Image description",
+                            )
+                          }
                           className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <ImageIcon className="w-4 h-4" />
@@ -521,15 +554,23 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         <button
                           type="button"
                           title="Fenced Code Block (```)"
-                          onClick={() => insertMarkdown("```js\n", "\n```", "console.log('Hello World');")}
-                          className="p-1.5 rounded text-xs font-mono font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
+                          onClick={() =>
+                            insertMarkdown(
+                              "```js\n",
+                              "\n```",
+                              "console.log('Hello World');",
+                            )
+                          }
+                          className="p-1.5 rounded  font-mono font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           ```
                         </button>
                         <button
                           type="button"
                           title="Blockquote (> quote)"
-                          onClick={() => insertMarkdown("> ", "", "Blockquote text")}
+                          onClick={() =>
+                            insertMarkdown("> ", "", "Blockquote text")
+                          }
                           className="p-1.5 rounded text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
                         >
                           <Quote className="w-4 h-4" />
@@ -544,7 +585,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         value={formData.content}
                         onChange={handleChange}
                         placeholder={`# Article Main Heading\n\nWrite your article here using **Markdown** formatting.\n\n## Section 1\nUse **bold** for key phrases, *italics* for secondary points, or \`inline code\`.\n\n- Bullet point feature 1\n- Bullet point feature 2\n\n1. First step\n2. Second step\n\n> "This is a highlighted blockquote statement."\n\nLink to [Our Website](https://example.com) or add images using ![Image Alt](image-url.jpg)\n\n\`\`\`javascript\n// Code blocks\nconsole.log('Markdown ready!');\n\`\`\``}
-                        className={`w-full bg-transparent p-4 text-sm font-mono text-zinc-900 dark:text-white focus:outline-none transition-colors resize-y leading-relaxed`}
+                        className={`w-full bg-transparent p-4  font-mono text-zinc-900 dark:text-white focus:outline-none transition-colors resize-y leading-relaxed`}
                       />
                     </div>
                   )}
@@ -555,13 +596,20 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                       {formData.content?.trim() ? (
                         <div
                           className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-black prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-blockquote:border-l-4 prose-blockquote:border-indigo-500 prose-blockquote:pl-4 prose-blockquote:italic"
-                          dangerouslySetInnerHTML={{ __html: parseMarkdown(formData.content) }}
+                          dangerouslySetInnerHTML={{
+                            __html: parseMarkdown(formData.content),
+                          }}
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center py-16 text-zinc-400 dark:text-zinc-500">
                           <Eye className="w-10 h-10 mb-2 opacity-50" />
-                          <p className="text-sm font-medium">No Markdown content written yet.</p>
-                          <p className="text-xs text-zinc-400 mt-1">Switch to the &quot;Write&quot; tab to start authoring.</p>
+                          <p className=" font-medium">
+                            No Markdown content written yet.
+                          </p>
+                          <p className=" text-zinc-400 mt-1">
+                            Switch to the &quot;Write&quot; tab to start
+                            authoring.
+                          </p>
                         </div>
                       )}
                     </div>
@@ -570,41 +618,77 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                   {/* GUIDE TAB */}
                   {editorTab === "guide" && (
                     <div className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-850 p-5 space-y-4">
-                      <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
+                      <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold ">
                         <Sparkles className="w-4 h-4" />
                         <span>Supported Markdown Syntax Reference</span>
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 ">
                         <div className="p-3 bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1"># Headings</span>
-                          <code className="text-indigo-600 dark:text-indigo-400 font-mono"># Heading 1<br/>## Heading 2<br/>### Heading 3</code>
+                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">
+                            # Headings
+                          </span>
+                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">
+                            # Heading 1<br />
+                            ## Heading 2<br />
+                            ### Heading 3
+                          </code>
                         </div>
                         <div className="p-3 bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">Text Formatting</span>
-                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">**bold text**<br/>*italic text*</code>
+                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">
+                            Text Formatting
+                          </span>
+                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">
+                            **bold text**
+                            <br />
+                            *italic text*
+                          </code>
                         </div>
                         <div className="p-3 bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">Lists</span>
-                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">- Bullet item<br/>1. Numbered item</code>
+                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">
+                            Lists
+                          </span>
+                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">
+                            - Bullet item
+                            <br />
+                            1. Numbered item
+                          </code>
                         </div>
                         <div className="p-3 bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">Links & Images</span>
-                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">[Link Text](url)<br/>![Alt Text](image-url)</code>
+                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">
+                            Links & Images
+                          </span>
+                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">
+                            [Link Text](url)
+                            <br />
+                            ![Alt Text](image-url)
+                          </code>
                         </div>
                         <div className="p-3 bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">Code & Blockquotes</span>
-                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">`inline code`<br/>```js\ncode block\n```<br/>&gt; Blockquote</code>
+                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">
+                            Code & Blockquotes
+                          </span>
+                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">
+                            `inline code`
+                            <br />
+                            ```js\ncode block\n```
+                            <br />
+                            &gt; Blockquote
+                          </code>
                         </div>
                         <div className="p-3 bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-700">
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">Horizontal Rule</span>
-                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">---</code>
+                          <span className="font-bold text-zinc-800 dark:text-zinc-200 block mb-1">
+                            Horizontal Rule
+                          </span>
+                          <code className="text-indigo-600 dark:text-indigo-400 font-mono">
+                            ---
+                          </code>
                         </div>
                       </div>
                     </div>
                   )}
 
                   {errors.content && (
-                    <p className="text-xs text-red-500 mt-1.5 font-medium">
+                    <p className=" text-red-500 mt-1.5 font-medium">
                       {errors.content}
                     </p>
                   )}
@@ -613,13 +697,13 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
               {/* Sidebar Meta Settings */}
               <div className="space-y-6 bg-zinc-50/70 dark:bg-zinc-850 p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 h-fit">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-700 pb-2">
+                <h3 className=" font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-700 pb-2">
                   Article Settings
                 </h3>
 
                 {/* Cover Image Upload Area */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
                     Cover Image
                   </label>
 
@@ -648,7 +732,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                           variant="secondary"
                           size="sm"
                           onClick={() => fileInputRef.current?.click()}
-                          className="bg-white/90 text-zinc-900 hover:bg-white text-xs cursor-pointer shadow"
+                          className="bg-white/90 text-zinc-900 hover:bg-white  cursor-pointer shadow"
                         >
                           Change
                         </Button>
@@ -657,7 +741,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                           variant="destructive"
                           size="sm"
                           onClick={removeImage}
-                          className="text-xs cursor-pointer shadow"
+                          className=" cursor-pointer shadow"
                         >
                           Remove
                         </Button>
@@ -690,7 +774,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                           />
                         </svg>
                       </div>
-                      <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 text-center">
+                      <p className=" font-semibold text-zinc-800 dark:text-zinc-200 text-center">
                         Click to upload image file
                       </p>
                       <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center mt-0.5">
@@ -706,14 +790,14 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                       value={formData.image}
                       onChange={handleChange}
                       placeholder="Or paste image URL (https://... or /industries_3d_city.png)"
-                      className="w-full bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white h-8 text-xs"
+                      className="w-full bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white h-8 "
                     />
                   </div>
                 </div>
 
                 {/* Author */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
                     Author
                   </label>
                   <Input
@@ -728,14 +812,14 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
                 {/* Status */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
                     Status
                   </label>
                   <select
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
-                    className="w-full rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                    className="w-full rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-3 py-2  text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
                   >
                     <option value="draft">Draft</option>
                     <option value="published">Published</option>
@@ -745,7 +829,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
                 {/* Published At */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
                     Publish Date & Time
                   </label>
                   <Input
@@ -759,9 +843,9 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
 
                 {/* Tags */}
                 <div>
-                  <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <label className="block  font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
                     Tags{" "}
-                    <span className="text-xs text-zinc-400 font-normal">
+                    <span className=" text-zinc-400 font-normal">
                       (comma separated)
                     </span>
                   </label>
@@ -782,7 +866,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                         .map((tag, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 text-xs rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
+                            className="px-2 py-0.5  rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
                           >
                             #{tag}
                           </span>
@@ -813,8 +897,8 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                 {isSubmitting
                   ? "Saving..."
                   : initialData
-                  ? "Update Article"
-                  : "Publish / Save"}
+                    ? "Update Article"
+                    : "Publish / Save"}
               </Button>
             </div>
           </form>

@@ -93,8 +93,8 @@ export default function BlogCMSPage() {
       if (res?.success) {
         setBlogs((prev) =>
           prev.map((b) =>
-            (b._id || b.id) === targetId ? { ...b, status: nextStatus } : b
-          )
+            (b._id || b.id) === targetId ? { ...b, status: nextStatus } : b,
+          ),
         );
         setToast({
           show: true,
@@ -124,9 +124,7 @@ export default function BlogCMSPage() {
       try {
         const res = await deleteBlogAction(targetId);
         if (res?.success) {
-          setBlogs((prev) =>
-            prev.filter((b) => (b._id || b.id) !== targetId)
-          );
+          setBlogs((prev) => prev.filter((b) => (b._id || b.id) !== targetId));
           setToast({
             show: true,
             type: "success",
@@ -270,11 +268,13 @@ export default function BlogCMSPage() {
                           >
                             {blog.tags.slice(0, 2).map((tag, i) => {
                               const displayTag =
-                                tag.length > 15 ? tag.slice(0, 15) + "..." : tag;
+                                tag.length > 15
+                                  ? tag.slice(0, 15) + "..."
+                                  : tag;
                               return (
                                 <span
                                   key={i}
-                                  className="px-2 py-0.5 text-xs rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium truncate max-w-[120px]"
+                                  className="px-2 py-0.5  rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium truncate max-w-[120px]"
                                 >
                                   {displayTag}
                                 </span>
@@ -297,7 +297,7 @@ export default function BlogCMSPage() {
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${getStatusColor(blog.status)}`}
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5  font-semibold capitalize ${getStatusColor(blog.status)}`}
                         >
                           {blog.status}
                         </span>
@@ -326,7 +326,9 @@ export default function BlogCMSPage() {
                           className="h-8 cursor-pointer"
                           onClick={() => toggleStatus(blog)}
                         >
-                          {blog.status === "published" ? "Unpublish" : "Publish"}
+                          {blog.status === "published"
+                            ? "Unpublish"
+                            : "Publish"}
                         </Button>
                         <Button
                           variant="destructive"
@@ -346,7 +348,8 @@ export default function BlogCMSPage() {
                     colSpan={headers.length}
                     className="px-6 py-10 text-center text-zinc-400 dark:text-zinc-500"
                   >
-                    No articles found in database. Click &quot;New Article&quot; to create one.
+                    No articles found in database. Click &quot;New Article&quot;
+                    to create one.
                   </TableCell>
                 </TableRow>
               )}

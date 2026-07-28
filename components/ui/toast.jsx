@@ -3,7 +3,13 @@
 import { useEffect } from "react";
 import { CheckCircle2, AlertCircle, X, Info } from "lucide-react";
 
-export default function Toast({ show, message, type = "success", onClose, duration = 4000 }) {
+export default function Toast({
+  show,
+  message,
+  type = "success",
+  onClose,
+  duration = 4000,
+}) {
   useEffect(() => {
     if (show && duration) {
       const timer = setTimeout(() => {
@@ -20,11 +26,17 @@ export default function Toast({ show, message, type = "success", onClose, durati
 
   return (
     <div className="fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-4 py-3.5 rounded-xl bg-zinc-900/95 dark:bg-white/95 backdrop-blur-md text-white dark:text-zinc-900 shadow-2xl border border-zinc-800 dark:border-zinc-200 animate-in fade-in slide-in-from-bottom-5 duration-300">
-      {isSuccess && <CheckCircle2 className="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" />}
-      {isError && <AlertCircle className="w-5 h-5 text-red-400 dark:text-red-600 shrink-0" />}
-      {!isSuccess && !isError && <Info className="w-5 h-5 text-blue-400 dark:text-blue-600 shrink-0" />}
+      {isSuccess && (
+        <CheckCircle2 className="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" />
+      )}
+      {isError && (
+        <AlertCircle className="w-5 h-5 text-red-400 dark:text-red-600 shrink-0" />
+      )}
+      {!isSuccess && !isError && (
+        <Info className="w-5 h-5 text-blue-400 dark:text-blue-600 shrink-0" />
+      )}
 
-      <p className="text-sm font-semibold pr-2">{message}</p>
+      <p className=" font-semibold pr-2">{message}</p>
 
       <button
         type="button"

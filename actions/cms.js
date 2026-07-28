@@ -1,0 +1,243 @@
+"use server";
+
+import dbConnect from "@/db/mongodb";
+import CMS from "@/models/CMS";
+import { uploadToCloudinary } from "@/lib/cloudinary";
+import { revalidatePath } from "next/cache";
+
+/**
+ * UPLOAD IMAGE TO CLOUDINARY FOR CMS
+ */
+export async function uploadCMSImageAction(imageInput, folder = "homepage_hero") {
+  try {
+    if (!imageInput) {
+      return { success: false, error: "No image input provided." };
+    }
+    const url = await uploadToCloudinary(imageInput, folder);
+    if (!url) {
+      return { success: false, error: "Failed to upload image to Cloudinary." };
+    }
+    return { success: true, url };
+  } catch (error) {
+    console.error("Cloudinary upload action error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to upload image to Cloudinary.",
+    };
+  }
+}
+
+/**
+ * FETCH FULL CMS SETTINGS
+ */
+export async function getCMSDataAction() {
+  try {
+    await dbConnect();
+    const doc = await CMS.findOne({ key: "cms_settings" }).lean();
+    if (!doc) {
+      return { success: true, data: null };
+    }
+    const plainData = JSON.parse(JSON.stringify(doc));
+    return { success: true, data: plainData };
+  } catch (error) {
+    console.error("MongoDB CMS fetch error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to load CMS settings from database.",
+    };
+  }
+}
+
+/**
+ * FETCH HOME PAGE CMS DATA
+ */
+export async function getHomePageCMSAction() {
+  try {
+    await dbConnect();
+    const doc = await CMS.findOne({ key: "cms_settings" })
+      .select(
+        "heroSlides solutionsData ceoBadgeTitle ceoQuoteTitle ceoMessage feedbacks",
+      )
+      .lean();
+    if (!doc) {
+      return { success: true, data: null };
+    }
+    return { success: true, data: JSON.parse(JSON.stringify(doc)) };
+  } catch (error) {
+    console.error("MongoDB HomePage CMS fetch error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to load Home Page CMS.",
+    };
+  }
+}
+
+/**
+ * FETCH ABOUT PAGE CMS DATA
+ */
+export async function getAboutPageCMSAction() {
+  try {
+    await dbConnect();
+    const doc = await CMS.findOne({ key: "cms_settings" })
+      .select(
+        "aboutHeroHeading aboutHeroSubheading aboutTitle aboutParagraph1 aboutParagraph2 missionSteps missionText visionText coreValues",
+      )
+      .lean();
+    if (!doc) {
+      return { success: true, data: null };
+    }
+    return { success: true, data: JSON.parse(JSON.stringify(doc)) };
+  } catch (error) {
+    console.error("MongoDB AboutPage CMS fetch error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to load About Page CMS.",
+    };
+  }
+}
+
+/**
+ * FETCH SERVICES PAGE CMS DATA
+ */
+export async function getServicesPageCMSAction() {
+  try {
+    await dbConnect();
+    const doc = await CMS.findOne({ key: "cms_settings" })
+      .select("servicesCMSData")
+      .lean();
+    if (!doc) {
+      return { success: true, data: {} };
+    }
+    return {
+      success: true,
+      data: JSON.parse(JSON.stringify(doc.servicesCMSData || {})),
+    };
+  } catch (error) {
+    console.error("MongoDB ServicesPage CMS fetch error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to load Services Page CMS.",
+    };
+  }
+}
+
+/**
+ * FETCH SOLUTIONS PAGE CMS DATA
+ */
+export async function getSolutionsPageCMSAction() {
+  try {
+    await dbConnect();
+    const doc = await CMS.findOne({ key: "cms_settings" })
+      .select("solutionsCMSData")
+      .lean();
+    if (!doc) {
+      return { success: true, data: {} };
+    }
+    return {
+      success: true,
+      data: JSON.parse(JSON.stringify(doc.solutionsCMSData || {})),
+    };
+  } catch (error) {
+    console.error("MongoDB SolutionsPage CMS fetch error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to load Solutions Page CMS.",
+    };
+  }
+}
+
+/**
+ * FETCH INDUSTRIES PAGE CMS DATA
+ */
+export async function getIndustriesPageCMSAction() {
+  try {
+    await dbConnect();
+    const doc = await CMS.findOne({ key: "cms_settings" })
+      .select("industriesCMSData")
+      .lean();
+    if (!doc) {
+      return { success: true, data: {} };
+    }
+    return {
+      success: true,
+      data: JSON.parse(JSON.stringify(doc.industriesCMSData || {})),
+    };
+  } catch (error) {
+    console.error("MongoDB IndustriesPage CMS fetch error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to load Industries Page CMS.",
+    };
+  }
+}
+
+/**
+ * SAVE / UPDATE CMS SETTINGS
+ */
+export async function saveCMSAction(prevStateOrPayload, formData) {
+  try {
+    await dbConnect();
+
+    let payload = {};
+
+    if (formData instanceof FormData) {
+      const rawPayload = formData.get("payload");
+      if (rawPayload) {
+        payload = JSON.parse(rawPayload.toString());
+      } else {
+        for (const [key, value] of formData.entries()) {
+          try {
+            payload[key] = JSON.parse(value.toString());
+          } catch {
+            payload[key] = value;
+          }
+        }
+      }
+    } else if (prevStateOrPayload && typeof prevStateOrPayload === "object") {
+      payload = prevStateOrPayload;
+    }
+
+    // Process heroSlides image uploads to Cloudinary if they are data URLs or raw files
+    if (payload && Array.isArray(payload.heroSlides)) {
+      payload.heroSlides = await Promise.all(
+        payload.heroSlides.map(async (slide) => {
+          let imageUrl = slide.image || slide.src || "";
+          if (imageUrl && (imageUrl.startsWith("data:") || imageUrl.startsWith("blob:"))) {
+            imageUrl = await uploadToCloudinary(imageUrl, "homepage_hero");
+          }
+          return {
+            ...slide,
+            image: imageUrl,
+          };
+        })
+      );
+    }
+
+    const updateData = {
+      ...payload,
+      key: "cms_settings",
+      updatedAt: new Date(),
+    };
+
+    const doc = await CMS.findOneAndUpdate(
+      { key: "cms_settings" },
+      { $set: updateData },
+      { new: true, upsert: true, runValidators: true },
+    ).lean();
+
+    revalidatePath("/admin/cms");
+    revalidatePath("/");
+
+    return {
+      success: true,
+      message: "CMS settings saved successfully to MongoDB!",
+      data: JSON.parse(JSON.stringify(doc)),
+    };
+  } catch (error) {
+    console.error("MongoDB CMS save error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to save CMS settings to database.",
+    };
+  }
+}

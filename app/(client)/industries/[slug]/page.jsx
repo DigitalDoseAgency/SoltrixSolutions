@@ -2,20 +2,25 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  TrendingUp,
-  Zap,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, TrendingUp, Zap, ShieldCheck } from "lucide-react";
 import { industriesData } from "../_data/industries";
-import IndustryFAQ from "@/components/client/industries/IndustryFAQ";
+import FAQLayout from "@/components/client/FAQLayout";
+import CTABanner from "@/components/client/CTABanner";
+
+export async function generateStaticParams() {
+  return Object.keys(industriesData).map((slug) => ({
+    slug,
+  }));
+}
 
 export default async function IndustryDetailPage({ params }) {
-  const resolvedParams = await params;
-  const slug = resolvedParams?.slug;
+  const resolvedParams = params ? await params : {};
+  const rawSlug = resolvedParams?.slug
+    ? decodeURIComponent(resolvedParams.slug)
+    : "";
+  const slugKey = rawSlug.trim().toLowerCase();
 
-  const industry = industriesData[slug];
+  const industry = industriesData[slugKey] || industriesData[rawSlug];
 
   if (!industry) {
     notFound();
@@ -66,7 +71,7 @@ export default async function IndustryDetailPage({ params }) {
             <div className="w-full sm:w-auto">
               <Link
                 href="/contact"
-                className="relative inline-flex items-center justify-center gap-3.5 px-7 py-4 sm:px-10 sm:py-5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm sm:text-lg transition-all duration-300 shadow-[0_10px_30px_-5px_rgba(249,115,22,0.4)] hover:shadow-[0_15px_35px_-5px_rgba(249,115,22,0.5)] hover:scale-[1.04] active:scale-[0.98] group overflow-hidden w-full sm:w-auto text-center"
+                className="relative inline-flex items-center justify-center gap-3.5 px-7 py-4 sm:px-10 sm:py-5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold  sm:text-lg transition-all duration-300 shadow-[0_10px_30px_-5px_rgba(249,115,22,0.4)] hover:shadow-[0_15px_35px_-5px_rgba(249,115,22,0.5)] hover:scale-[1.04] active:scale-[0.98] group overflow-hidden w-full sm:w-auto text-center"
               >
                 <span className="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
                 <span className="relative z-10">Request Demo</span>
@@ -169,13 +174,13 @@ export default async function IndustryDetailPage({ params }) {
                           isEven ? "lg:order-1" : "lg:order-2"
                         }`}
                       >
-                        <span className="text-xs font-extrabold tracking-widest text-orange-600 uppercase mb-2.5 px-3.5 py-1 rounded-full bg-orange-500/10">
+                        <span className=" font-extrabold tracking-widest text-orange-600 uppercase mb-2.5 px-3.5 py-1 rounded-full bg-orange-500/10">
                           Solution 0{sIdx + 1}
                         </span>
                         <h3 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 tracking-tight leading-snug mb-3 sm:mb-5">
                           {item.title}
                         </h3>
-                        <p className="text-sm sm:text-lg text-zinc-600 leading-relaxed font-normal">
+                        <p className=" sm:text-lg text-zinc-600 leading-relaxed font-normal">
                           {item.description}
                         </p>
                       </div>
@@ -218,7 +223,7 @@ export default async function IndustryDetailPage({ params }) {
                   {industry.section4.title}
                 </h2>
                 {industry.section4.subtitle && (
-                  <p className="text-sm sm:text-lg text-zinc-600 leading-relaxed font-normal mt-3 sm:mt-4">
+                  <p className=" sm:text-lg text-zinc-600 leading-relaxed font-normal mt-3 sm:mt-4">
                     {industry.section4.subtitle}
                   </p>
                 )}
@@ -257,7 +262,7 @@ export default async function IndustryDetailPage({ params }) {
                     </h3>
 
                     {feature.description && (
-                      <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-sm font-normal">
+                      <p className=" sm: text-zinc-600 leading-relaxed max-w-sm font-normal">
                         {feature.description}
                       </p>
                     )}
@@ -281,7 +286,7 @@ export default async function IndustryDetailPage({ params }) {
               (logoText, lIdx) => (
                 <div
                   key={lIdx}
-                  className="px-5 py-3.5 sm:px-8 sm:py-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm text-sm sm:text-xl font-extrabold text-zinc-400 hover:text-zinc-900 hover:border-orange-500/40 hover:shadow-md transition-all duration-300 tracking-wider select-none min-w-[100px] sm:min-w-[140px] text-center"
+                  className="px-5 py-3.5 sm:px-8 sm:py-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm  sm:text-xl font-extrabold text-zinc-400 hover:text-zinc-900 hover:border-orange-500/40 hover:shadow-md transition-all duration-300 tracking-wider select-none min-w-[100px] sm:min-w-[140px] text-center"
                 >
                   {logoText}
                 </div>
@@ -292,39 +297,10 @@ export default async function IndustryDetailPage({ params }) {
       </section>
 
       {/* 6. FREQUENTLY ASKED QUESTIONS (FAQ CLIENT COMPONENT) */}
-      <IndustryFAQ faq={industry.faq} />
+      <FAQLayout faq={industry.faq} />
 
       {/* 7. FINAL CTA BANNER SECTION */}
-      <section className="relative py-12 sm:py-20 lg:py-28 overflow-hidden bg-white text-zinc-900">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="relative rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-orange-950 p-6 sm:p-12 lg:p-20 overflow-hidden shadow-2xl border border-zinc-800 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
-            <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-64 sm:w-96 h-64 sm:h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [bg-size:20px_20px] pointer-events-none" />
-
-            <div className="relative z-10 max-w-2xl text-center lg:text-left">
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-3 sm:mb-4">
-                Let’s Connect
-              </h2>
-              <p className="text-sm sm:text-lg lg:text-xl text-zinc-300 leading-relaxed font-normal">
-                Book a call with our human agents to quickly discover how
-                Soltrix can help you grow revenue.
-              </p>
-            </div>
-
-            <div className="relative z-10 flex-shrink-0 w-full sm:w-auto text-center">
-              <Link
-                href="/contact"
-                className="relative inline-flex items-center justify-center gap-3.5 px-8 py-4 sm:px-9 sm:py-5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-base sm:text-lg transition-all duration-300 shadow-[0_10px_30px_-5px_rgba(249,115,22,0.5)] hover:shadow-[0_15px_35px_-5px_rgba(249,115,22,0.6)] hover:scale-[1.05] active:scale-[0.98] group overflow-hidden w-full sm:w-auto"
-              >
-                <span className="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
-                <span className="relative z-10">Contact us</span>
-                <ArrowRight className="h-5 w-5 relative z-10 group-hover:translate-x-1.5 transition-transform duration-300" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CTABanner />
     </div>
   );
 }

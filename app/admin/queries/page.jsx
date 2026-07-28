@@ -46,7 +46,14 @@ export default function ContactQueriesAdminPage() {
     type: "success",
   });
 
-  const headers = ["Sender", "Subject", "Message Preview", "Date", "Status", "Actions"];
+  const headers = [
+    "Sender",
+    "Subject",
+    "Message Preview",
+    "Date",
+    "Status",
+    "Actions",
+  ];
 
   const fetchQueries = async () => {
     setLoading(true);
@@ -58,7 +65,8 @@ export default function ContactQueriesAdminPage() {
         setToast({
           show: true,
           type: "error",
-          message: res?.error || "Failed to load contact queries from database.",
+          message:
+            res?.error || "Failed to load contact queries from database.",
         });
       }
     } catch (err) {
@@ -84,10 +92,13 @@ export default function ContactQueriesAdminPage() {
       if (res?.success) {
         setQueries((prev) =>
           prev.map((q) =>
-            (q._id || q.id) === queryId ? { ...q, status: nextStatus } : q
-          )
+            (q._id || q.id) === queryId ? { ...q, status: nextStatus } : q,
+          ),
         );
-        if (selectedQuery && (selectedQuery._id || selectedQuery.id) === queryId) {
+        if (
+          selectedQuery &&
+          (selectedQuery._id || selectedQuery.id) === queryId
+        ) {
           setSelectedQuery((prev) => ({ ...prev, status: nextStatus }));
         }
         setToast({
@@ -118,7 +129,10 @@ export default function ContactQueriesAdminPage() {
         const res = await deleteContactAction(queryId);
         if (res?.success) {
           setQueries((prev) => prev.filter((q) => (q._id || q.id) !== queryId));
-          if (selectedQuery && (selectedQuery._id || selectedQuery.id) === queryId) {
+          if (
+            selectedQuery &&
+            (selectedQuery._id || selectedQuery.id) === queryId
+          ) {
             setSelectedQuery(null);
           }
           setToast({
@@ -185,7 +199,9 @@ export default function ContactQueriesAdminPage() {
   // Filter & Search Logic
   const filteredQueries = queries.filter((q) => {
     const matchesStatus =
-      statusFilter === "all" ? true : (q.status || "").toLowerCase() === statusFilter;
+      statusFilter === "all"
+        ? true
+        : (q.status || "").toLowerCase() === statusFilter;
 
     const term = searchQuery.toLowerCase();
     const matchesSearch =
@@ -199,8 +215,12 @@ export default function ContactQueriesAdminPage() {
   });
 
   const totalQueries = queries.length;
-  const unreadCount = queries.filter((q) => (q.status || "").toLowerCase() === "unread").length;
-  const resolvedCount = queries.filter((q) => (q.status || "").toLowerCase() === "resolved").length;
+  const unreadCount = queries.filter(
+    (q) => (q.status || "").toLowerCase() === "unread",
+  ).length;
+  const resolvedCount = queries.filter(
+    (q) => (q.status || "").toLowerCase() === "resolved",
+  ).length;
 
   return (
     <div className="space-y-6">
@@ -210,8 +230,9 @@ export default function ContactQueriesAdminPage() {
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
             Contact Queries & Inquiries
           </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-            Review and respond to client inquiries received through your website contact forms.
+          <p className=" text-zinc-500 dark:text-zinc-400 mt-1">
+            Review and respond to client inquiries received through your website
+            contact forms.
           </p>
         </div>
 
@@ -221,7 +242,11 @@ export default function ContactQueriesAdminPage() {
           disabled={loading}
           className="cursor-pointer gap-2"
         >
-          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Inbox className="w-4 h-4" />}
+          {loading ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <Inbox className="w-4 h-4" />
+          )}
           Refresh Inbox
         </Button>
       </div>
@@ -231,8 +256,12 @@ export default function ContactQueriesAdminPage() {
         <Card className="bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Total Inquiries</p>
-              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-1">{totalQueries}</h3>
+              <p className=" font-medium text-zinc-500 dark:text-zinc-400">
+                Total Inquiries
+              </p>
+              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-1">
+                {totalQueries}
+              </h3>
             </div>
             <div className="p-3 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
               <MessageSquare className="w-5 h-5" />
@@ -243,8 +272,12 @@ export default function ContactQueriesAdminPage() {
         <Card className="bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-amber-600 dark:text-amber-400">Unread Queries</p>
-              <h3 className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">{unreadCount}</h3>
+              <p className=" font-medium text-amber-600 dark:text-amber-400">
+                Unread Queries
+              </p>
+              <h3 className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">
+                {unreadCount}
+              </h3>
             </div>
             <div className="p-3 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
               <Clock className="w-5 h-5" />
@@ -255,8 +288,12 @@ export default function ContactQueriesAdminPage() {
         <Card className="bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">Resolved Queries</p>
-              <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{resolvedCount}</h3>
+              <p className=" font-medium text-emerald-600 dark:text-emerald-400">
+                Resolved Queries
+              </p>
+              <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+                {resolvedCount}
+              </h3>
             </div>
             <div className="p-3 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="w-5 h-5" />
@@ -274,7 +311,7 @@ export default function ContactQueriesAdminPage() {
               <button
                 key={tab}
                 onClick={() => setStatusFilter(tab)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg capitalize transition-colors cursor-pointer ${
+                className={`px-3 py-1.5  font-semibold rounded-lg capitalize transition-colors cursor-pointer ${
                   statusFilter === tab
                     ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-xs"
                     : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -298,7 +335,7 @@ export default function ContactQueriesAdminPage() {
               placeholder="Search sender, email, subject..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-1.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-orange-500"
+              className="w-full pl-9 pr-4 py-1.5  rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-orange-500"
             />
           </div>
         </CardContent>
@@ -313,7 +350,7 @@ export default function ContactQueriesAdminPage() {
                 {headers.map((head, idx) => (
                   <TableHead
                     key={idx}
-                    className="px-6 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
+                    className="px-6 py-3.5 text-left  font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400"
                   >
                     {head}
                   </TableHead>
@@ -336,21 +373,24 @@ export default function ContactQueriesAdminPage() {
               ) : filteredQueries.length > 0 ? (
                 filteredQueries.map((query) => {
                   const keyId = query._id || query.id;
-                  const isUnread = (query.status || "").toLowerCase() === "unread";
+                  const isUnread =
+                    (query.status || "").toLowerCase() === "unread";
                   return (
                     <TableRow
                       key={keyId}
                       className={`hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors ${
-                        isUnread ? "bg-amber-50/30 dark:bg-amber-950/10 font-medium" : ""
+                        isUnread
+                          ? "bg-amber-50/30 dark:bg-amber-950/10 font-medium"
+                          : ""
                       }`}
                     >
                       {/* Sender Info */}
                       <TableCell className="px-6 py-4">
                         <div className="flex flex-col">
-                          <span className="font-bold text-zinc-900 dark:text-white text-sm">
+                          <span className="font-bold text-zinc-900 dark:text-white ">
                             {query.name}
                           </span>
-                          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className=" text-zinc-500 dark:text-zinc-400">
                             {query.email}
                           </span>
                         </div>
@@ -362,20 +402,20 @@ export default function ContactQueriesAdminPage() {
                       </TableCell>
 
                       {/* Message Preview */}
-                      <TableCell className="px-6 py-4 max-w-xs truncate text-xs text-zinc-600 dark:text-zinc-400">
+                      <TableCell className="px-6 py-4 max-w-xs truncate  text-zinc-600 dark:text-zinc-400">
                         {query.message}
                       </TableCell>
 
                       {/* Date */}
-                      <TableCell className="px-6 py-4 text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                      <TableCell className="px-6 py-4  text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
                         {formatDate(query.createdAt)}
                       </TableCell>
 
                       {/* Status Badge */}
                       <TableCell className="px-6 py-4">
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs border capitalize ${getStatusBadge(
-                            query.status
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5  border capitalize ${getStatusBadge(
+                            query.status,
                           )}`}
                         >
                           {query.status || "unread"}
@@ -398,8 +438,10 @@ export default function ContactQueriesAdminPage() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-8 cursor-pointer text-xs border-emerald-300 text-emerald-700 dark:border-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
-                            onClick={() => handleStatusChange(keyId, "resolved")}
+                            className="h-8 cursor-pointer  border-emerald-300 text-emerald-700 dark:border-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                            onClick={() =>
+                              handleStatusChange(keyId, "resolved")
+                            }
                           >
                             Resolve
                           </Button>
@@ -407,7 +449,7 @@ export default function ContactQueriesAdminPage() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-8 cursor-pointer text-xs"
+                            className="h-8 cursor-pointer "
                             onClick={() => handleStatusChange(keyId, "read")}
                           >
                             Unresolve
@@ -452,13 +494,13 @@ export default function ContactQueriesAdminPage() {
             <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
               <div className="flex items-center gap-3">
                 <span
-                  className={`px-3 py-0.5 text-xs font-semibold rounded-full border capitalize ${getStatusBadge(
-                    selectedQuery.status
+                  className={`px-3 py-0.5  font-semibold rounded-full border capitalize ${getStatusBadge(
+                    selectedQuery.status,
                   )}`}
                 >
                   {selectedQuery.status || "unread"}
                 </span>
-                <span className="text-xs text-zinc-400 font-mono">
+                <span className=" text-zinc-400 font-mono">
                   {formatDate(selectedQuery.createdAt)}
                 </span>
               </div>
@@ -481,7 +523,7 @@ export default function ContactQueriesAdminPage() {
                     {selectedQuery.name}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+                <div className="flex items-center gap-2  text-zinc-600 dark:text-zinc-400">
                   <Mail className="w-4 h-4 text-orange-500" />
                   <a
                     href={`mailto:${selectedQuery.email}`}
@@ -492,7 +534,7 @@ export default function ContactQueriesAdminPage() {
                   </a>
                 </div>
                 {selectedQuery.phone && (
-                  <div className="text-xs text-zinc-600 dark:text-zinc-400">
+                  <div className=" text-zinc-600 dark:text-zinc-400">
                     <strong>Phone:</strong> {selectedQuery.phone}
                   </div>
                 )}
@@ -500,7 +542,7 @@ export default function ContactQueriesAdminPage() {
 
               {/* Subject */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
+                <h4 className=" font-bold uppercase tracking-wider text-zinc-400 mb-1">
                   Subject
                 </h4>
                 <p className="text-lg font-bold text-zinc-900 dark:text-white">
@@ -510,10 +552,10 @@ export default function ContactQueriesAdminPage() {
 
               {/* Message Content */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">
+                <h4 className=" font-bold uppercase tracking-wider text-zinc-400 mb-2">
                   Message Content
                 </h4>
-                <div className="p-4 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed text-sm">
+                <div className="p-4 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed ">
                   {selectedQuery.message}
                 </div>
               </div>
@@ -524,7 +566,9 @@ export default function ContactQueriesAdminPage() {
               <Button
                 variant="destructive"
                 size="sm"
-                onClick={() => handleDelete(selectedQuery._id || selectedQuery.id)}
+                onClick={() =>
+                  handleDelete(selectedQuery._id || selectedQuery.id)
+                }
                 className="cursor-pointer"
               >
                 Delete Query
@@ -537,7 +581,10 @@ export default function ContactQueriesAdminPage() {
                     size="sm"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
                     onClick={() =>
-                      handleStatusChange(selectedQuery._id || selectedQuery.id, "resolved")
+                      handleStatusChange(
+                        selectedQuery._id || selectedQuery.id,
+                        "resolved",
+                      )
                     }
                   >
                     Mark as Resolved
@@ -548,7 +595,10 @@ export default function ContactQueriesAdminPage() {
                     size="sm"
                     className="cursor-pointer"
                     onClick={() =>
-                      handleStatusChange(selectedQuery._id || selectedQuery.id, "read")
+                      handleStatusChange(
+                        selectedQuery._id || selectedQuery.id,
+                        "read",
+                      )
                     }
                   >
                     Mark as Read
@@ -563,7 +613,7 @@ export default function ContactQueriesAdminPage() {
                 >
                   <a
                     href={`mailto:${selectedQuery.email}?subject=Re: ${encodeURIComponent(
-                      selectedQuery.subject || "Your Inquiry"
+                      selectedQuery.subject || "Your Inquiry",
                     )}`}
                   >
                     <Mail className="w-4 h-4" />

@@ -2,7 +2,16 @@
 
 import React from "react";
 import { CAREER_GROWTH_PILLARS, CAREER_PROGRESSION_STEPS } from "./careerData";
-import { ShieldCheck, Target, Users, Presentation, Lightbulb, GitBranch, ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ShieldCheck,
+  Target,
+  Users,
+  Presentation,
+  Lightbulb,
+  GitBranch,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
 
 const ICON_MAP = {
   ShieldCheck: ShieldCheck,
@@ -20,31 +29,25 @@ export default function CareerGrowth() {
       <div className="absolute inset-0 bg-[radial-gradient(#d1d5db_1px,transparent_1px)] [background-size:20px_20px] opacity-40 pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full  font-bold text-orange-600 uppercase tracking-widest">
             Continuous Advancement
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             Learning & <span className="text-orange-500">Career Growth</span>
           </h2>
 
-          <p
-            className="text-slate-600 text-base sm:text-lg leading-relaxed"
-          >
-            Your career trajectory is fully in your hands with transparent progression frameworks, unlimited sponsored learning, and executive mentorship.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Your career trajectory is fully in your hands with transparent
+            progression frameworks, unlimited sponsored learning, and executive
+            mentorship.
           </p>
         </div>
 
         {/* Split Layout: Left Pillars, Right Progression Roadmap */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
           {/* Left Grid: Growth Pillars */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {CAREER_GROWTH_PILLARS.map((pillar) => {
@@ -63,7 +66,7 @@ export default function CareerGrowth() {
                     {pillar.title}
                   </h3>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className=" text-slate-600 leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
@@ -72,16 +75,18 @@ export default function CareerGrowth() {
           </div>
 
           {/* Right Visual: Step-by-Step Career Progression Pathway */}
-          <div
-            className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-8 rounded-3xl shadow-2xl border border-slate-800 relative overflow-hidden"
-          >
+          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-8 rounded-3xl shadow-2xl border border-slate-800 relative overflow-hidden">
             {/* Ambient Background Glow */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-700/60">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-orange-400">Progression Framework</span>
-                <h3 className="text-xl font-extrabold text-white mt-1">Career Roadmap</h3>
+                <span className=" font-extrabold uppercase tracking-widest text-orange-400">
+                  Progression Framework
+                </span>
+                <h3 className="text-xl font-extrabold text-white mt-1">
+                  Career Roadmap
+                </h3>
               </div>
               <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold">
                 📈
@@ -95,33 +100,37 @@ export default function CareerGrowth() {
                   key={step.stage}
                   className="relative flex items-start gap-4 pl-1 group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-slate-800 text-orange-400 border-2 border-orange-500/50 flex items-center justify-center font-bold text-xs shrink-0 z-10 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-slate-800 text-orange-400 border-2 border-orange-500/50 flex items-center justify-center font-bold  shrink-0 z-10 group-hover:bg-orange-500 group-hover:text-white transition-colors">
                     {index + 1}
                   </div>
 
                   <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 w-full group-hover:border-orange-500/40 transition-colors">
-                    <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-extrabold text-orange-400 uppercase tracking-wider">{step.stage}</span>
-                      <span className="text-slate-400 bg-slate-900 px-2 py-0.5 rounded-full text-[10px] font-medium">{step.timeframe}</span>
+                    <div className="flex items-center justify-between  mb-1">
+                      <span className="font-extrabold text-orange-400 uppercase tracking-wider">
+                        {step.stage}
+                      </span>
+                      <span className="text-slate-400 bg-slate-900 px-2 py-0.5 rounded-full text-[10px] font-medium">
+                        {step.timeframe}
+                      </span>
                     </div>
-                    <h4 className="text-sm font-bold text-white mb-1">{step.role}</h4>
-                    <p className="text-xs text-slate-300">{step.focus}</p>
+                    <h4 className=" font-bold text-white mb-1">{step.role}</h4>
+                    <p className=" text-slate-300">{step.focus}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-300">
+            <div className="mt-8 pt-6 border-t border-slate-700/60 flex items-center justify-between  text-slate-300">
               <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-                <CheckCircle2 className="w-4 h-4" /> Bi-Annual Compensation Reviews
+                <CheckCircle2 className="w-4 h-4" /> Bi-Annual Compensation
+                Reviews
               </span>
-              <span className="text-slate-400 font-medium">Clear KPIs & Goals</span>
+              <span className="text-slate-400 font-medium">
+                Clear KPIs & Goals
+              </span>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

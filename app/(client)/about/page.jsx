@@ -485,7 +485,7 @@ export default function AboutPage() {
                   {member.role}
                 </p>
 
-                <p className="mt-4 text-zinc-655 dark:text-zinc-400 text-sm leading-relaxed max-w-[280px]">
+                <p className="mt-4 text-zinc-655 dark:text-zinc-400  leading-relaxed max-w-[280px]">
                   {member.bio}
                 </p>
               </div>

@@ -24,7 +24,9 @@ export default function EmployeeTestimonials() {
 
   const handlePrev = () => {
     setIsAutoplay(false);
-    setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length,
+    );
   };
 
   const current = TESTIMONIALS[currentIndex];
@@ -35,31 +37,24 @@ export default function EmployeeTestimonials() {
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full  font-bold text-orange-600 uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5" /> Real Stories
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             Hear From Our <span className="text-orange-500">Team</span>
           </h2>
 
-          <p
-            className="text-slate-600 text-base sm:text-lg leading-relaxed"
-          >
-            Discover what it’s really like to grow your career, tackle complex engineering challenges, and thrive at Soltrix.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Discover what it’s really like to grow your career, tackle complex
+            engineering challenges, and thrive at Soltrix.
           </p>
         </div>
 
         {/* Testimonial Card Slider */}
         <div className="max-w-4xl mx-auto relative">
-          
           <div
             key={current.id}
             className="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-2xl relative transition-all duration-500"
@@ -68,7 +63,6 @@ export default function EmployeeTestimonials() {
             <Quote className="absolute top-8 right-8 w-16 h-16 text-orange-500/10 pointer-events-none" />
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              
               {/* Employee Photo Column */}
               <div className="md:col-span-4 flex flex-col items-center text-center">
                 <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-orange-500 shadow-xl mb-4">
@@ -80,10 +74,16 @@ export default function EmployeeTestimonials() {
                   />
                 </div>
 
-                <h3 className="text-xl font-extrabold text-slate-900">{current.name}</h3>
-                <p className="text-xs font-bold text-orange-600 uppercase tracking-wider">{current.designation}</p>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">{current.department}</p>
-                
+                <h3 className="text-xl font-extrabold text-slate-900">
+                  {current.name}
+                </h3>
+                <p className=" font-bold text-orange-600 uppercase tracking-wider">
+                  {current.designation}
+                </p>
+                <p className=" text-slate-500 font-medium mt-0.5">
+                  {current.department}
+                </p>
+
                 <span className="mt-3 px-3 py-1 bg-slate-900 text-white rounded-full text-[10px] font-bold">
                   {current.tenure}
                 </span>
@@ -94,7 +94,10 @@ export default function EmployeeTestimonials() {
                 {/* Star Rating */}
                 <div className="flex items-center gap-1">
                   {[...Array(current.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
+                    <Star
+                      key={i}
+                      className="w-5 h-5 fill-amber-400 text-amber-400"
+                    />
                   ))}
                 </div>
 
@@ -103,7 +106,6 @@ export default function EmployeeTestimonials() {
                   &ldquo;{current.quote}&rdquo;
                 </blockquote>
               </div>
-
             </div>
           </div>
 
@@ -119,7 +121,9 @@ export default function EmployeeTestimonials() {
                     setCurrentIndex(idx);
                   }}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
-                    currentIndex === idx ? "w-8 bg-orange-500" : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                    currentIndex === idx
+                      ? "w-8 bg-orange-500"
+                      : "w-2.5 bg-slate-300 hover:bg-slate-400"
                   }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
@@ -144,9 +148,7 @@ export default function EmployeeTestimonials() {
               </button>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

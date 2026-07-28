@@ -26,16 +26,24 @@ export const useAdminStore = create(
         }),
 
       /**
+       * Update current logged in user details
+       */
+      updateUser: (userData) =>
+        set((state) => ({
+          user: state.user ? { ...state.user, ...userData } : userData,
+        })),
+
+      /**
        * Login action using adminLoginAction Server Action
        *
-       * @param {string|Object|FormData} usernameOrEmail - Email/username or payload object
-       * @param {string} [password] - Password if first param is username/email string
+       * @param {string|Object|FormData} email - Email address or payload object
+       * @param {string} [password] - Password if first param is email string
        * @returns {Promise<{success: boolean, admin?: Object, error?: string}>}
        */
-      login: async (usernameOrEmail, password) => {
+      login: async (email, password) => {
         set({ isLoading: true });
         try {
-          const response = await adminLoginAction(usernameOrEmail, password);
+          const response = await adminLoginAction(email, password);
 
           if (response?.success && response.admin) {
             set({

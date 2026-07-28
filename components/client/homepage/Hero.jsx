@@ -5,72 +5,67 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getHomePageCMSAction } from "@/actions/cms";
 
-// ─── Slide data (content unchanged) ────────────────────────────────────────
-const slides = [
-  {
-    headline: "Over 18 Years of Trusted ServiceNow Excellence",
-    accentWord: "ServiceNow",
-    subheadline:
-      "Supporting over 530+ global clients across 50 countries with a 90% client retention rate. We design the smart workflows that keep your business moving forward.",
-    image: "/images/it-consulting-hero.png",
-    imageAlt: "Soltrix ServiceNow Solutions",
-    tabLabel: "18+ Years",
-    ctaLink: "/about",
-    ctaText: "Discover Soltrix",
-  },
-  {
-    headline: "Delivering High-Stakes Project Rescues on Half the Timeline",
-    accentWord: "Consulting",
-    subheadline:
-      "When an enterprise implementation gets complex, we step in to streamline it. Discover how we successfully migrated 70,000+ users to upgraded, stress-free IT workflows 10 days ahead of schedule.",
-    image: "/images/it-consulting-rescue.png",
-    imageAlt: "IT Consulting Services",
-    tabLabel: "IT Consulting",
-    ctaLink: "/services",
-    ctaText: "Explore Services",
-  },
-  {
-    headline: "Custom Automation and Portals That Teams Actually Love Using",
-    accentWord: "Solutions",
-    subheadline:
-      "From consumer-grade Service Portals to rapid custom applications built on App Engine, we eliminate manual busywork and cut deployment time in half with zero technical debt.",
-    image: "/solutions/hero_3d_clean.png",
-    imageAlt: "Industry Solutions",
-    tabLabel: "Industry Solutions",
-    ctaLink: "/solutions",
-    ctaText: "View Solutions",
-  },
-];
+// ─── Default Slide fallback ────────────────────────────────────────
+const defaultSlides = [];
 
 // Helper: render headline text with brand-accent highlight on specific word
 function HeadlineWithAccent({ headline, accentWord }) {
-  if (!accentWord || !headline.includes(accentWord)) {
-    return headline;
-  }
-  const parts = headline.split(accentWord);
+  if (!accentWord || !headline) return headline;
+  const idx = headline.toLowerCase().indexOf(accentWord.toLowerCase());
+  if (idx === -1) return headline;
+
+  const before = headline.slice(0, idx);
+  const matched = headline.slice(idx, idx + accentWord.length);
+  const after = headline.slice(idx + accentWord.length);
+
   return (
     <>
-      {parts[0]}
-      <span className="text-orange-500">{accentWord}</span>
-      {parts[1]}
+      {before}
+      <span className="text-orange-500">{matched}</span>
+      {after}
     </>
   );
 }
 
 export default function Hero() {
+  const [heroSlides, setHeroSlides] = useState(defaultSlides);
   const [activeTab, setActiveTab] = useState(0);
   const [progress, setProgress] = useState(0);
   const isInteractingRef = useRef(false);
   const progressAnimRef = useRef(null);
 
+  useEffect(() => {
+    async function loadCMSData() {
+      try {
+        const res = await getHomePageCMSAction();
+        if (
+          res?.success &&
+          Array.isArray(res.data?.heroSlides) &&
+          res.data.heroSlides.length > 0
+        ) {
+          setHeroSlides(res.data.heroSlides);
+        }
+      } catch (err) {
+        console.error("Error loading Hero CMS slides:", err);
+      }
+    }
+    loadCMSData();
+  }, []);
+
+  const currentSlides =
+    Array.isArray(heroSlides) && heroSlides.length > 0
+      ? heroSlides
+      : defaultSlides;
   const SLIDE_DURATION = 6000;
-  const slide = slides[activeTab];
+  const slide =
+    currentSlides[activeTab] || currentSlides[0] || defaultSlides[0] || {};
 
   const handleNextSlide = useCallback(() => {
-    setActiveTab((prev) => (prev + 1) % slides.length);
+    setActiveTab((prev) => (prev + 1) % currentSlides.length);
     setProgress(0);
-  }, []);
+  }, [currentSlides.length]);
 
   const handleTabClick = (idx) => {
     if (idx === activeTab) return;
@@ -118,8 +113,14 @@ export default function Hero() {
             className="absolute inset-0 w-full h-full"
           >
             <Image
-              src={slide.image}
-              alt={slide.imageAlt}
+              src={
+                slide?.image || slide?.src || "/images/it-consulting-hero.png"
+              }
+              alt={
+                slide?.imageAlt ||
+                slide?.headline ||
+                "Soltrix ServiceNow Solutions"
+              }
               fill
               priority
               sizes="100vw"
@@ -190,8 +191,8 @@ export default function Hero() {
                 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold leading-[1.08] tracking-tight text-white mb-5 sm:mb-6"
               >
                 <HeadlineWithAccent
-                  headline={slide.headline}
-                  accentWord={slide.accentWord}
+                  headline={slide?.headline}
+                  accentWord={slide?.accentWord}
                 />
               </motion.h1>
 
@@ -207,7 +208,7 @@ export default function Hero() {
                 }}
                 className="sm:text-base lg:text-lg text-zinc-300/90 leading-relaxed max-w-lg mb-4 sm:mb-6 font-normal"
               >
-                {slide.subheadline}
+                {slide?.subheadline}
               </motion.p>
 
               {/* CTA */}
@@ -222,20 +223,21 @@ export default function Hero() {
                 }}
               >
                 <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   className="inline-block"
                 >
                   <Link
-                    href={slide.ctaLink}
-                    className="group inline-flex items-center gap-3.5 text-white transition-all duration-300"
+                    href={slide?.ctaLink || "/about"}
+                    className="group relative inline-flex items-center gap-3.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white font-bold uppercase tracking-wider shadow-xl shadow-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 overflow-hidden border border-white/30 backdrop-blur-sm"
                   >
-                    <span className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white/50 group-hover:border-orange-500 group-hover:bg-orange-500 transition-all duration-300 shrink-0">
-                      <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                    {/* Animated shine sweep effect */}
+                    <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
+
+                    <span className="relative z-10 font-bold tracking-wider">
+                      {slide?.ctaText || "Discover Soltrix"}
                     </span>
-                    <span className="font-semibold uppercase group-hover:text-orange-400 transition-colors duration-300">
-                      {slide.ctaText}
-                    </span>
+                    <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-0.5 transition-transform duration-200" />
                   </Link>
                 </motion.div>
               </motion.div>

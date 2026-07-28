@@ -121,7 +121,7 @@ function CapabilityGraphic({ type, image, title }) {
       <div className="relative z-10 p-4 rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 shadow-md flex items-center justify-center mb-2">
         <IconComponent className={`h-10 w-10 ${config.accent}`} />
       </div>
-      <span className="relative z-10 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+      <span className="relative z-10  font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
         {config.badge}
       </span>
     </div>
@@ -138,9 +138,7 @@ export function ServiceCapabilities({ capabilities }) {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-        <h2
-          className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white text-center mb-6 lg:mb-16 uppercase"
-        >
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white text-center mb-6 lg:mb-16 uppercase">
           Our <span className="text-orange-500">Capabilities</span>
         </h2>
 
@@ -158,7 +156,9 @@ export function ServiceCapabilities({ capabilities }) {
               >
                 <div
                   className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-orange-500 to-amber-500 transition-opacity duration-300 ${
-                    isFlipped ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                    isFlipped
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-100"
                   }`}
                 />
 
@@ -208,7 +208,11 @@ export function ServiceCapabilities({ capabilities }) {
   );
 }
 
-export function ServiceShowcaseTabs({ sectionFourHeading, sectionFourSubheading, sectionFourTabs }) {
+export function ServiceShowcaseTabs({
+  sectionFourHeading,
+  sectionFourSubheading,
+  sectionFourTabs,
+}) {
   const [activeTab, setActiveTab] = useState(0);
 
   if (!sectionFourTabs || sectionFourTabs.length === 0) return null;
@@ -223,16 +227,12 @@ export function ServiceShowcaseTabs({ sectionFourHeading, sectionFourSubheading,
         {(sectionFourHeading || sectionFourSubheading) && (
           <div className="max-w-4xl mx-auto text-center mb-16 lg:mb-20">
             {sectionFourHeading && (
-              <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight mb-5 uppercase"
-              >
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight mb-5 uppercase">
                 {sectionFourHeading}
               </h2>
             )}
             {sectionFourSubheading && (
-              <p
-                className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal max-w-3xl mx-auto"
-              >
+              <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal max-w-3xl mx-auto">
                 {sectionFourSubheading}
               </p>
             )}
@@ -245,7 +245,7 @@ export function ServiceShowcaseTabs({ sectionFourHeading, sectionFourSubheading,
             <button
               key={idx}
               onClick={() => setActiveTab(idx)}
-              className={`snap-center flex-shrink-0 px-5 py-3 rounded-2xl font-extrabold text-sm transition-all duration-300 border ${
+              className={`snap-center flex-shrink-0 px-5 py-3 rounded-2xl font-extrabold  transition-all duration-300 border ${
                 activeTab === idx
                   ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white border-transparent shadow-lg shadow-orange-500/20"
                   : "bg-zinc-900/80 text-zinc-400 border-zinc-800"
@@ -261,7 +261,8 @@ export function ServiceShowcaseTabs({ sectionFourHeading, sectionFourSubheading,
           <div className="col-span-5 space-y-3">
             {sectionFourTabs.map((tab, idx) => {
               const isActive = activeTab === idx;
-              const Icon = sectionFourIcons[idx % sectionFourIcons.length] || Briefcase;
+              const Icon =
+                sectionFourIcons[idx % sectionFourIcons.length] || Briefcase;
 
               return (
                 <button
@@ -301,8 +302,11 @@ export function ServiceShowcaseTabs({ sectionFourHeading, sectionFourSubheading,
 
           <div className="col-span-7 min-h-[380px] flex flex-col">
             {(() => {
-              const activeTabData = sectionFourTabs[activeTab] || sectionFourTabs[0];
-              const ActiveIcon = sectionFourIcons[activeTab % sectionFourIcons.length] || Briefcase;
+              const activeTabData =
+                sectionFourTabs[activeTab] || sectionFourTabs[0];
+              const ActiveIcon =
+                sectionFourIcons[activeTab % sectionFourIcons.length] ||
+                Briefcase;
 
               return (
                 <div
@@ -350,9 +354,7 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
 
       <div className="mx-auto max-w-6xl px-6 lg:px-8 relative z-10 w-full">
         <div className="max-w-3xl mx-auto text-center mb-12 lg:mb-16">
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase leading-tight mb-3 text-zinc-900 dark:text-white"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase leading-tight mb-3 text-zinc-900 dark:text-white">
             Our <span className="text-orange-500">Approach</span>
           </h2>
           <div className="w-16 h-1 bg-orange-500 mx-auto shadow-[0_2px_10px_rgba(249,115,22,0.4)] mb-4" />
@@ -382,8 +384,9 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-500 dark:text-orange-400">
                   Step {activeStep + 1} of {sectionSixSteps.length}
                 </span>
-                <span className="text-sm font-bold text-zinc-900 dark:text-white line-clamp-1">
-                  {sectionSixSteps[activeStep]?.stepTitle || sectionSixSteps[activeStep]?.title}
+                <span className=" font-bold text-zinc-900 dark:text-white line-clamp-1">
+                  {sectionSixSteps[activeStep]?.stepTitle ||
+                    sectionSixSteps[activeStep]?.title}
                 </span>
               </div>
             </div>
@@ -391,7 +394,7 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
             <button
               onClick={() =>
                 setActiveStep((prev) =>
-                  Math.min(sectionSixSteps.length - 1, prev + 1)
+                  Math.min(sectionSixSteps.length - 1, prev + 1),
                 )
               }
               disabled={activeStep === sectionSixSteps.length - 1}
@@ -432,7 +435,7 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
                     {idx + 1}
                   </div>
                   <span
-                    className={`text-xs font-bold uppercase tracking-wider mt-3 ${
+                    className={` font-bold uppercase tracking-wider mt-3 ${
                       isActive
                         ? "text-orange-500"
                         : "text-zinc-400 dark:text-zinc-500"
@@ -452,14 +455,16 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
             key={activeStep}
             className="space-y-3 transition-all duration-300"
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-orange-500 block">
+            <span className=" font-bold uppercase tracking-widest text-orange-500 block">
               Step 0{activeStep + 1}
             </span>
             <h3 className="text-2xl font-black text-zinc-900 dark:text-white">
-              {sectionSixSteps[activeStep]?.stepTitle || sectionSixSteps[activeStep]?.title}
+              {sectionSixSteps[activeStep]?.stepTitle ||
+                sectionSixSteps[activeStep]?.title}
             </h3>
             <p className="text-zinc-600 dark:text-zinc-300 text-base leading-relaxed max-w-xl mx-auto">
-              {sectionSixSteps[activeStep]?.description || sectionSixSteps[activeStep]?.content}
+              {sectionSixSteps[activeStep]?.description ||
+                sectionSixSteps[activeStep]?.content}
             </p>
           </div>
         </div>

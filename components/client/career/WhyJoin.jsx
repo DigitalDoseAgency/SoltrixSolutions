@@ -2,7 +2,17 @@
 
 import React from "react";
 import { WHY_JOIN_CARDS } from "./careerData";
-import { TrendingUp, Laptop, Globe, Zap, Award, Trophy, HeartPulse, Users, ArrowUpRight } from "lucide-react";
+import {
+  TrendingUp,
+  Laptop,
+  Globe,
+  Zap,
+  Award,
+  Trophy,
+  HeartPulse,
+  Users,
+  ArrowUpRight,
+} from "lucide-react";
 
 const ICON_MAP = {
   TrendingUp: TrendingUp,
@@ -17,30 +27,28 @@ const ICON_MAP = {
 
 export default function WhyJoin() {
   return (
-    <section id="why-join" className="py-24 bg-slate-50/50 relative overflow-hidden">
+    <section
+      id="why-join"
+      className="py-24 bg-slate-50/50 relative overflow-hidden"
+    >
       {/* Subtle Grid Background Overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full text-xs font-bold text-orange-600 uppercase tracking-widest"
-          >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-orange-50 border border-orange-200/60 rounded-full  font-bold text-orange-600 uppercase tracking-widest">
             Empowering Talent
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight"
-          >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             Why Join <span className="text-orange-500">Soltrix?</span>
           </h2>
 
-          <p
-            className="text-slate-600 text-base sm:text-lg leading-relaxed"
-          >
-            We combine the agility of an innovation hub with the scale and security of a global enterprise consultancy. Build extraordinary technology with people who inspire you.
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            We combine the agility of an innovation hub with the scale and
+            security of a global enterprise consultancy. Build extraordinary
+            technology with people who inspire you.
           </p>
         </div>
 
@@ -75,13 +83,13 @@ export default function WhyJoin() {
                   </h3>
 
                   {/* Card Description */}
-                  <p className="text-slate-600 text-sm leading-relaxed">
+                  <p className="text-slate-600  leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
                 {/* Footer Arrow Link Indicator */}
-                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center text-xs font-bold text-slate-400 group-hover:text-orange-500 transition-colors">
+                <div className="pt-6 mt-6 border-t border-slate-100 flex items-center  font-bold text-slate-400 group-hover:text-orange-500 transition-colors">
                   <span>Learn more</span>
                   <ArrowUpRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
@@ -89,7 +97,6 @@ export default function WhyJoin() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
