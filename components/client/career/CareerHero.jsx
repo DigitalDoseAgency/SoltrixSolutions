@@ -26,18 +26,10 @@ export default function CareerHero() {
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-0 w-[30rem] h-[30rem] bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="= mx-auto px-4 sm:px-6 lg:px-8 relative z-10 my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center md:mt-18">
           {/* Left Column - Content */}
           <div className="lg:col-span-6 space-y-8">
-            {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/10 border border-orange-500/20 rounded-full">
-              <Sparkles className="w-4 h-4 text-orange-600 animate-pulse" />
-              <span className=" sm: font-semibold text-orange-700 tracking-wide uppercase">
-                We&apos;re Hiring Top Tech Talent
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
               Build the Future <br className="hidden sm:block" />
@@ -62,13 +54,6 @@ export default function CareerHero() {
               >
                 <span>View Open Positions</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              <button
-                onClick={() => scrollToSection("life-at-soltrix")}
-                className="px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-2xl border border-slate-800 shadow-lg shadow-slate-900/10 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center text-base"
-              >
-                Explore Life at Soltrix
               </button>
             </div>
 
@@ -125,9 +110,6 @@ export default function CareerHero() {
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white  font-semibold backdrop-blur-md bg-slate-900/40 p-3 rounded-xl border border-white/20">
-                    🚀 Building Enterprise Cloud & ServiceNow Systems
-                  </div>
                 </div>
 
                 {/* Secondary Top Photo */}
@@ -150,61 +132,11 @@ export default function CareerHero() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-orange-955/70 via-slate-900/40 to-transparent flex items-center px-6">
-                    <div>
-                      <div className="text-orange-400 font-bold  uppercase tracking-wider">
-                        Innovation Culture
-                      </div>
-                      <div className="text-white font-extrabold text-lg">
-                        Diverse. Empowered. Global.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating Glass Cards */}
-              <div className="absolute -top-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3.5 z-20 animate-bounce">
-                <div className="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-orange-500/30">
-                  ⚡
-                </div>
-                <div>
-                  <div className=" font-semibold text-slate-500 uppercase tracking-wider">
-                    Career Acceleration
-                  </div>
-                  <div className=" font-extrabold text-slate-900">
-                    Fast-Track Leadership
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-4 -right-4 bg-slate-900/90 text-white backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-slate-800 flex items-center gap-3.5 z-20">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold">
-                  ✓
-                </div>
-                <div>
-                  <div className=" font-semibold text-emerald-400 uppercase tracking-wider">
-                    100% Sponsored
-                  </div>
-                  <div className=" font-bold text-white">
-                    AWS & ServiceNow Certs
-                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Scroll Down Indicator */}
-      <div className="container mx-auto px-4 text-center mt-6">
-        <button
-          onClick={() => scrollToSection("why-join")}
-          className="inline-flex items-center gap-2  font-semibold text-slate-400 hover:text-orange-500 transition-colors cursor-pointer group"
-        >
-          <span>DISCOVER WHY JOIN SOLTRIX</span>
-          <ChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
-        </button>
       </div>
     </section>
   );

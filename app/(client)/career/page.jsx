@@ -1,13 +1,5 @@
 import CareerHero from "@/components/client/career/CareerHero";
-import WhyJoin from "@/components/client/career/WhyJoin";
-import CompanyCulture from "@/components/client/career/CompanyCulture";
-import EmployeeBenefits from "@/components/client/career/EmployeeBenefits";
-import LifeAtSoltrix from "@/components/client/career/LifeAtSoltrix";
-import Technologies from "@/components/client/career/Technologies";
-import CareerGrowth from "@/components/client/career/CareerGrowth";
-import HiringProcess from "@/components/client/career/HiringProcess";
 import JobOpenings from "@/components/client/career/JobOpenings";
-import EmployeeTestimonials from "@/components/client/career/EmployeeTestimonials";
 import CareerFAQ from "@/components/client/career/CareerFAQ";
 import CareerCTA from "@/components/client/career/CareerCTA";
 
@@ -42,32 +34,8 @@ export default function CareerPage() {
       {/* 1. Hero Section */}
       <CareerHero />
 
-      {/* 2. Why Join Soltrix */}
-      <WhyJoin />
-
-      {/* 3. Our Culture */}
-      <CompanyCulture />
-
-      {/* 4. Employee Benefits */}
-      <EmployeeBenefits />
-
-      {/* 5. Life at Soltrix */}
-      <LifeAtSoltrix />
-
-      {/* 6. Technologies We Work With */}
-      <Technologies />
-
-      {/* 7. Learning & Career Growth */}
-      <CareerGrowth />
-
-      {/* 8. Hiring Process */}
-      <HiringProcess />
-
-      {/* 9. Open Positions & Apply Modal */}
+      {/* 2. Open Positions & Apply Modal */}
       <JobOpenings />
-
-      {/* 10. Employee Testimonials */}
-      <EmployeeTestimonials />
 
       {/* 11. Frequently Asked Questions */}
       <CareerFAQ />
