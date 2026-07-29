@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, TrendingUp, Zap, ShieldCheck } from "lucide-react";
 import { industriesData } from "../_data/industries";
+import { getIndustriesPageCMSAction } from "@/actions/cms";
 import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
 
@@ -20,11 +21,42 @@ export default async function IndustryDetailPage({ params }) {
     : "";
   const slugKey = rawSlug.trim().toLowerCase();
 
-  const industry = industriesData[slugKey] || industriesData[rawSlug];
+  let cmsData = null;
+  try {
+    const cmsRes = await getIndustriesPageCMSAction();
+    if (cmsRes?.success && cmsRes?.data) {
+      cmsData = cmsRes.data[slugKey] || cmsRes.data[rawSlug];
+    }
+  } catch (err) {
+    console.error("Failed to load CMS industries data:", err);
+  }
 
-  if (!industry) {
+  const baseIndustry = industriesData[slugKey] || industriesData[rawSlug];
+
+  if (!cmsData && !baseIndustry) {
     notFound();
   }
+
+  const industry = {
+    ...(baseIndustry || {}),
+    ...(cmsData || {}),
+    herotitle:
+      cmsData?.heroTitle ||
+      cmsData?.herotitle ||
+      baseIndustry?.herotitle ||
+      baseIndustry?.heroTitle,
+    herosubtitle:
+      cmsData?.heroSubtitle ||
+      cmsData?.herosubtitle ||
+      baseIndustry?.herosubtitle ||
+      baseIndustry?.heroSubtitle,
+    section3Cards:
+      cmsData?.section3Cards && cmsData.section3Cards.length > 0
+        ? cmsData.section3Cards
+        : baseIndustry?.section3?.solutions
+          ? baseIndustry.section3.solutions
+          : baseIndustry?.section3Cards || [],
+  };
 
   return (
     <div className="flex-1 bg-white dark:bg-zinc-955 overflow-hidden font-sans pb-16">

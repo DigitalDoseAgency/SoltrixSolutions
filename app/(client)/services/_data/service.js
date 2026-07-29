@@ -629,5 +629,118 @@ export const servicesData = {
         answer: "Our workflows use risk scoring and automated triage to filter out low-priority noise and rank all flagged events as per their vulnerability to act smarter."
       }
     ]
+  },
+  "remediation": {
+    slug: "remediation",
+    title: "Remediation & Patch Operations",
+    badge: "Vulnerability & Patch Management",
+    tagline: "Turn Risk Exposure into Automated Remediation and Rapid Resolution",
+    description: "Prioritise critical security flaws, automate patch deployment across enterprise IT assets, and ensure seamless vulnerability closure before threats materialise.",
+    whyChooseTitle: "Accelerate Security Remediation\nWith Soltrix ServiceNow Expertise",
+    stats: [
+      {
+        value: "85%",
+        label: "Reduction in Mean Time to Remediate (MTTR)"
+      },
+      {
+        value: "100%",
+        label: "Automated Asset Vulnerability Tracking"
+      },
+      {
+        value: "99.9%",
+        label: "Compliance Patch Verification"
+      }
+    ],
+    capabilities: [
+      {
+        title: "Automated Patch Orchestration",
+        description: "Deploy security patches and system updates automatically across multi-cloud and on-premise environments based on predefined risk metrics.",
+        iconType: "integration"
+      },
+      {
+        title: "Vulnerability Triage & Prioritisation",
+        description: "Correlate threat intelligence with asset criticality to focus remediation resources on vulnerabilities actively posing real business risk.",
+        iconType: "assessment"
+      },
+      {
+        title: "Configuration & Compliance Fixing",
+        description: "Automatically detect and repair misconfigurations across IT infrastructure to enforce compliance standards without manual intervention.",
+        iconType: "governance"
+      },
+      {
+        title: "Remediation Workflow Verification",
+        description: "Validate patched vulnerabilities in real time and generate complete audit trails to demonstrate risk reduction to executive stakeholders.",
+        iconType: "qa"
+      }
+    ],
+    sectionFourHeading: "Why Choose Soltrix To\nAutomate Your Remediation Lifecycle",
+    sectionFourSubheading: "Manual remediation delays increase exploit windows. We build automated ServiceNow workflows that connect detection to resolution effortlessly.",
+    sectionFourTabs: [
+      {
+        menuName: "Risk-Based Patch Prioritisation",
+        title: "Risk-Based Patch Prioritisation",
+        image: "/solutions/ITtab1.webp",
+        description: "Eliminate patch overload by focusing on high-exposure vulnerabilities mapped to your critical business assets and threat feeds."
+      },
+      {
+        menuName: "Zero-Touch Patch Deployment",
+        title: "Zero-Touch Patch Deployment",
+        image: "/solutions/ITtab2.webp",
+        description: "Orchestrate end-to-end patch installation and post-deployment validation across your servers, endpoints, and cloud infrastructure."
+      },
+      {
+        menuName: "Closed-Loop Incident Remediation",
+        title: "Closed-Loop Incident Remediation",
+        image: "/solutions/ITtab3.webp",
+        description: "Automatically generate, assign, and track remediation tickets with full auditability from detection to verified patch confirmation."
+      },
+      {
+        menuName: "Real-Time Risk Posture Dashboards",
+        title: "Real-Time Risk Posture Dashboards",
+        image: "/solutions/ITtab4.webp",
+        description: "Gain live visibility into remediation SLAs, open vulnerabilities, and compliance scores across all departments."
+      }
+    ],
+    sectionSixHeading: "Our Remediation Process",
+    sectionSixSteps: [
+      {
+        stepTitle: "Identify",
+        title: "Identify & Prioritise",
+        image: "/solutions/ITtab1.webp",
+        description: "We aggregate scanner output and map vulnerabilities to business impact to determine exact patch priority."
+      },
+      {
+        stepTitle: "Orchestrate",
+        title: "Orchestrate Patching",
+        image: "/solutions/ITtab2.webp",
+        description: "Automated workflows create change requests and trigger patch installation scripts across affected nodes."
+      },
+      {
+        stepTitle: "Validate",
+        title: "Validate & Rescan",
+        image: "/solutions/ITtab3.webp",
+        description: "We automatically rescan updated systems to confirm vulnerability elimination and close open tickets."
+      },
+      {
+        stepTitle: "Report",
+        title: "Compliance Reporting",
+        image: "/solutions/ITtab4.webp",
+        description: "Produce comprehensive executive reports showing SLA compliance and overall posture improvement."
+      }
+    ],
+    faqs: [
+      {
+        question: "How does ServiceNow automate remediation?",
+        answer: "ServiceNow integrates with vulnerability scanners and patch management systems to automatically create tickets, trigger patch execution workflows, and verify resolution."
+      },
+      {
+        question: "Can remediation workflows handle emergency zero-day patches?",
+        answer: "Yes, emergency remediation workflows bypass standard approval queues for critical threats while maintaining complete compliance audit logging."
+      },
+      {
+        question: "Does automated remediation support custom environment scripts?",
+        answer: "Absolutly. We integrate custom Ansible, PowerShell, Chef, Puppet, or cloud API scripts directly into ServiceNow remediation tasks."
+      }
+    ]
   }
 };

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import solutionsData from "../_data/solution.json";
+import { getSolutionsPageCMSAction } from "@/actions/cms";
 import { Button } from "@/components/ui/button";
 import { SolutionRowGraphic } from "@/components/client/solution/SolutionRowGraphic";
 import { SolutionTabGraphic } from "@/components/client/solution/SolutionTabGraphic";
@@ -40,13 +41,49 @@ export default function SolutionDetailPage() {
 
   const baseSolution = solutionsData[slugStr];
 
-  if (!baseSolution) {
+  const [cmsSolution, setCmsSolution] = React.useState(null);
+
+  React.useEffect(() => {
+    async function loadSolutionsCMS() {
+      try {
+        const res = await getSolutionsPageCMSAction();
+        if (res?.success && res?.data) {
+          const matched = res.data[slugStr];
+          if (matched) {
+            setCmsSolution(matched);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load Solutions CMS:", err);
+      }
+    }
+    loadSolutionsCMS();
+  }, [slugStr]);
+
+  if (!baseSolution && !cmsSolution) {
     notFound();
   }
 
   const solution = {
-    ...baseSolution,
-    icon: iconMap[baseSolution.icon] || null,
+    ...(baseSolution || {}),
+    ...(cmsSolution || {}),
+    whyChooseTitle:
+      cmsSolution?.hero?.title ||
+      cmsSolution?.whyChooseTitle ||
+      baseSolution?.whyChooseTitle,
+    sectionFourSubheading:
+      cmsSolution?.hero?.subtitle ||
+      cmsSolution?.sectionFourSubheading ||
+      baseSolution?.sectionFourSubheading,
+    slides:
+      cmsSolution?.slides && cmsSolution.slides.length > 0
+        ? cmsSolution.slides
+        : baseSolution?.slides || [],
+    steps:
+      cmsSolution?.steps && cmsSolution.steps.length > 0
+        ? cmsSolution.steps
+        : baseSolution?.steps || [],
+    icon: iconMap[baseSolution?.icon] || null,
   };
 
   const [activeSlide, setActiveSlide] = React.useState(0);

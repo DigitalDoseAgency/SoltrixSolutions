@@ -16,14 +16,56 @@ import {
   Trash2,
   LayoutGrid,
   Loader2,
+  Save,
 } from "lucide-react";
-import { getIndustriesPageCMSAction } from "@/actions/cms";
+import Toast from "@/components/ui/toast";
+import { getIndustriesPageCMSAction, saveCMSAction } from "@/actions/cms";
+import { industriesData as baseIndustriesData } from "@/app/(client)/industries/_data/industries";
+
+function getInitialIndustriesCMSData(dbData = {}) {
+  const merged = {};
+  const baseKeys = Object.keys(baseIndustriesData || {});
+
+  baseKeys.forEach((key) => {
+    const base = baseIndustriesData[key] || {};
+    const db = dbData[key] || {};
+
+    const defaultCards = base.section3?.solutions
+      ? base.section3.solutions.map((s) => ({
+          title: s.title || "",
+          desc: s.description || "",
+        }))
+      : [];
+
+    merged[key] = {
+      name: db.name || db.title || base.title || key,
+      heroTitle: db.heroTitle || db.herotitle || base.herotitle || "",
+      heroSubtitle: db.heroSubtitle || db.herosubtitle || base.herosubtitle || "",
+      section3Cards: db.section3Cards || defaultCards,
+      ...db,
+    };
+  });
+
+  Object.keys(dbData || {}).forEach((key) => {
+    if (!merged[key]) {
+      merged[key] = dbData[key];
+    }
+  });
+
+  return merged;
+}
 
 export default function IndustriesPageCMS(props) {
   const isControlled = props.handleIndustryChange !== undefined;
 
   const [localData, setLocalData] = useState({});
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState({
+    show: false,
+    message: "",
+    type: "success",
+  });
 
   useEffect(() => {
     if (!isControlled) {
@@ -31,11 +73,11 @@ export default function IndustriesPageCMS(props) {
         setLoading(true);
         try {
           const res = await getIndustriesPageCMSAction();
-          if (res.success && res.data) {
-            setLocalData(res.data);
-          }
+          const dbData = res?.success && res?.data ? res.data : {};
+          setLocalData(getInitialIndustriesCMSData(dbData));
         } catch (err) {
           console.error("Error fetching Industries Page CMS data:", err);
+          setLocalData(getInitialIndustriesCMSData({}));
         } finally {
           setLoading(false);
         }
@@ -119,15 +161,43 @@ export default function IndustriesPageCMS(props) {
         });
       };
 
+  const handleSaveAll = async () => {
+    setSaving(true);
+    setToast((prev) => ({ ...prev, show: false }));
+    try {
+      const res = await saveCMSAction({ industriesCMSData: localData });
+      if (res.success) {
+        setToast({
+          show: true,
+          type: "success",
+          message: res.message || "Industries Page CMS saved successfully to MongoDB!",
+        });
+      } else {
+        setToast({
+          show: true,
+          type: "error",
+          message: res.error || "Failed to save Industries Page CMS.",
+        });
+      }
+    } catch (err) {
+      console.error("Save Industries CMS error:", err);
+      setToast({
+        show: true,
+        type: "error",
+        message: "An error occurred while saving Industries CMS.",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const industryKeys = Object.keys(industriesCMSData);
-  const [activeIndustryTab, setActiveIndustryTab] = useState(
-    industryKeys[0] || "financial-services",
-  );
+  const [activeIndustryTab, setActiveIndustryTab] = useState("financial-services");
 
   const effectiveTab =
-    industryKeys.length > 0 && !industryKeys.includes(activeIndustryTab)
-      ? industryKeys[0]
-      : activeIndustryTab;
+    industryKeys.length > 0 && industryKeys.includes(activeIndustryTab)
+      ? activeIndustryTab
+      : industryKeys[0] || "financial-services";
 
   const activeIndustry = industriesCMSData[effectiveTab] || {
     name: "Industry",
@@ -338,6 +408,51 @@ export default function IndustriesPageCMS(props) {
           )}
         </CardContent>
       </Card>
+
+      {/* ── SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
+      {!isControlled && (
+        <Card className="border-orange-200 dark:border-orange-950/60 bg-gradient-to-r from-orange-500/5 via-amber-500/5 to-orange-500/5 shadow-md">
+          <CardContent className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Save className="h-6 w-6 text-orange-500 shrink-0" />
+              <div>
+                <h4 className="font-bold text-zinc-900 dark:text-white text-sm">
+                  Save Industries Content Changes
+                </h4>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  Persist all industry hero titles, subtitles, and capability cards to MongoDB.
+                </p>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              disabled={saving}
+              onClick={handleSaveAll}
+              className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-orange-500/20 active:scale-95 transition-all cursor-pointer shrink-0"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  <span>Saving...</span>
+                </>
+              ) : (
+                <>
+                  <Save className="h-4 w-4 mr-2" />
+                  <span>Save Changes</span>
+                </>
+              )}
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      <Toast
+        show={toast.show}
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast((prev) => ({ ...prev, show: false }))}
+      />
     </div>
   );
 }

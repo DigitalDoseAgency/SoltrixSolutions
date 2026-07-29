@@ -17,14 +17,51 @@ import {
   Trash2,
   LayoutGrid,
   Loader2,
+  Save,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
-import { getSolutionsPageCMSAction } from "@/actions/cms";
+import { getSolutionsPageCMSAction, saveCMSAction } from "@/actions/cms";
+import baseSolutionsData from "@/app/(client)/solutions/_data/solution.json";
+
+function getInitialSolutionsCMSData(dbData = {}) {
+  const merged = {};
+  const baseKeys = Object.keys(baseSolutionsData || {});
+
+  baseKeys.forEach((key) => {
+    const base = baseSolutionsData[key] || {};
+    const db = dbData[key] || {};
+
+    merged[key] = {
+      name: db.name || db.title || base.title || key,
+      hero: {
+        title: db.hero?.title || db.whyChooseTitle || base.whyChooseTitle || "",
+        subtitle: db.hero?.subtitle || db.sectionFourSubheading || base.sectionFourSubheading || "",
+        tagline: db.hero?.tagline || db.badge || base.badge || "Enterprise Solution",
+      },
+      slides: db.slides || base.slides || [],
+      steps: db.steps || base.steps || [],
+      section3Cards: db.section3Cards || (base.detailedRows ? base.detailedRows.map(r => ({ title: r.title, desc: r.description })) : []),
+      ...db,
+    };
+  });
+
+  Object.keys(dbData || {}).forEach((key) => {
+    if (!merged[key]) {
+      merged[key] = dbData[key];
+    }
+  });
+
+  return merged;
+}
 
 export default function SolutionsPageCMS(props) {
   const isControlled = props.handleSolutionHeroChange !== undefined;
 
   const [localData, setLocalData] = useState({});
   const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveMsg, setSaveMsg] = useState(null);
 
   useEffect(() => {
     if (!isControlled) {
@@ -32,11 +69,11 @@ export default function SolutionsPageCMS(props) {
         setLoading(true);
         try {
           const res = await getSolutionsPageCMSAction();
-          if (res.success && res.data) {
-            setLocalData(res.data);
-          }
+          const dbData = res?.success && res?.data ? res.data : {};
+          setLocalData(getInitialSolutionsCMSData(dbData));
         } catch (err) {
           console.error("Error fetching Solutions Page CMS data:", err);
+          setLocalData(getInitialSolutionsCMSData({}));
         } finally {
           setLoading(false);
         }
@@ -173,22 +210,47 @@ export default function SolutionsPageCMS(props) {
         });
       };
 
+  const handleSaveAll = async () => {
+    setSaving(true);
+    setSaveMsg(null);
+    try {
+      const res = await saveCMSAction({ solutionsCMSData: localData });
+      if (res.success) {
+        setSaveMsg({
+          type: "success",
+          text: res.message || "Solutions Page CMS saved successfully to MongoDB!",
+        });
+      } else {
+        setSaveMsg({
+          type: "error",
+          text: res.error || "Failed to save Solutions Page CMS.",
+        });
+      }
+    } catch (err) {
+      console.error("Save Solutions CMS error:", err);
+      setSaveMsg({
+        type: "error",
+        text: "An error occurred while saving Solutions CMS.",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const solutionKeys = Object.keys(solutionsCMSData);
-  const [activeSolutionTab, setActiveSolutionTab] = useState(
-    solutionKeys[0] || "itsm",
-  );
+  const [activeSolutionTab, setActiveSolutionTab] = useState("it-workflows");
 
   const effectiveTab =
-    solutionKeys.length > 0 && !solutionKeys.includes(activeSolutionTab)
-      ? solutionKeys[0]
-      : activeSolutionTab;
+    solutionKeys.length > 0 && solutionKeys.includes(activeSolutionTab)
+      ? activeSolutionTab
+      : solutionKeys[0] || "it-workflows";
 
   const activeSolution = solutionsCMSData[effectiveTab] || {
     name: "Solution",
     hero: {
       tag: "Enterprise Capability",
-      heading: "ServiceNow IT Service Management (ITSM)",
-      description: "Transform service delivery.",
+      title: "ServiceNow Workflows",
+      subtitle: "Transform service delivery.",
     },
     slides: [],
     steps: [],
@@ -482,6 +544,61 @@ export default function SolutionsPageCMS(props) {
           )}
         </CardContent>
       </Card>
+
+      {/* ── SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
+      {!isControlled && (
+        <Card className="border-orange-200 dark:border-orange-950/60 bg-gradient-to-r from-orange-500/5 via-amber-500/5 to-orange-500/5 shadow-md">
+          <CardContent className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Save className="h-6 w-6 text-orange-500 shrink-0" />
+              <div>
+                <h4 className="font-bold text-zinc-900 dark:text-white text-sm">
+                  Save Solutions Content Changes
+                </h4>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  Persist all solution titles, hero banners, slides, and process steps to MongoDB.
+                </p>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              disabled={saving}
+              onClick={handleSaveAll}
+              className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-orange-500/20 active:scale-95 transition-all cursor-pointer shrink-0"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  <span>Saving...</span>
+                </>
+              ) : (
+                <>
+                  <Save className="h-4 w-4 mr-2" />
+                  <span>Save Changes</span>
+                </>
+              )}
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {saveMsg && (
+        <div
+          className={`p-4 rounded-xl flex items-center gap-3 border ${
+            saveMsg.type === "success"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-300"
+              : "bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300"
+          }`}
+        >
+          {saveMsg.type === "success" ? (
+            <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+          ) : (
+            <AlertCircle className="h-5 w-5 text-rose-500 shrink-0" />
+          )}
+          <span className="text-sm font-semibold">{saveMsg.text}</span>
+        </div>
+      )}
     </div>
   );
 }

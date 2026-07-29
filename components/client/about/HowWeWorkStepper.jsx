@@ -7,7 +7,7 @@ export default function HowWeWorkStepper({ steps }) {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-6">
       {/* Left: Active steps content switcher (Typographical Vertical Tracker) */}
       <div className="lg:col-span-6 relative pl-6 border-l border-zinc-200 dark:border-zinc-800 py-2 space-y-6">
         {steps.map((step, idx) => (
@@ -18,9 +18,7 @@ export default function HowWeWorkStepper({ steps }) {
           >
             {/* Sliding active Y line indicator */}
             {activeStep === idx && (
-              <div
-                className="absolute left-[-26px] w-[3px] h-7 bg-orange-500 rounded-full transition-all duration-300"
-              />
+              <div className="absolute left-[-26px] w-[3px] h-7 bg-orange-500 rounded-full transition-all duration-300" />
             )}
 
             <div className="flex items-baseline gap-2.5">
@@ -62,7 +60,7 @@ export default function HowWeWorkStepper({ steps }) {
       </div>
 
       {/* Right: Abstract Dynamic Illustration representing current active step */}
-      <div className="lg:col-span-6 flex items-center justify-center relative min-h-[350px]">
+      <div className="lg:col-span-6 flex items-center justify-center relative min-h-[350px] my-auto">
         {/* Background gradient blur highlight */}
         <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-10 flex items-center justify-center">
           <div className="w-72 h-72 rounded-full bg-gradient-to-tr from-orange-500 to-indigo-500 blur-3xl animate-pulse" />
@@ -98,8 +96,8 @@ export default function HowWeWorkStepper({ steps }) {
                   Continuous Operations
                 </h4>
                 <p className="text-zinc-650 dark:text-zinc-400 max-w-xs leading-relaxed">
-                  Zero drop-off migration ensuring that all workflow
-                  activities stay online.
+                  Zero drop-off migration ensuring that all workflow activities
+                  stay online.
                 </p>
               </div>
             )}
@@ -112,8 +110,8 @@ export default function HowWeWorkStepper({ steps }) {
                   Heavy Lifting Automation
                 </h4>
                 <p className="text-zinc-650 dark:text-zinc-400 max-w-xs leading-relaxed">
-                  Intelligent workflow router processing files and
-                  tickets instantly.
+                  Intelligent workflow router processing files and tickets
+                  instantly.
                 </p>
               </div>
             )}
@@ -126,8 +124,8 @@ export default function HowWeWorkStepper({ steps }) {
                   Total Ecosystem Control
                 </h4>
                 <p className="text-zinc-650 dark:text-zinc-400 max-w-xs leading-relaxed">
-                  Complete codebase handover and self-service reality.
-                  You control the stack.
+                  Complete codebase handover and self-service reality. You
+                  control the stack.
                 </p>
               </div>
             )}

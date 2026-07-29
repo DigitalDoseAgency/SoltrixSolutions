@@ -8,7 +8,10 @@ import { revalidatePath } from "next/cache";
 /**
  * UPLOAD IMAGE TO CLOUDINARY FOR CMS
  */
-export async function uploadCMSImageAction(imageInput, folder = "homepage_hero") {
+export async function uploadCMSImageAction(
+  imageInput,
+  folder = "homepage_hero",
+) {
   try {
     if (!imageInput) {
       return { success: false, error: "No image input provided." };
@@ -202,14 +205,17 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
       payload.heroSlides = await Promise.all(
         payload.heroSlides.map(async (slide) => {
           let imageUrl = slide.image || slide.src || "";
-          if (imageUrl && (imageUrl.startsWith("data:") || imageUrl.startsWith("blob:"))) {
+          if (
+            imageUrl &&
+            (imageUrl.startsWith("data:") || imageUrl.startsWith("blob:"))
+          ) {
             imageUrl = await uploadToCloudinary(imageUrl, "homepage_hero");
           }
           return {
             ...slide,
             image: imageUrl,
           };
-        })
+        }),
       );
     }
 
@@ -230,7 +236,7 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
 
     return {
       success: true,
-      message: "CMS settings saved successfully to MongoDB!",
+      message: "CMS settings saved successfully!",
       data: JSON.parse(JSON.stringify(doc)),
     };
   } catch (error) {
