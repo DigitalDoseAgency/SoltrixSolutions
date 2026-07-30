@@ -111,9 +111,19 @@ export async function getServicesPageCMSAction() {
     if (!doc) {
       return { success: true, data: {} };
     }
+    const data = JSON.parse(JSON.stringify(doc.servicesCMSData || {}));
+    if (data && typeof data === "object") {
+      Object.keys(data).forEach((key) => {
+        if (data[key]?.hero) {
+          delete data[key].hero.tag;
+        }
+        delete data[key]?.badge;
+        delete data[key]?.tag;
+      });
+    }
     return {
       success: true,
-      data: JSON.parse(JSON.stringify(doc.servicesCMSData || {})),
+      data,
     };
   } catch (error) {
     console.error("MongoDB ServicesPage CMS fetch error:", error);
@@ -217,6 +227,16 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
           };
         }),
       );
+    }
+
+    if (payload && payload.servicesCMSData && typeof payload.servicesCMSData === "object") {
+      Object.keys(payload.servicesCMSData).forEach((key) => {
+        if (payload.servicesCMSData[key]?.hero) {
+          delete payload.servicesCMSData[key].hero.tag;
+        }
+        delete payload.servicesCMSData[key]?.badge;
+        delete payload.servicesCMSData[key]?.tag;
+      });
     }
 
     const updateData = {
