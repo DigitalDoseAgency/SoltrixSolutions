@@ -27,73 +27,6 @@ import {
   saveCMSAction,
 } from "@/actions/cms";
 
-const DEFAULT_SOLUTIONS_DATA = [
-  {
-    type: "IT WORKFLOWS",
-    heading: "PROACTIVE WORKFLOW ENGINES FOR DIGITAL OPERATIONS",
-    description:
-      "Modernise legacy IT service management and operations into a single, automated system of record.",
-    usps: [
-      {
-        label: "1 Click",
-        text: "Operation for your team to order tech, report issues, and get things fixed.",
-      },
-      {
-        label: "10 Days",
-        text: "Ahead of schedule execution achieved during high-stakes IT service rescues.",
-      },
-    ],
-  },
-  {
-    type: "HR WORKFLOWS",
-    heading: "EMPLOYEE EXPERIENCE DRIVEN BY ENTERPRISE AUTOMATION",
-    description:
-      "Transform manual HR service tracks into intuitive, structured, and fast-acting digital workflows.",
-    usps: [
-      {
-        label: "100%",
-        text: "Team efficiency boost with automated manual legal routing.",
-      },
-      {
-        label: "70,000+",
-        text: "Users successfully transitioned to stress-free workflows without a hitch.",
-      },
-    ],
-  },
-  {
-    type: "CUSTOMER WORKFLOWS",
-    heading: "SCALABLE CUSTOMER OPERATIONS AND AGENT PRODUCTIVITY",
-    description:
-      "End-to-end customer service workflows that turn complex, disconnected customer requests into structured, transparent solutions.",
-    usps: [
-      {
-        label: "99%",
-        text: "Deployment success rate with absolute zero business disruption.",
-      },
-      {
-        label: "90%",
-        text: "Client retention driven by highly optimised service outcomes.",
-      },
-    ],
-  },
-  {
-    type: "Automation",
-    heading: "LOW-CODE APPLICATION ARCHITECTURE AND CONSUMER-GRADE PORTALS",
-    description:
-      "Quickly build custom, scalable apps and sleek service portals that look and feel just like your favourite consumer apps.",
-    usps: [
-      {
-        label: "1/2 Time",
-        text: "Cut the wait! Launch custom business apps in half the usual time.",
-      },
-      {
-        label: "Zero",
-        text: "Technical debt or messy code left behind post-modernising old processes.",
-      },
-    ],
-  },
-];
-
 export default function HomePageCMS(props) {
   const isControlled =
     props.handleHeroSlideChange !== undefined ||
@@ -127,7 +60,7 @@ export default function HomePageCMS(props) {
             ) {
               setStateSolutionsData(data.solutionsData);
             } else {
-              setStateSolutionsData(DEFAULT_SOLUTIONS_DATA);
+              setStateSolutionsData([]);
             }
             if (data.ceoBadgeTitle) setStateCeoBadgeTitle(data.ceoBadgeTitle);
             if (data.ceoQuoteTitle) setStateCeoQuoteTitle(data.ceoQuoteTitle);
@@ -135,11 +68,11 @@ export default function HomePageCMS(props) {
             if (Array.isArray(data.feedbacks))
               setStateFeedbacks(data.feedbacks);
           } else {
-            setStateSolutionsData(DEFAULT_SOLUTIONS_DATA);
+            setStateSolutionsData([]);
           }
         } catch (err) {
           console.error("Error fetching HomePage CMS data:", err);
-          setStateSolutionsData(DEFAULT_SOLUTIONS_DATA);
+          setStateSolutionsData([]);
         } finally {
           setLoading(false);
         }
@@ -161,16 +94,16 @@ export default function HomePageCMS(props) {
       };
 
   const solutionsData = isControlled
-    ? props.solutionsData || DEFAULT_SOLUTIONS_DATA
+    ? props.solutionsData || []
     : stateSolutionsData.length > 0
       ? stateSolutionsData
-      : DEFAULT_SOLUTIONS_DATA;
+      : [];
 
   const handleSolutionChange = isControlled
     ? props.handleSolutionChange
     : (index, field, value) => {
         setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : DEFAULT_SOLUTIONS_DATA;
+          const base = prev.length > 0 ? prev : [];
           const updated = [...base];
           updated[index] = { ...updated[index], [field]: value };
           return updated;
@@ -181,7 +114,7 @@ export default function HomePageCMS(props) {
     ? props.handleUspChange
     : (solIndex, uspIndex, field, value) => {
         setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : DEFAULT_SOLUTIONS_DATA;
+          const base = prev.length > 0 ? prev : [];
           const updated = [...base];
           const sol = { ...updated[solIndex] };
           const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
@@ -199,7 +132,7 @@ export default function HomePageCMS(props) {
     ? props.handleAddUsp
     : (solIndex) => {
         setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : DEFAULT_SOLUTIONS_DATA;
+          const base = prev.length > 0 ? prev : [];
           const updated = [...base];
           const sol = { ...updated[solIndex] };
           const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
@@ -214,7 +147,7 @@ export default function HomePageCMS(props) {
     ? props.handleRemoveUsp
     : (solIndex, uspIndex) => {
         setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : DEFAULT_SOLUTIONS_DATA;
+          const base = prev.length > 0 ? prev : [];
           const updated = [...base];
           const sol = { ...updated[solIndex] };
           const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
@@ -845,8 +778,8 @@ export default function HomePageCMS(props) {
         <CardContent className="p-6 space-y-4">
           {feedbacks.length === 0 ? (
             <p className=" text-zinc-400 italic text-center py-4">
-              No feedback testimonials configured. Click &quot;Add Feedback&quot; to
-              create one.
+              No feedback testimonials configured. Click &quot;Add
+              Feedback&quot; to create one.
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

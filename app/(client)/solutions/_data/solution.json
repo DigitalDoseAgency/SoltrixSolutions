@@ -6,95 +6,9 @@
       { "label": "Security against data breach", "value": "99%" },
       { "label": "Platform availability", "value": "99.9%" }
     ],
-    "slides": [
-      {
-        "title": "Modern HR Begins with Connected Employee Workflows",
-        "description": "Switch from reactive to predictive resolution with AI agents. Reduce manual overload while maintaining role-based controls."
-      },
-      {
-        "title": "Accelerate employee onboarding from days to hours",
-        "description": "Automate onboarding workflows with smart AI agents for a seamless employee experience from day one."
-      },
-      {
-        "title": "Go Live in as Little as 8 Weeks with AI-powered Workflows",
-        "description": "Get expert-led, customised rapid deployment AI frameworks to accelerate implementation. Empower your business processes without extensive coding."
-      }
-    ],
     "sectionThreeHeading": "Discover How Our IT Solutions Can Transform Your Business",
-    "detailedRows": [
-      {
-        "title": "Intelligent Incident Management",
-        "description": "Avoid traditional ticket management. AI agents can automatically tag incidents, summarise conversations, recommend resolutions, and generate knowledge articles from resolved tickets."
-      },
-      {
-        "title": "Unified IT Operations",
-        "description": "Allow us to connect ITSM, IT Operations Management (ITOM), and Configuration Management Database (CMDB) into a single operational platform. Give your IT teams better visibility across hybrid and multi-cloud environments."
-      },
-      {
-        "title": "Smarter Change Management",
-        "description": "We can help you seamlessly combine AI with CMDB relationships. As a result, your teams can analyse historical change data, predict potential risks, identify affected business services, and recommend approval workflows before deployment."
-      },
-      {
-        "title": "Data-Driven Decision Making",
-        "description": "We know how to use ServiceNow capabilities to help you make faster decisions with performance analytics and AI-driven insights. Trackperformance across multiple KPIs such as SLA compliance, incident resolution time, change success rate, service availability, and asset utilisation."
-      }
-    ],
     "sectionFourHeading": "Let Your IT Run itself While you run the business",
     "sectionFourSubheading": "Let us help you lead your IT reinvention with powerful ServiceNow IT solutions powered by AI.",
-    "tabs": [
-      {
-        "menuName": "AI Control Tower",
-        "title": "AI Control Tower",
-        "description": "We help you manage and govern all AI models and assets across your enterprise from a central hub without compromising compliance or control."
-      },
-      {
-        "menuName": "IT Service Management",
-        "title": "IT Service Management",
-        "description": "Our consultants can guide you on how to leverage ServiceNow to manage incidents and automate repetitive tasks for simplified and proactive IT service delivery."
-      },
-      {
-        "menuName": "Digital End-User Experience",
-        "title": "Digital End-User Experience",
-        "description": "Proactively remediate hardware and application issues before they impact employees. Reduce support requests and keep your workforce productive from anywhere."
-      },
-      {
-        "menuName": "IT Operations Management",
-        "title": "IT Operations Management",
-        "description": "We build intelligent IT operations that map your estate, detect anomalies, compress alerts and automate resolutions for 24/7 reliability."
-      }
-    ],
-    "steps": [
-      {
-        "label": "Discover",
-        "title": "Understand your business goals",
-        "description": "Understand your business goals, challenges, and existing IT landscape."
-      },
-      {
-        "label": "Analyse",
-        "title": "Map workflows & bottlenecks",
-        "description": "Map workflows, identify bottlenecks, and uncover automation opportunities."
-      },
-      {
-        "label": "Optimise",
-        "title": "Redesign processes best practices",
-        "description": "Redesign processes using ServiceNow best practices for maximum efficiency."
-      },
-      {
-        "label": "Automate",
-        "title": "Implement AI-powered workflows",
-        "description": "Implement AI-powered workflows, integrations, and intelligent process automation."
-      },
-      {
-        "label": "Deploy",
-        "title": "Launch ServiceNow solution",
-        "description": "Launch your ServiceNow solution with minimal disruption and faster time to value."
-      },
-      {
-        "label": "Evolve",
-        "title": "Continuously evolve & support",
-        "description": "Continuously optimise your platform with AI innovations, governance, and ongoing support."
-      }
-    ],
     "faqs": [
       {
         "question": "How do you deliver measurable business outcomes?",
@@ -125,95 +39,10 @@
       { "label": "Reduction in Manual HR Tasks", "value": "60%" },
       { "label": "Employee Request SLA Compliance", "value": "95%" }
     ],
-    "slides": [
-      {
-        "title": "Stop Losing Productivity to Slow Employee Onboarding",
-        "description": "Turn weeks of employee onboarding into just a few clicks through intelligent, customised ServiceNow workflows."
-      },
-      {
-        "title": "Let Your HR Team Focus on People, Not Repetitive Requests",
-        "description": "We automate HR workflows so that your team spends less time managing tickets and more time creating meaningful employee experiences."
-      },
-      {
-        "title": "Eliminate HR Bottlenecks Before They Frustrate Employees",
-        "description": "Deliver faster HR services without growing your HR team. Manage everything through one intelligent workflow to eliminate disconnected employee experiences."
-      }
-    ],
-    "sectionThreeHeading": "Discover How Our HR Solutions Improves Employee Experiences",
-    "detailedRows": [
-      {
-        "title": "Unified Experience",
-        "description": "Simplify and streamline the hire-to-retire processes through a standardised approach and with a single, AI-native experience for your global workforce. Automate everything with an omnichannel platform built for scale, trust and efficiency. Show employees they matter."
-      },
-      {
-        "title": "Speed Up Hiring",
-        "description": "Allow us to train your hiring managers to leverage AI to automate mundane tasks, such as candidate outreach and scheduling tasks. Whether it is about training, documents, forms, facilities or equipment ordering, all can be automated."
-      },
-      {
-        "title": "Ramp up Onboarding",
-        "description": "Proactively guide new hires from day one with AI agents that connect people with tasks and resources through a personalised experience. Save over 50 hours of repetitive onboarding tasks per month."
-      },
-      {
-        "title": "Develop Skilled Employees",
-        "description": "Gain visibility into the strengths of your teams, learn about the gaps in their skills, and design personalised changes for their growth—all through an automated application. Empower managers with a single starting place to find insights and take action."
-      }
-    ],
+ 
+    "sectionThreeHeading": "Discover How Our HR Solutions Improves Employee Experiences", 
     "sectionFourHeading": "Automate Your HR Processes To Improve Productivity from Day One",
     "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
-    "tabs": [
-      {
-        "menuName": "Employee Portal",
-        "title": "Single-Source Employee Service Center",
-        "description": "Simplify employee service delivery with a unified self-service portal for onboarding, benefits elections, policies, and simple HR queries."
-      },
-      {
-        "menuName": "Automated Onboarding",
-        "title": "Accelerate Candidate Onboarding",
-        "description": "Coordinate cross-department tasks dynamically. Set up IT workspace configurations, security clearances, and legal signoffs instantly from day one."
-      },
-      {
-        "menuName": "AI Lifecycle",
-        "title": "Lifecycle Event Automation",
-        "description": "Handle promotions, transitions, relocations, and offboarding workflows automatically, maintaining compliance and transparency across teams."
-      },
-      {
-        "menuName": "Case Resolution",
-        "title": "Protected Case Resolution",
-        "description": "Provide employees with confidential, secure channels to log sensitive HR cases, automating routing while ensuring data privacy."
-      }
-    ],
-    "steps": [
-      {
-        "label": "Assess",
-        "title": "Evaluate HR processes",
-        "description": "First, we evaluate your HR processes, employee journeys, and service gaps to identify opportunities for automation and better workplace experiences."
-      },
-      {
-        "label": "Simplify",
-        "title": "Redesign workflows for employee needs",
-        "description": "Our experts redesign workflows around employee needs to eliminate manual approvals, disconnected systems, and repetitive HR tasks."
-      },
-      {
-        "label": "Connect",
-        "title": "Unify HR & IT systems",
-        "description": "We unify your HR, IT, Facilities, Finance, and Security into a single ServiceNow workflow for seamless cross-functional collaboration."
-      },
-      {
-        "label": "Automate",
-        "title": "Implement automated case lifecycle",
-        "description": "Implement AI-powered workflows, employee self-service, intelligent case management, and lifecycle automation to improve speed and consistency."
-      },
-      {
-        "label": "Empower",
-        "title": "Equip teams with training",
-        "description": "Equip your HR teams and employees with intuitive portals, training, and knowledge resources to maximise platform adoption."
-      },
-      {
-        "label": "Improve",
-        "title": "Monitor performance & innovate",
-        "description": "Continuously monitor performance, optimise workflows, and introduce new AI capabilities to keep your HR operations future-ready."
-      }
-    ],
     "faqs": [
       {
         "question": "What are ServiceNow HR Workflows?",
@@ -240,85 +69,10 @@
       { "label": "Faster Case Resolution Time", "value": "33%" },
       { "label": "Faster Quote-to-Cash Processing", "value": "40%" }
     ],
-    "slides": [
-      {
-        "title": "Stop Losing Deals to Disconnected Sales and Service Teams",
-        "description": "Unite your sales, service, and field operations on one intelligent ServiceNow workflow so that no customer ever falls through the cracks again."
-      },
-      {
-        "title": "Close Deals Faster. Resolve Issues Quicker. Grow Revenue Sooner.",
-        "description": "Replace scattered spreadsheets and siloed systems with one unified customer workflow built to scale with your business."
-      },
-      {
-        "title": "Turn Frustrated Customers Into Loyal Ones",
-        "description": "We build AI-powered CRM workflows that resolve issues faster, personalise every interaction, and keep customers coming back."
-      }
-    ],
-    "sectionThreeHeading": "Discover How Our CRM Solutions Improves Customer Experience",
-    "detailedRows": [
-      {
-        "title": "Unified Customer View",
-        "description": "Instead of switching tabs or chasing information across disconnected systems, bring sales, service, and field data together into one AI-native workspace. Enable your team to see the full customer story at a glance."
-      },
-      {
-        "title": "Accelerate Sales Cycles",
-        "description": "Let AI agents handle quote generation, order management, and approvals so your sales team spends less time on paperwork and more time closing. Cut quote processing time by up to 40%."
-      },
-      {
-        "title": "Resolve Issues Before They Escalate",
-        "description": "Equip your service teams with AI agents that triage, route, and resolve cases automatically. Customers get faster answers; your agents get freed from repetitive tickets."
-      },
-      {
-        "title": "Empower Field Teams On the Go",
-        "description": "Give field technicians real-time access to schedules, parts, and customer history from any device. Reduce truck rolls, cut travel time, and get the job done right the first time."
-      }
-    ],
+   
+    "sectionThreeHeading": "Discover How Our CRM Solutions Improves Customer Experience",   
     "sectionFourHeading": "Automate Your CRM Processes To Accelerate Revenue from Day One",
     "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
-    "tabs": [
-      {
-        "menuName": "Customer Service Management",
-        "title": "Customer Service Management",
-        "description": "We can connect people, data and processes into a unified, self-service system to accelerate self-service, increase agent productivity, and speed up issue resolution."
-      },
-      {
-        "menuName": "Field Service Management",
-        "title": "Field Service Management",
-        "description": "Turn your field operations from reactive to predictive with AI. Empower technicians with asset data, service history and trigger maintenance plans ahead of SLAs."
-      }
-    ],
-    "steps": [
-      {
-        "label": "Diagnose",
-        "title": "Map customer journey",
-        "description": "We map your entire customer journey, starting from sales handoffs, service escalations, and field dispatches to pinpoint exactly where deals stall and customers get frustrated."
-      },
-      {
-        "label": "Design",
-        "title": "Design CRM workflows",
-        "description": "Our teams design CRM workflows around real customer moments, instead of internal org charts, so every handoff feels seamless from the outside in."
-      },
-      {
-        "label": "Integrate",
-        "title": "Bring onto single backbone",
-        "description": "We bring Sales, Service, Field Operations, and Finance onto one ServiceNow backbone. A single source of truth to save customers from switching multiple apps to check service status."
-      },
-      {
-        "label": "Deploy",
-        "title": "Roll out AI agents",
-        "description": "We roll out AI agents to quote customers, triage cases, and schedule field visits so that resolutions and deals move without waiting on a human queue."
-      },
-      {
-        "label": "Enable",
-        "title": "Train sales & service reps",
-        "description": "We train your sales reps and service agents on the new workspace until it's second nature, because a powerful workflow only pays off if people actually use it."
-      },
-      {
-        "label": "Optimise",
-        "title": "Track post-launch performance",
-        "description": "We track win rates, resolution times, and text signals post-launch, then tune the workflow continuously so performance keeps climbing, not otherwise."
-      }
-    ],
     "faqs": [
       {
         "question": "How is ServiceNow CRM different from a traditional CRM?",
@@ -345,113 +99,11 @@
       { "label": "Less Time Spent on Manual Processes", "value": "22%" },
       { "label": "Portal Self-Service Adoption Rate", "value": "90%" }
     ],
-    "slides": [
-      {
-        "title": "Your Best Idea Shouldn't Take Six Months to Become an App",
-        "description": "We turn business requirements into intuitive apps in days, built by AI agents that reason, plan, and act alongside your team."
-      },
-      {
-        "title": "One Portal. Every App. Zero Guesswork.",
-        "description": "Employees get one place to find what they need, request what they want, and get answers instantly without tickets, tab-switching, or waiting."
-      },
-      {
-        "title": "The Fastest Path From \"We Need This\" to \"It's Live\"",
-        "description": "Soltrix combines low-code app development with intuitive self-service portals, so your ideas move from whiteboard to workflow without the usual drag."
-      }
-    ],
+   
     "sectionThreeHeading": "Discover How Our Automation Solutions Power Your Business From Build to Delivery",
-    "detailedRows": [
-      {
-        "sectionHeader": "App Engine",
-        "title": "Build Apps Without the Backlog",
-        "description": "Skip months of dev hassle. Design, build, and deploy custom applications using low-code tools that even non-coders can use. Solve business problems by the people who understand them best."
-      },
-      {
-        "title": "Let AI Do the Heavy Lifting",
-        "description": "Embed AI agents directly into your apps to reason through requests, plan next steps, and take action automatically. Turn static forms into apps that actually work for you."
-      },
-      {
-        "title": "Empower Citizen Developers",
-        "description": "Avoid a bottlenecked IT queue. Give non-technical teams the tools to build their own solutions safely, with governance built in from day one."
-      },
-      {
-        "title": "Govern With Confidence",
-        "description": "Set guardrails across every app your teams build, so innovation scales without sacrificing security, compliance, or control."
-      },
-      {
-        "sectionHeader": "Service Portal",
-        "title": "One Front Door for Every Request",
-        "description": "Replace scattered logins and disconnected tools with a single, unified portal where employees find apps, information, and services in one search."
-      },
-      {
-        "title": "Search That Actually Understands",
-        "description": "Users leverage AI-powered search to find answers fast. No need to dig through a knowledge base or guess the right keyword."
-      },
-      {
-        "title": "Built for Any Device, Any Time",
-        "description": "A responsive, mobile-ready design means a seamless experience for all users, whether they're at a desk or on the move."
-      },
-      {
-        "title": "Launch Faster With Modular Design",
-        "description": "Quickly configure and deploy engaging self-service experiences through a flexible, ready-to-adapt interface instead of building from scratch."
-      }
-    ],
+  
     "sectionFourHeading": "Leverage AI Automation To Cut Development Cycle by Half ",
     "sectionFourSubheading": "Let us help you simplify the way applications are built and delivered with modern ServiceNow solutions. It’s time to turn manual development into intelligent, governed automation.",
-    "tabs": [
-      {
-        "menuName": "Integration Hub",
-        "title": "Integration Hub",
-        "description": "We connect your existing enterprise apps to ServiceNow using prebuilt spokes, and if the connection doesn't exist yet, we build it using AI-powered spoke generation. No app gets left behind."
-      },
-      {
-        "menuName": "Workflow Data Fabric",
-        "title": "Workflow Data Fabric",
-        "description": "We unify your data wherever it lives. Every app and AI agent you build works with accurate, real-time information instead of stale exports and manual lookups."
-      },
-      {
-        "menuName": "Now Assist for Creator",
-        "title": "Now Assist for Creator",
-        "description": "We empower your citizen developers with AI-powered tools, so even non-technical teams can prototype and launch working applications with confidence."
-      },
-      {
-        "menuName": "App Engine Management Center",
-        "title": "App Engine Management Center",
-        "description": "We set governance guardrails across every app in your portfolio. It helps you track usage, manage risk, and keep your automation audit-ready as it scales."
-      }
-    ],
-    "steps": [
-      {
-        "label": "Discover",
-        "title": "Understand process slowdowns",
-        "description": "We sit down with your business teams to understand which manual processes, disconnected tools, and app requests are slowing you down the most."
-      },
-      {
-        "label": "Prototype",
-        "title": "Build working prototypes fast",
-        "description": "Our team builds working prototypes fast using low-code tools, so you can see and test the solution before committing months to development."
-      },
-      {
-        "label": "Build",
-        "title": "Develop portals & apps",
-        "description": "We develop your application or portal using AI-assisted tools that accelerate coding, testing, and configuration without cutting corners on quality."
-      },
-      {
-        "label": "Secure",
-        "title": "Embed access governance",
-        "description": "We embed governance and access controls into every app and portal from day one, so scale never comes at the cost of security."
-      },
-      {
-        "label": "Launch",
-        "title": "Deploy with rollout focus",
-        "description": "We deploy your solution to production with a rollout plan focused on adoption rather than a technical go-live."
-      },
-      {
-        "label": "Support",
-        "title": "Monitor and extend solutions",
-        "description": "We stay engaged post-launch, monitoring performance and helping your teams extend the app or portal as new needs emerge."
-      }
-    ],
     "faqs": [
       {
         "question": "What's the difference between App Engine and a traditional custom-built app?",

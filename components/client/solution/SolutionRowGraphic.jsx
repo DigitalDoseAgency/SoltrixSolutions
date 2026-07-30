@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import {
   Users,
   Sparkles,
@@ -13,7 +14,21 @@ export const SolutionRowGraphic = ({
   index,
   titleGradients,
   svgGradients,
+  image,
 }) => {
+  if (image) {
+    return (
+      <div className="w-full max-w-[440px] aspect-[16/10] bg-white/70 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-850 shadow-lg rounded-2xl relative overflow-hidden">
+        <Image
+          src={image}
+          alt="Solution graphic"
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover rounded-2xl"
+        />
+      </div>
+    );
+  }
   if (index === 0) {
     // Overview Illustration: Analytics Dashboard
     return (

@@ -8,24 +8,6 @@ import { Info, Sparkles, FileText, Target, Loader2, Save } from "lucide-react";
 import Toast from "@/components/ui/toast";
 import { getAboutPageCMSAction, saveCMSAction } from "@/actions/cms";
 
-// const DEFAULT_MISSION_STEPS = [
-//   {
-//     title: "Architectural Precision",
-//     description:
-//       "Clear migration strategies that protect end-user uptime and align to core business goals.",
-//   },
-//   {
-//     title: "Technical Excellence",
-//     description:
-//       "Battle-tested platform upgrades built to scale reliably across thousands of seats.",
-//   },
-//   {
-//     title: "Knowledge Transfer",
-//     description:
-//       "Your team completely owns the workflow, with complete documentation and long-term control.",
-//   },
-// ];
-
 export default function AboutPageCMS(props) {
   // Local states for direct/uncontrolled mode
   const [localData, setLocalData] = useState({
@@ -337,7 +319,10 @@ export default function AboutPageCMS(props) {
         <CardContent className="p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[0, 1, 2].map((idx) => {
-              const step = missionSteps?.[idx] || { title: "", description: "" };
+              const step = missionSteps?.[idx] || {
+                title: "",
+                description: "",
+              };
               return (
                 <div
                   key={idx}

@@ -146,9 +146,21 @@ export async function getSolutionsPageCMSAction() {
     if (!doc) {
       return { success: true, data: {} };
     }
+    const data = JSON.parse(JSON.stringify(doc.solutionsCMSData || {}));
+    if (data && typeof data === "object") {
+      Object.keys(data).forEach((key) => {
+        if (data[key]?.hero) {
+          delete data[key].hero.tag;
+          delete data[key].hero.tagline;
+        }
+        delete data[key]?.badge;
+        delete data[key]?.tag;
+        delete data[key]?.tagline;
+      });
+    }
     return {
       success: true,
-      data: JSON.parse(JSON.stringify(doc.solutionsCMSData || {})),
+      data,
     };
   } catch (error) {
     console.error("MongoDB SolutionsPage CMS fetch error:", error);
@@ -236,6 +248,18 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
         }
         delete payload.servicesCMSData[key]?.badge;
         delete payload.servicesCMSData[key]?.tag;
+      });
+    }
+
+    if (payload && payload.solutionsCMSData && typeof payload.solutionsCMSData === "object") {
+      Object.keys(payload.solutionsCMSData).forEach((key) => {
+        if (payload.solutionsCMSData[key]?.hero) {
+          delete payload.solutionsCMSData[key].hero.tag;
+          delete payload.solutionsCMSData[key].hero.tagline;
+        }
+        delete payload.solutionsCMSData[key]?.badge;
+        delete payload.solutionsCMSData[key]?.tag;
+        delete payload.solutionsCMSData[key]?.tagline;
       });
     }
 
