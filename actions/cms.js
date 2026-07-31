@@ -8,7 +8,10 @@ import { revalidatePath } from "next/cache";
 /**
  * UPLOAD IMAGE TO CLOUDINARY FOR CMS
  */
-export async function uploadCMSImageAction(imageInput, folder = "homepage_hero") {
+export async function uploadCMSImageAction(
+  imageInput,
+  folder = "homepage_hero",
+) {
   try {
     if (!imageInput) {
       return { success: false, error: "No image input provided." };
@@ -108,9 +111,19 @@ export async function getServicesPageCMSAction() {
     if (!doc) {
       return { success: true, data: {} };
     }
+    const data = JSON.parse(JSON.stringify(doc.servicesCMSData || {}));
+    if (data && typeof data === "object") {
+      Object.keys(data).forEach((key) => {
+        if (data[key]?.hero) {
+          delete data[key].hero.tag;
+        }
+        delete data[key]?.badge;
+        delete data[key]?.tag;
+      });
+    }
     return {
       success: true,
-      data: JSON.parse(JSON.stringify(doc.servicesCMSData || {})),
+      data,
     };
   } catch (error) {
     console.error("MongoDB ServicesPage CMS fetch error:", error);
@@ -119,6 +132,38 @@ export async function getServicesPageCMSAction() {
       error: error?.message || "Failed to load Services Page CMS.",
     };
   }
+}
+
+function sanitizeSolutionsCMSData(data) {
+  if (!data || typeof data !== "object") return {};
+  const cleaned = {};
+  Object.keys(data).forEach((key) => {
+    const item = data[key];
+    if (!item) return;
+    cleaned[key] = {
+      slides: (item.slides || []).map((s) => ({
+        title: s.title || s.heading || "",
+        description: s.description || s.desc || "",
+      })),
+      steps: (item.steps || []).map((s) => ({
+        title: s.title || s.label || s.stepTitle || "",
+        description: s.description || s.desc || "",
+      })),
+      section3Cards: (item.section3Cards || item.detailedRows || []).map(
+        (c) => ({
+          title: c.title || "",
+          description: c.description || c.desc || "",
+          tag: c.tag || "",
+          image: c.image || "",
+        }),
+      ),
+      tabs: (item.tabs || []).map((t) => ({
+        title: t.title || t.menuName || "",
+        description: t.description || t.desc || "",
+      })),
+    };
+  });
+  return cleaned;
 }
 
 /**
@@ -133,9 +178,11 @@ export async function getSolutionsPageCMSAction() {
     if (!doc) {
       return { success: true, data: {} };
     }
+    const rawData = JSON.parse(JSON.stringify(doc.solutionsCMSData || {}));
+    const data = sanitizeSolutionsCMSData(rawData);
     return {
       success: true,
-      data: JSON.parse(JSON.stringify(doc.solutionsCMSData || {})),
+      data,
     };
   } catch (error) {
     console.error("MongoDB SolutionsPage CMS fetch error:", error);
@@ -202,14 +249,41 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
       payload.heroSlides = await Promise.all(
         payload.heroSlides.map(async (slide) => {
           let imageUrl = slide.image || slide.src || "";
-          if (imageUrl && (imageUrl.startsWith("data:") || imageUrl.startsWith("blob:"))) {
+          if (
+            imageUrl &&
+            (imageUrl.startsWith("data:") || imageUrl.startsWith("blob:"))
+          ) {
             imageUrl = await uploadToCloudinary(imageUrl, "homepage_hero");
           }
           return {
             ...slide,
             image: imageUrl,
           };
-        })
+        }),
+      );
+    }
+
+    if (
+      payload &&
+      payload.servicesCMSData &&
+      typeof payload.servicesCMSData === "object"
+    ) {
+      Object.keys(payload.servicesCMSData).forEach((key) => {
+        if (payload.servicesCMSData[key]?.hero) {
+          delete payload.servicesCMSData[key].hero.tag;
+        }
+        delete payload.servicesCMSData[key]?.badge;
+        delete payload.servicesCMSData[key]?.tag;
+      });
+    }
+
+    if (
+      payload &&
+      payload.solutionsCMSData &&
+      typeof payload.solutionsCMSData === "object"
+    ) {
+      payload.solutionsCMSData = sanitizeSolutionsCMSData(
+        payload.solutionsCMSData,
       );
     }
 
@@ -230,7 +304,7 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
 
     return {
       success: true,
-      message: "CMS settings saved successfully to MongoDB!",
+      message: "CMS settings saved successfully!",
       data: JSON.parse(JSON.stringify(doc)),
     };
   } catch (error) {

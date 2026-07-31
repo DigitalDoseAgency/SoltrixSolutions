@@ -68,56 +68,23 @@ export default async function ServiceDetailPage({ params }) {
   const service = {
     ...(baseService || {}),
     ...(cmsServiceData || {}),
-    title:
-      cmsServiceData?.title ||
-      cmsServiceData?.name ||
-      baseService?.title ||
-      baseService?.name,
-    tagline:
-      cmsServiceData?.hero?.tagline ||
-      cmsServiceData?.tagline ||
-      baseService?.tagline,
-    description:
-      cmsServiceData?.hero?.description ||
-      cmsServiceData?.description ||
-      baseService?.description,
-    heroImage:
-      cmsServiceData?.hero?.heroImage ||
-      cmsServiceData?.heroImage ||
-      baseService?.heroImage,
-    whyChooseTitle:
-      cmsServiceData?.whyChooseTitle || baseService?.whyChooseTitle,
-    stats:
-      cmsServiceData?.stats && cmsServiceData.stats.length > 0
-        ? cmsServiceData.stats
-        : baseService?.stats || [],
-    capabilities:
-      cmsServiceData?.capabilities && cmsServiceData.capabilities.length > 0
-        ? cmsServiceData.capabilities
-        : baseService?.capabilities || [],
-    sectionFourHeading:
-      cmsServiceData?.sectionFourHeading || baseService?.sectionFourHeading,
-    sectionFourSubheading:
-      cmsServiceData?.sectionFourSubheading ||
-      baseService?.sectionFourSubheading,
+    title: cmsServiceData?.hero?.heading,
+    description: cmsServiceData?.hero?.description,
+    heroImage: baseService?.heroImage,
+    whyChooseTitle: baseService?.whyChooseTitle,
+    stats: baseService?.stats || [],
+    capabilities: baseService?.capabilities || [],
+    sectionFourHeading: baseService?.sectionFourHeading,
+    sectionFourSubheading: baseService?.sectionFourSubheading,
     sectionFourTabs:
-      cmsServiceData?.sectionFourTabs &&
-      cmsServiceData.sectionFourTabs.length > 0
+      cmsServiceData?.sectionFourTabs?.length > 0
         ? cmsServiceData.sectionFourTabs
-        : baseService?.sectionFourTabs || [],
+        : [],
     sectionSixSteps:
-      cmsServiceData?.approachCards && cmsServiceData.approachCards.length > 0
-        ? cmsServiceData.approachCards
-        : cmsServiceData?.sectionSixSteps &&
-            cmsServiceData.sectionSixSteps.length > 0
-          ? cmsServiceData.sectionSixSteps
-          : baseService?.sectionSixSteps || [],
-    faqs:
-      cmsServiceData?.faqs && cmsServiceData.faqs.length > 0
-        ? cmsServiceData.faqs
-        : baseService?.faqs && baseService.faqs.length > 0
-          ? baseService.faqs
-          : cmsServiceData?.faq?.items || baseService?.faq?.items || [],
+      cmsServiceData?.approachSteps?.length > 0
+        ? cmsServiceData.approachSteps
+        : [],
+    faqs: baseService?.faqs || baseService?.faq?.items || [],
   };
 
   return (
@@ -137,7 +104,7 @@ export default async function ServiceDetailPage({ params }) {
 
                 <div className="w-full flex flex-col items-start">
                   <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.2] md:mb-6 mb-2">
-                    {service.tagline || service.title}
+                    {service.title}
                   </h1>
 
                   <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed md:mb-8 mb-3 max-w-xl font-normal">
@@ -167,7 +134,7 @@ export default async function ServiceDetailPage({ params }) {
               <div className="relative w-full h-full min-h-[360px] sm:min-h-[440px] lg:min-h-[480px] rounded-2xl sm:rounded-3xl border-2 border-zinc-200/80 dark:border-zinc-700/80 shadow-xl overflow-hidden bg-white dark:bg-zinc-900 group">
                 <Image
                   src={service.heroImage || "/solutions/hero_minimal.png"}
-                  alt={service.title || "Service visual"}
+                  alt={service.slug || "Service visual"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   priority
@@ -315,7 +282,7 @@ export default async function ServiceDetailPage({ params }) {
       {service.faqs && service.faqs.length > 0 && (
         <FAQLayout
           title="Frequently Asked Questions"
-          subtitle={`Everything you need to know about our ${service.title || "service"}.`}
+          subtitle={`Everything you need to know about our ${service.heading || "service"}.`}
           items={service.faqs}
         />
       )}

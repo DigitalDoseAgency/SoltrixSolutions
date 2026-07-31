@@ -30,7 +30,7 @@ export default function FAQLayout({
 
   return (
     <section
-      className={`relative py-14 sm:py-20 lg:py-24 overflow-hidden bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white border-t border-zinc-100 dark:border-zinc-900 ${className}`}
+      className={`relative py-8 sm:py-10 lg:py-18 overflow-hidden bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white  ${className}`}
     >
       {/* Subtle Background Mesh Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-orange-500/5 dark:bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />

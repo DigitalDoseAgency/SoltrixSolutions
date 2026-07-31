@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import solutionsData from "../_data/solution.json";
+import { getSolutionsPageCMSAction } from "@/actions/cms";
 import { Button } from "@/components/ui/button";
 import { SolutionRowGraphic } from "@/components/client/solution/SolutionRowGraphic";
 import { SolutionTabGraphic } from "@/components/client/solution/SolutionTabGraphic";
@@ -40,13 +41,86 @@ export default function SolutionDetailPage() {
 
   const baseSolution = solutionsData[slugStr];
 
-  if (!baseSolution) {
+  const [cmsSolution, setCmsSolution] = React.useState(null);
+
+  React.useEffect(() => {
+    async function loadSolutionsCMS() {
+      try {
+        const res = await getSolutionsPageCMSAction();
+        if (res?.success && res?.data) {
+          const matched = res.data[slugStr];
+          if (matched) {
+            setCmsSolution(matched);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load Solutions CMS:", err);
+      }
+    }
+    loadSolutionsCMS();
+  }, [slugStr]);
+
+  if (!baseSolution && !cmsSolution) {
     notFound();
   }
 
+  const fallbackHeroTitle =
+    cmsSolution?.hero?.title ||
+    cmsSolution?.whyChooseTitle ||
+    baseSolution?.whyChooseTitle ||
+    baseSolution?.title ||
+    "Soltrix Solutions";
+  const fallbackHeroDesc =
+    cmsSolution?.hero?.description ||
+    cmsSolution?.hero?.subtitle ||
+    baseSolution?.hero?.description ||
+    baseSolution?.description ||
+    "Empower your business processes with AI-driven automated workflows.";
+
   const solution = {
-    ...baseSolution,
-    icon: iconMap[baseSolution.icon] || null,
+    ...(baseSolution || {}),
+    ...(cmsSolution || {}),
+    whyChooseTitle: cmsSolution?.whyChooseTitle || baseSolution?.whyChooseTitle,
+    sectionThreeHeading:
+      cmsSolution?.sectionThreeHeading || baseSolution?.sectionThreeHeading,
+    sectionFourHeading:
+      cmsSolution?.sectionFourHeading || baseSolution?.sectionFourHeading,
+    sectionFourSubheading:
+      cmsSolution?.sectionFourSubheading || baseSolution?.sectionFourSubheading,
+    slides:
+      cmsSolution?.slides && cmsSolution.slides.length > 0
+        ? cmsSolution.slides
+        : baseSolution?.slides && baseSolution.slides.length > 0
+          ? baseSolution.slides
+          : [
+              {
+                title: fallbackHeroTitle,
+                description: fallbackHeroDesc,
+              },
+            ],
+    steps:
+      cmsSolution?.steps && cmsSolution.steps.length > 0
+        ? cmsSolution.steps
+        : baseSolution?.steps || [],
+    tabs:
+      cmsSolution?.tabs && cmsSolution.tabs.length > 0
+        ? cmsSolution.tabs
+        : baseSolution?.tabs || [],
+    stats:
+      cmsSolution?.stats && cmsSolution.stats.length > 0
+        ? cmsSolution.stats
+        : baseSolution?.stats || [],
+    faqs:
+      cmsSolution?.faqs && cmsSolution.faqs.length > 0
+        ? cmsSolution.faqs
+        : baseSolution?.faqs || [],
+    section3Cards:
+      cmsSolution?.section3Cards && cmsSolution.section3Cards.length > 0
+        ? cmsSolution.section3Cards
+        : cmsSolution?.detailedRows && cmsSolution.detailedRows.length > 0
+          ? cmsSolution.detailedRows
+          : baseSolution?.section3Cards || baseSolution?.detailedRows || [],
+    icon: iconMap[baseSolution?.icon] || null,
   };
 
   const [activeSlide, setActiveSlide] = React.useState(0);
@@ -55,18 +129,29 @@ export default function SolutionDetailPage() {
   const [isStepAutoplayPaused, setIsStepAutoplayPaused] = React.useState(false);
   const [openFaq, setOpenFaq] = React.useState(null);
 
-  const rows = solution.detailedRows || [
-    {
-      title: "Solution Overview",
-      description: solution.detailedOverview,
-      tag: "Solution Details",
-    },
-    ...solution.features.map((feature) => ({
-      title: feature.title,
-      description: feature.desc,
-      tag: "Key Benefit",
-    })),
-  ];
+  const section3Cards = solution.section3Cards;
+
+  const rows =
+    section3Cards && section3Cards.length > 0
+      ? section3Cards.map((card) => ({
+          title: card.title,
+          description: card.desc || card.description,
+          tag: card.tag || "Key Benefit",
+          image: card.image,
+          sectionHeader: card.sectionHeader,
+        }))
+      : solution.detailedRows || [
+          {
+            title: "Solution Overview",
+            description: solution.detailedOverview,
+            tag: "Solution Details",
+          },
+          ...(solution.features || []).map((feature) => ({
+            title: feature.title,
+            description: feature.desc || feature.description,
+            tag: "Key Benefit",
+          })),
+        ];
 
   // Auto transition for hero sliders (6 seconds duration)
   React.useEffect(() => {
@@ -212,10 +297,10 @@ export default function SolutionDetailPage() {
                     className="w-full flex flex-col items-start"
                   >
                     <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
-                      {solution.slides[activeSlide].title}
+                      {solution.slides[activeSlide]?.title}
                     </h1>
                     <p className=" text-lg md:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
-                      {solution.slides[activeSlide].description}
+                      {solution.slides[activeSlide]?.description}
                     </p>
 
                     {/* Slider CTAs */}
@@ -282,73 +367,75 @@ export default function SolutionDetailPage() {
       </section>
 
       {/* NEW: WHY CHOOSE STATS SECTION */}
-      <section className="py-12 md:py-18  dark:bg-zinc-955/20  relative overflow-hidden">
-        {/* Subtle grid background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_90%)]" />
+      {solution.stats && solution.stats.length > 0 && (
+        <section className="py-12 md:py-18  dark:bg-zinc-955/20  relative overflow-hidden">
+          {/* Subtle grid background */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_90%)]" />
 
-        {/* Ambient Glow Blobs */}
-        <div
-          className={`absolute -top-12 -left-12 w-96 h-96 ${sectionTwoTheme.glow1} rounded-full blur-[100px] pointer-events-none opacity-40`}
-        />
-        <div
-          className={`absolute -bottom-12 -right-12 w-96 h-96 ${sectionTwoTheme.glow2} rounded-full blur-[100px] pointer-events-none opacity-40`}
-        />
+          {/* Ambient Glow Blobs */}
+          <div
+            className={`absolute -top-12 -left-12 w-96 h-96 ${sectionTwoTheme.glow1} rounded-full blur-[100px] pointer-events-none opacity-40`}
+          />
+          <div
+            className={`absolute -bottom-12 -right-12 w-96 h-96 ${sectionTwoTheme.glow2} rounded-full blur-[100px] pointer-events-none opacity-40`}
+          />
 
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-          <motion.h3
-            className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-zinc-900 dark:text-white text-center mb-8 lg:mb-16 max-w-4xl mx-auto leading-tight uppercase"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {solution.whyChooseTitle}
-          </motion.h3>
+          <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
+            <motion.h3
+              className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-zinc-900 dark:text-white text-center mb-8 lg:mb-16 max-w-4xl mx-auto leading-tight uppercase"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              {solution.whyChooseTitle}
+            </motion.h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
-            {solution.stats.map((stat, idx) => (
-              <motion.div
-                key={idx}
-                className={`group flex flex-col justify-between p-4 lg:p-8 rounded-[32px] bg-white/40 dark:bg-zinc-900/15 border border-zinc-200/50 dark:border-zinc-800/40 ${sectionTwoTheme.hoverBorder} ${sectionTwoTheme.hoverShadow} backdrop-blur-md relative overflow-hidden transition-all duration-500`}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.7,
-                  delay: idx * 0.15,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ y: -6 }}
-              >
-                {/* Visual Accent Top Bar */}
-                <div
-                  className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${sectionTwoTheme.progressBg} opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500`}
-                />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+              {(solution.stats || []).map((stat, idx) => (
+                <motion.div
+                  key={idx}
+                  className={`group flex flex-col justify-between p-4 lg:p-8 rounded-[32px] bg-white/40 dark:bg-zinc-900/15 border border-zinc-200/50 dark:border-zinc-800/40 ${sectionTwoTheme.hoverBorder} ${sectionTwoTheme.hoverShadow} backdrop-blur-md relative overflow-hidden transition-all duration-500`}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.7,
+                    delay: idx * 0.15,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  whileHover={{ y: -6 }}
+                >
+                  {/* Visual Accent Top Bar */}
+                  <div
+                    className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${sectionTwoTheme.progressBg} opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500`}
+                  />
 
-                {/* Ambient glow in card background */}
-                <div
-                  className={`absolute -right-16 -bottom-16 w-32 h-32 rounded-full ${sectionTwoTheme.accentBg} blur-2xl opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
-                />
-                <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-                  {/* Value */}
-                  <div className="mb-2">
-                    <span
-                      className={`text-5xl sm:text-6xl font-black bg-gradient-to-r ${sectionTwoTheme.numberGradient} bg-clip-text text-transparent tracking-tight leading-none`}
-                    >
-                      {stat.value}
-                    </span>
+                  {/* Ambient glow in card background */}
+                  <div
+                    className={`absolute -right-16 -bottom-16 w-32 h-32 rounded-full ${sectionTwoTheme.accentBg} blur-2xl opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
+                  />
+                  <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+                    {/* Value */}
+                    <div className="mb-2">
+                      <span
+                        className={`text-5xl sm:text-6xl font-black bg-gradient-to-r ${sectionTwoTheme.numberGradient} bg-clip-text text-transparent tracking-tight leading-none`}
+                      >
+                        {stat.value}
+                      </span>
+                    </div>
+
+                    {/* Label */}
+                    <p className="text-lg sm:text-xl md:text-2xl font-semibold text-zinc-850 dark:text-zinc-250 leading-snug tracking-tight">
+                      {stat.label}
+                    </p>
                   </div>
-
-                  {/* Label */}
-                  <p className="text-lg sm:text-xl md:text-2xl font-semibold text-zinc-850 dark:text-zinc-250 leading-snug tracking-tight">
-                    {stat.label}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 2. OVERVIEW & FEATURES (ALTERNATING ZIG-ZAG LAYOUT) */}
       <section
@@ -505,6 +592,7 @@ export default function SolutionDetailPage() {
                         index={idx % 4}
                         titleGradients={titleGradients}
                         svgGradients={svgGradients}
+                        image={row.image}
                       />
                     </motion.div>
                   </div>
@@ -516,24 +604,23 @@ export default function SolutionDetailPage() {
       </section>
 
       {/* 3. DEMO ACTION TAB SECTION */}
-      <section className="py-12 md:py-18 bg-black text-white overflow-hidden relative">
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+      <section className="py-16 md:py-24 bg-gradient-to-b from-zinc-50/90 via-white to-zinc-50/90 dark:from-zinc-950 dark:via-zinc-900/60 dark:to-zinc-950 text-zinc-900 dark:text-white overflow-hidden relative ">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
           {/* Section Header */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight mb-6 uppercase">
+          <div className="max-w-4xl mx-auto text-center mb-12 md:mb-16">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
               {solution.sectionFourHeading}
             </h2>
-            <p className="text-lg text-zinc-400 leading-relaxed font-medium max-w-4xl mx-auto">
+            <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium max-w-3xl mx-auto">
               {solution.sectionFourSubheading}
             </p>
           </div>
 
           {/* Tab Controls (Mobile Stepper vs. Desktop Scrollable) */}
-          {solution.tabs && (
+          {solution.tabs && solution.tabs.length > 0 && (
             <div className="flex flex-col items-center">
               {/* Mobile View: Stepper (1 tab shown at a time) */}
-              <div className="flex md:hidden items-center justify-between w-full bg-zinc-900 border border-zinc-800 py-1.5 rounded-xl">
+              <div className="flex md:hidden items-center justify-between w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-2 rounded-2xl shadow-sm">
                 <button
                   onClick={() =>
                     setActiveTab(
@@ -542,19 +629,19 @@ export default function SolutionDetailPage() {
                         solution.tabs.length,
                     )
                   }
-                  className="p-2 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-2.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800"
                   aria-label="Previous tab"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                <span className="bg-orange-500 rounded-md h-full text-white py-1.5 max-sm:text-sm font-bold uppercase lg:tracking-wide px-2 w-full text-center lg:truncate">
-                  {solution.tabs[activeTab].menuName}
+                <span className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white py-2 max-sm:text-sm font-bold uppercase tracking-wide px-4 text-center truncate shadow-md shadow-orange-500/20">
+                  {solution.tabs[activeTab]?.menuName}
                 </span>
                 <button
                   onClick={() =>
                     setActiveTab((prev) => (prev + 1) % solution.tabs.length)
                   }
-                  className="p-2 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-2.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800"
                   aria-label="Next tab"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -562,29 +649,26 @@ export default function SolutionDetailPage() {
               </div>
 
               {/* Tablet/Desktop View: Standard Tab List */}
-              <div className="hidden md:flex w-full overflow-x-auto pb-4 scrollbar-none px-4">
-                <div className="mx-auto bg-zinc-900 border border-zinc-800 p-2 rounded-xl flex gap-1 shrink-0">
-                  {solution.tabs.map((tab, idx) => (
+              <div className="hidden md:flex w-full overflow-x-auto pb-2 scrollbar-none px-4 justify-center">
+                <div className="bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800/80 p-1.5 rounded-2xl flex gap-1.5 shrink-0 shadow-inner backdrop-blur-md">
+                  {(solution.tabs || []).map((tab, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveTab(idx)}
-                      className={`px-6 py-2.5 rounded-xl font-bold uppercase transition-all duration-300 cursor-pointer shrink-0 whitespace-nowrap ${
+                      className={`px-6 py-3 rounded-xl font-bold uppercase text-xs sm:text-sm tracking-wider transition-all duration-300 cursor-pointer shrink-0 whitespace-nowrap ${
                         activeTab === idx
-                          ? "bg-orange-500 text-white shadow-md scale-[1.02]"
-                          : "text-zinc-400 hover:text-white"
+                          ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25 scale-[1.02]"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
                       }`}
                     >
-                      {tab.menuName}
+                      {tab?.menuName}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Tab Content Card */}
-              <div className="w-full bg-zinc-900/60 border border-zinc-800 p-8 sm:p-12 rounded-2xl mt-4 md:mt-8 lg:mt-12 backdrop-blur-sm relative overflow-hidden">
-                <div className="absolute -top-12 -left-12 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
+              <div className="w-full bg-white/80 dark:bg-zinc-900/60 border-2 border-orange-500 dark:border-orange-500/30 p-8 sm:p-12 rounded-3xl mt-6 md:mt-10 backdrop-blur-xl relative overflow-hidden shadow-[0_10px_40px_rgba(249,115,22,0.12)] dark:shadow-[0_0_35px_rgba(249,115,22,0.15)] transition-all duration-300">
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                   {/* Left: text content */}
                   <AnimatePresence mode="wait">
@@ -595,11 +679,11 @@ export default function SolutionDetailPage() {
                       exit={{ opacity: 0, x: 20 }}
                       transition={{ duration: 0.4 }}
                     >
-                      <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-5 leading-tight">
-                        {solution.tabs[activeTab].title}
+                      <h3 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-5 leading-tight">
+                        {solution.tabs[activeTab]?.title}
                       </h3>
-                      <p className="text-lg md:text-xl text-zinc-300 leading-relaxed font-medium">
-                        {solution.tabs[activeTab].description}
+                      <p className="text-lg md:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-medium">
+                        {solution.tabs[activeTab]?.description}
                       </p>
                     </motion.div>
                   </AnimatePresence>
@@ -614,7 +698,7 @@ export default function SolutionDetailPage() {
       </section>
 
       {/* 6. INTERACTIVE PROCESS FLOW SECTION */}
-      {solution.steps && (
+      {solution.steps && solution.steps.length > 0 && (
         <section
           onMouseEnter={() => setIsStepAutoplayPaused(true)}
           onMouseLeave={() => setIsStepAutoplayPaused(false)}
@@ -644,13 +728,13 @@ export default function SolutionDetailPage() {
                 className="absolute top-4 sm:top-6 h-1.5 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500 -translate-y-1/2 rounded-full transition-all duration-500 pointer-events-none z-0 shadow-[0_0_12px_rgba(249,115,22,0.4)]"
                 style={{
                   left: `${100 / (solution.steps.length * 2)}%`,
-                  width: `${(activeStep / (solution.steps.length - 1)) * (100 - 100 / solution.steps.length)}%`,
+                  width: `${(activeStep / Math.max(1, solution.steps.length - 1)) * (100 - 100 / solution.steps.length)}%`,
                 }}
               />
 
               {/* Steps indicators */}
               <div className="relative flex justify-between items-center w-full z-10">
-                {solution.steps.map((step, idx) => {
+                {(solution.steps || []).map((step, idx) => {
                   const isActive = idx === activeStep;
                   const isCompleted = idx < activeStep;
                   return (
@@ -701,7 +785,7 @@ export default function SolutionDetailPage() {
                             : "text-zinc-400 dark:text-zinc-550 group-hover:text-zinc-600 dark:group-hover:text-zinc-450"
                         }`}
                       >
-                        {step.label}
+                        {step?.title}
                       </span>
                     </button>
                   );
@@ -721,16 +805,11 @@ export default function SolutionDetailPage() {
                     transition={{ duration: 0.3 }}
                     className="space-y-4"
                   >
-                    <p className="block md:hidden text-2xl">
-                      {" "}
-                      {solution.steps[activeStep].label}
-                    </p>
                     <h3 className="text-xl md:text-4xl font-bold md:font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
-                      {solution.steps[activeStep].title ||
-                        solution.steps[activeStep].label}
+                      {solution.steps[activeStep]?.title}
                     </h3>
                     <p className="text-zinc-650 dark:text-zinc-400  leading-relaxed">
-                      {solution.steps[activeStep].description}
+                      {solution.steps[activeStep]?.description}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -750,7 +829,6 @@ export default function SolutionDetailPage() {
           items={solution.faqs}
         />
       )}
-
       <CTABanner />
     </div>
   );

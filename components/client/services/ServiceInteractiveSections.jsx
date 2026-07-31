@@ -218,21 +218,21 @@ export function ServiceShowcaseTabs({
   if (!sectionFourTabs || sectionFourTabs.length === 0) return null;
 
   return (
-    <section className="py-20 md:py-28 bg-[#0B0F19] text-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff06_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
-      <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] rounded-full bg-orange-500/10 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-amber-500/10 blur-[140px] pointer-events-none" />
+    <section className="py-20 md:py-28 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden">
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
+      <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] rounded-full bg-orange-500/5 dark:bg-orange-500/10 blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-[140px] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
         {(sectionFourHeading || sectionFourSubheading) && (
           <div className="max-w-4xl mx-auto text-center mb-16 lg:mb-20">
             {sectionFourHeading && (
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight mb-5 uppercase">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
                 {sectionFourHeading}
               </h2>
             )}
             {sectionFourSubheading && (
-              <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal max-w-3xl mx-auto">
+              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal max-w-3xl mx-auto">
                 {sectionFourSubheading}
               </p>
             )}
@@ -245,10 +245,10 @@ export function ServiceShowcaseTabs({
             <button
               key={idx}
               onClick={() => setActiveTab(idx)}
-              className={`snap-center flex-shrink-0 px-5 py-3 rounded-2xl font-extrabold  transition-all duration-300 border ${
+              className={`snap-center flex-shrink-0 px-5 py-3 rounded-2xl font-extrabold transition-all duration-300 border ${
                 activeTab === idx
                   ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white border-transparent shadow-lg shadow-orange-500/20"
-                  : "bg-zinc-900/80 text-zinc-400 border-zinc-800"
+                  : "bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800"
               }`}
             >
               {tab.menuName || tab.title}
@@ -257,7 +257,7 @@ export function ServiceShowcaseTabs({
         </div>
 
         {/* Desktop View */}
-        <div className="hidden lg:grid grid-cols-12 gap-8 items-start">
+        <div className="hidden lg:grid grid-cols-12 gap-8 items-center">
           <div className="col-span-5 space-y-3">
             {sectionFourTabs.map((tab, idx) => {
               const isActive = activeTab === idx;
@@ -270,8 +270,8 @@ export function ServiceShowcaseTabs({
                   onClick={() => setActiveTab(idx)}
                   className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between group cursor-pointer ${
                     isActive
-                      ? "bg-gradient-to-r from-orange-500/15 via-orange-500/10 to-transparent border-orange-500/50 text-white shadow-lg shadow-orange-500/10"
-                      : "bg-zinc-900/40 border-zinc-800/80 text-zinc-400 hover:bg-zinc-900/80 hover:border-zinc-700 hover:text-zinc-200"
+                      ? "bg-orange-500/10 dark:bg-orange-500/15 border-orange-500/50 text-zinc-900 dark:text-white shadow-md shadow-orange-500/5"
+                      : "bg-zinc-50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900/80 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"
                   }`}
                 >
                   <div className="flex items-center gap-4">
@@ -279,7 +279,7 @@ export function ServiceShowcaseTabs({
                       className={`p-3 rounded-xl transition-all duration-300 ${
                         isActive
                           ? "bg-orange-500 text-white shadow-md shadow-orange-500/30"
-                          : "bg-zinc-800/60 text-zinc-400 group-hover:text-white"
+                          : "bg-zinc-200 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white"
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -291,8 +291,8 @@ export function ServiceShowcaseTabs({
                   <ChevronRight
                     className={`w-5 h-5 transition-transform duration-300 ${
                       isActive
-                        ? "translate-x-1 text-orange-400"
-                        : "text-zinc-600 group-hover:text-zinc-400"
+                        ? "translate-x-1 text-orange-500"
+                        : "text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-600 dark:group-hover:text-zinc-400"
                     }`}
                   />
                 </button>
@@ -300,7 +300,7 @@ export function ServiceShowcaseTabs({
             })}
           </div>
 
-          <div className="col-span-7 min-h-[380px] flex flex-col">
+          <div className="col-span-7  flex flex-col">
             {(() => {
               const activeTabData =
                 sectionFourTabs[activeTab] || sectionFourTabs[0];
@@ -311,10 +311,10 @@ export function ServiceShowcaseTabs({
               return (
                 <div
                   key={activeTab}
-                  className="relative p-8 lg:p-11 rounded-3xl bg-gradient-to-br from-[#121826] via-[#101522] to-[#0D121D] border border-orange-500/40 shadow-[0_0_50px_rgba(249,115,22,0.14)] overflow-hidden flex flex-col justify-between"
+                  className="relative p-8 lg:p-11 rounded-3xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800/80 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
-                  <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+                  <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-orange-500/5 dark:bg-orange-500/10 blur-3xl pointer-events-none" />
+                  <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-3xl pointer-events-none" />
                   <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600" />
 
                   <div className="relative z-10 my-auto">
@@ -323,13 +323,13 @@ export function ServiceShowcaseTabs({
                         <ActiveIcon className="w-8 h-8" />
                       </div>
                       <div>
-                        <h3 className="text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                        <h3 className="text-2xl lg:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
                           {activeTabData.title || activeTabData.menuName}
                         </h3>
                         <div className="w-16 h-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mt-3" />
                       </div>
                     </div>
-                    <p className="text-base lg:text-xl text-zinc-300 leading-relaxed font-normal mb-8">
+                    <p className="text-base lg:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-normal mb-8">
                       {activeTabData.description || activeTabData.content}
                     </p>
                   </div>
@@ -463,8 +463,7 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
                 sectionSixSteps[activeStep]?.title}
             </h3>
             <p className="text-zinc-600 dark:text-zinc-300 text-base leading-relaxed max-w-xl mx-auto">
-              {sectionSixSteps[activeStep]?.description ||
-                sectionSixSteps[activeStep]?.content}
+              {sectionSixSteps[activeStep]?.description}
             </p>
           </div>
         </div>

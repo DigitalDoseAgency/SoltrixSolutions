@@ -21,7 +21,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
     email: "",
     phone: "",
     linkedin: "",
-    portfolio: "",
+
     coverLetter: "",
   });
   const [file, setFile] = useState(null);
@@ -58,7 +58,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
       email: "",
       phone: "",
       linkedin: "",
-      portfolio: "",
+
       coverLetter: "",
     });
     setFile(null);
@@ -208,24 +208,6 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                       className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
                     />
                   </div>
-                </div>
-              </div>
-
-              {/* Portfolio URL */}
-              <div>
-                <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Portfolio / GitHub URL
-                </label>
-                <div className="relative">
-                  <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                  <input
-                    type="url"
-                    name="portfolio"
-                    value={formData.portfolio}
-                    onChange={handleInputChange}
-                    placeholder="https://github.com/username or portfolio link"
-                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
-                  />
                 </div>
               </div>
 
