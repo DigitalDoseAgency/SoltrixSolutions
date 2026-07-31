@@ -40,7 +40,8 @@ function getInitialIndustriesCMSData(dbData = {}) {
     merged[key] = {
       name: db.name || db.title || base.title || key,
       heroTitle: db.heroTitle || db.herotitle || base.herotitle || "",
-      heroSubtitle: db.heroSubtitle || db.herosubtitle || base.herosubtitle || "",
+      heroSubtitle:
+        db.heroSubtitle || db.herosubtitle || base.herosubtitle || "",
       section3Cards: db.section3Cards || defaultCards,
       ...db,
     };
@@ -66,6 +67,7 @@ export default function IndustriesPageCMS(props) {
     message: "",
     type: "success",
   });
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   useEffect(() => {
     if (!isControlled) {
@@ -131,6 +133,16 @@ export default function IndustriesPageCMS(props) {
         setLocalData((prev) => {
           const currentIndustry = prev[industrySlug] || {};
           const currentCards = currentIndustry.section3Cards || [];
+
+          if (currentCards.length >= 4) {
+            setToast({
+              show: true,
+              type: "error",
+              message: "Maximum 4 capability cards allowed per industry.",
+            });
+            return prev;
+          }
+
           const newCard = {
             title: "New Industry Capability",
             desc: "Describe industry-specific capability...",
@@ -170,7 +182,8 @@ export default function IndustriesPageCMS(props) {
         setToast({
           show: true,
           type: "success",
-          message: res.message || "Industries Page CMS saved successfully to MongoDB!",
+          message:
+            res.message || "Industries Page CMS saved successfully to MongoDB!",
         });
       } else {
         setToast({
@@ -192,7 +205,8 @@ export default function IndustriesPageCMS(props) {
   };
 
   const industryKeys = Object.keys(industriesCMSData);
-  const [activeIndustryTab, setActiveIndustryTab] = useState("financial-services");
+  const [activeIndustryTab, setActiveIndustryTab] =
+    useState("financial-services");
 
   const effectiveTab =
     industryKeys.length > 0 && industryKeys.includes(activeIndustryTab)
@@ -210,7 +224,7 @@ export default function IndustriesPageCMS(props) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-12 text-zinc-500 gap-2.5 font-medium text-sm">
+      <div className="flex items-center justify-center py-12 text-zinc-500 gap-2.5 font-medium ">
         <Loader2 className="h-5 w-5 text-orange-500 animate-spin" />
         <span>Loading Industries Page CMS data from database...</span>
       </div>
@@ -219,40 +233,23 @@ export default function IndustriesPageCMS(props) {
 
   return (
     <div className="space-y-8">
-      {/* ── INDUSTRY SELECTOR TOP BAR ────────────────────────────────────── */}
-      <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-        <div className="flex items-center gap-2">
-          <Factory className="h-5 w-5 text-orange-500" />
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
-            Industries Page Content Manager
-          </h2>
-        </div>
-        <span className=" font-semibold px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-900">
-          {industryKeys.length > 0 ? industryKeys.length : 5} Industries Managed
-        </span>
-      </div>
-
       {/* Industry Tabs */}
       <div className="flex border-b border-zinc-200 dark:border-zinc-800 space-x-2 overflow-x-auto pb-px">
         {[
           { key: "financial-services", label: "Financial Services" },
-          {
-            key: "healthcare-life-sciences",
-            label: "Healthcare & Life Sciences",
-          },
-          { key: "telecommunications-media", label: "Telecom & Media" },
-          {
-            key: "manufacturing-logistics",
-            label: "Manufacturing & Logistics",
-          },
           { key: "public-sector", label: "Public Sector" },
+          { key: "healthcare", label: "Healthcare" },
+          { key: "higher-education", label: "Higher Education" },
+          { key: "manufacturing", label: "Manufacturing" },
+          { key: "retail", label: "Retail" },
+          { key: "non-profit", label: "Non-Profit" },
         ].map((tab) => (
           <button
             key={tab.key}
             type="button"
             onClick={() => setActiveIndustryTab(tab.key)}
-            className={`px-4 py-2.5  font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeIndustryTab === tab.key
+            className={`px-4 py-2.5 font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+              effectiveTab === tab.key
                 ? "border-orange-500 text-orange-600 dark:text-orange-400"
                 : "border-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400"
             }`}
@@ -264,15 +261,15 @@ export default function IndustriesPageCMS(props) {
 
       {/* ── SECTION 1: HERO BANNER ────────────────────────────────────────── */}
       <Card className="border-zinc-200/90 dark:border-zinc-800/90 shadow-sm">
-        <CardHeader className="bg-zinc-50/50 dark:bg-zinc-900/40 border-b border-zinc-200/80 dark:border-zinc-800/80 py-3.5 px-6">
-          <CardTitle className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+        <CardHeader className=" border-b border-zinc-200/80 dark:border-zinc-800/80 py-2 px-6">
+          <CardTitle className=" font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-orange-500" />
             <span className="uppercase tracking-wider font-extrabold">
               Hero Section — [{activeIndustryTab}]
             </span>
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-6 space-y-4">
+        <CardContent className="px-6 py-2 space-y-4">
           <div className="flex flex-col gap-1.5 w-full">
             <label className="font-medium  font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
               <Heading className="h-3.5 w-3.5 text-orange-500" />
@@ -308,7 +305,7 @@ export default function IndustriesPageCMS(props) {
                 )
               }
               placeholder="Enter hero subtitle description..."
-              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm outline-none transition-all placeholder:text-zinc-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+              className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2  outline-none transition-all placeholder:text-zinc-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
             />
           </div>
         </CardContent>
@@ -316,21 +313,26 @@ export default function IndustriesPageCMS(props) {
 
       {/* ── SECTION 2: INDUSTRY-SPECIFIC CAPABILITIES ───────────────────── */}
       <Card className="border-zinc-200/90 dark:border-zinc-800/90 shadow-sm">
-        <CardHeader className="bg-zinc-50/50 dark:bg-zinc-900/40 border-b border-zinc-200/80 dark:border-zinc-800/80 py-3.5 px-6 flex flex-row items-center justify-between">
-          <CardTitle className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+        <CardHeader className=" border-b border-zinc-200/80 dark:border-zinc-800/80 py-2 px-6 flex flex-row items-center justify-between">
+          <CardTitle className=" font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <LayoutGrid className="h-4 w-4 text-orange-500" />
             <span className="uppercase tracking-wider font-extrabold">
-              Industry Specific Solutions & Capabilities
+              Industry Specific Solutions & Capabilities (ZIG ZAG design)
             </span>
           </CardTitle>
           <Button
             type="button"
             size="sm"
+            disabled={section3Cards.length >= 4}
             onClick={() => handleAddIndustrySection3Card(activeIndustryTab)}
-            className="bg-orange-600 hover:bg-orange-500 text-white font-bold  h-8 px-3 gap-1 cursor-pointer"
+            className={`font-bold h-8 px-3 gap-1 transition-all ${
+              section3Cards.length >= 4
+                ? "opacity-50 cursor-not-allowed bg-zinc-300 dark:bg-zinc-800 text-zinc-500"
+                : "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
+            }`}
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>Add Capability Card</span>
+            <span>Add Capability Card ({section3Cards.length}/4)</span>
           </Button>
         </CardHeader>
         <CardContent className="p-6 space-y-4">
@@ -348,7 +350,7 @@ export default function IndustriesPageCMS(props) {
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
                     <span className=" font-bold uppercase tracking-wider text-orange-500">
-                      Capability #{idx + 1}
+                      SOLUTION #{idx + 1}
                     </span>
                     <Button
                       type="button"
@@ -388,7 +390,7 @@ export default function IndustriesPageCMS(props) {
                       Capability Description
                     </label>
                     <textarea
-                      rows={3}
+                      rows={5}
                       value={card.desc || ""}
                       onChange={(e) =>
                         handleIndustrySection3CardChange(
@@ -410,41 +412,79 @@ export default function IndustriesPageCMS(props) {
       </Card>
 
       {/* ── SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
-      {!isControlled && (
-        <Card className="border-orange-200 dark:border-orange-950/60 bg-gradient-to-r from-orange-500/5 via-amber-500/5 to-orange-500/5 shadow-md">
-          <CardContent className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Save className="h-6 w-6 text-orange-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-zinc-900 dark:text-white text-sm">
-                  Save Industries Content Changes
-                </h4>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Persist all industry hero titles, subtitles, and capability cards to MongoDB.
-                </p>
-              </div>
+
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+        <div className="flex items-center gap-3">
+          <Save className="h-6 w-6 text-orange-500 shrink-0" />
+          <span className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            Save changes to persist all About Page CMS updates directly to
+            database.
+          </span>
+        </div>
+        <Button
+          type="button"
+          disabled={saving}
+          onClick={() => setShowConfirmModal(true)}
+          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-lg px-8 py-3 h-12 gap-2.5 cursor-pointer shadow-md w-full sm:w-auto shrink-0"
+        >
+          {saving ? (
+            <>
+              <Loader2 className="h-5 w-5 animate-spin" />
+              <span>Saving...</span>
+            </>
+          ) : (
+            <>
+              <Save className="h-5 w-5" />
+              <span>Save Changes</span>
+            </>
+          )}
+        </Button>
+      </div>
+
+      {/* ── CONFIRM SAVE MODAL ────────────────────────────────────────── */}
+
+      {showConfirmModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+          <div className="w-full max-w-sm bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 text-center space-y-4">
+            <div className="h-12 w-12 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 flex items-center justify-center mx-auto border border-orange-200 dark:border-orange-900">
+              <Save className="h-6 w-6" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="font-bold text-lg text-zinc-900 dark:text-white">
+                Confirm Save Changes?
+              </h3>
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                Are you sure to confirm changes? If saved, changes will go live.
+              </p>
             </div>
 
-            <Button
-              type="button"
-              disabled={saving}
-              onClick={handleSaveAll}
-              className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-orange-500/20 active:scale-95 transition-all cursor-pointer shrink-0"
-            >
-              {saving ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  <span>Saving...</span>
-                </>
-              ) : (
-                <>
-                  <Save className="h-4 w-4 mr-2" />
-                  <span>Save Changes</span>
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowConfirmModal(false)}
+                className="cursor-pointer font-semibold"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                onClick={() => {
+                  setShowConfirmModal(false);
+                  handleSaveAll();
+                }}
+                disabled={saving}
+                className="bg-orange-600 hover:bg-orange-500 text-white font-bold cursor-pointer min-w-24 shadow-sm"
+              >
+                {saving ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-white" />
+                ) : (
+                  "Yes, Confirm"
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
 
       <Toast

@@ -134,6 +134,38 @@ export async function getServicesPageCMSAction() {
   }
 }
 
+function sanitizeSolutionsCMSData(data) {
+  if (!data || typeof data !== "object") return {};
+  const cleaned = {};
+  Object.keys(data).forEach((key) => {
+    const item = data[key];
+    if (!item) return;
+    cleaned[key] = {
+      slides: (item.slides || []).map((s) => ({
+        title: s.title || s.heading || "",
+        description: s.description || s.desc || "",
+      })),
+      steps: (item.steps || []).map((s) => ({
+        title: s.title || s.label || s.stepTitle || "",
+        description: s.description || s.desc || "",
+      })),
+      section3Cards: (item.section3Cards || item.detailedRows || []).map(
+        (c) => ({
+          title: c.title || "",
+          description: c.description || c.desc || "",
+          tag: c.tag || "",
+          image: c.image || "",
+        }),
+      ),
+      tabs: (item.tabs || []).map((t) => ({
+        title: t.title || t.menuName || "",
+        description: t.description || t.desc || "",
+      })),
+    };
+  });
+  return cleaned;
+}
+
 /**
  * FETCH SOLUTIONS PAGE CMS DATA
  */
@@ -146,18 +178,8 @@ export async function getSolutionsPageCMSAction() {
     if (!doc) {
       return { success: true, data: {} };
     }
-    const data = JSON.parse(JSON.stringify(doc.solutionsCMSData || {}));
-    if (data && typeof data === "object") {
-      Object.keys(data).forEach((key) => {
-        if (data[key]?.hero) {
-          delete data[key].hero.tag;
-          delete data[key].hero.tagline;
-        }
-        delete data[key]?.badge;
-        delete data[key]?.tag;
-        delete data[key]?.tagline;
-      });
-    }
+    const rawData = JSON.parse(JSON.stringify(doc.solutionsCMSData || {}));
+    const data = sanitizeSolutionsCMSData(rawData);
     return {
       success: true,
       data,
@@ -241,7 +263,11 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
       );
     }
 
-    if (payload && payload.servicesCMSData && typeof payload.servicesCMSData === "object") {
+    if (
+      payload &&
+      payload.servicesCMSData &&
+      typeof payload.servicesCMSData === "object"
+    ) {
       Object.keys(payload.servicesCMSData).forEach((key) => {
         if (payload.servicesCMSData[key]?.hero) {
           delete payload.servicesCMSData[key].hero.tag;
@@ -251,16 +277,14 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
       });
     }
 
-    if (payload && payload.solutionsCMSData && typeof payload.solutionsCMSData === "object") {
-      Object.keys(payload.solutionsCMSData).forEach((key) => {
-        if (payload.solutionsCMSData[key]?.hero) {
-          delete payload.solutionsCMSData[key].hero.tag;
-          delete payload.solutionsCMSData[key].hero.tagline;
-        }
-        delete payload.solutionsCMSData[key]?.badge;
-        delete payload.solutionsCMSData[key]?.tag;
-        delete payload.solutionsCMSData[key]?.tagline;
-      });
+    if (
+      payload &&
+      payload.solutionsCMSData &&
+      typeof payload.solutionsCMSData === "object"
+    ) {
+      payload.solutionsCMSData = sanitizeSolutionsCMSData(
+        payload.solutionsCMSData,
+      );
     }
 
     const updateData = {

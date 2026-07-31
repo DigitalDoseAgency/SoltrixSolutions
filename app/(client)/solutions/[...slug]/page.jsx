@@ -109,10 +109,17 @@ export default function SolutionDetailPage() {
     stats:
       cmsSolution?.stats && cmsSolution.stats.length > 0
         ? cmsSolution.stats
-        : [],
+        : baseSolution?.stats || [],
     faqs:
-      cmsSolution?.faqs && cmsSolution.faqs.length > 0 ? cmsSolution.faqs : [],
-    section3Cards: baseSolution?.section3Cards || [],
+      cmsSolution?.faqs && cmsSolution.faqs.length > 0
+        ? cmsSolution.faqs
+        : baseSolution?.faqs || [],
+    section3Cards:
+      cmsSolution?.section3Cards && cmsSolution.section3Cards.length > 0
+        ? cmsSolution.section3Cards
+        : cmsSolution?.detailedRows && cmsSolution.detailedRows.length > 0
+          ? cmsSolution.detailedRows
+          : baseSolution?.section3Cards || baseSolution?.detailedRows || [],
     icon: iconMap[baseSolution?.icon] || null,
   };
 
@@ -778,7 +785,7 @@ export default function SolutionDetailPage() {
                             : "text-zinc-400 dark:text-zinc-550 group-hover:text-zinc-600 dark:group-hover:text-zinc-450"
                         }`}
                       >
-                        {step?.label}
+                        {step?.title}
                       </span>
                     </button>
                   );
@@ -799,7 +806,7 @@ export default function SolutionDetailPage() {
                     className="space-y-4"
                   >
                     <h3 className="text-xl md:text-4xl font-bold md:font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
-                      {solution.steps[activeStep]?.label}
+                      {solution.steps[activeStep]?.title}
                     </h3>
                     <p className="text-zinc-650 dark:text-zinc-400  leading-relaxed">
                       {solution.steps[activeStep]?.description}

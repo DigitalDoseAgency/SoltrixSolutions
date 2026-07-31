@@ -38,13 +38,11 @@ function getInitialSolutionsCMSData(dbData = {}) {
     const mergedSlides =
       dbSlides.length > 0
         ? dbSlides.map((s) => ({
-            title: s.title || "",
-            desc: s.desc || s.description || "",
+            title: s.title || s.heading || "",
             description: s.description || s.desc || "",
           }))
         : baseSlides.map((s) => ({
-            title: s.title || "",
-            desc: s.description || s.desc || "",
+            title: s.title || s.heading || "",
             description: s.description || s.desc || "",
           }));
 
@@ -53,78 +51,75 @@ function getInitialSolutionsCMSData(dbData = {}) {
     const mergedSteps =
       dbSteps.length > 0
         ? dbSteps.map((s) => ({
-            label: s.label || s.stepTitle || "",
-            title: s.title || "",
-            desc: s.desc || s.description || "",
+            title: s.title || s.label || s.stepTitle || "",
             description: s.description || s.desc || "",
           }))
         : baseSteps.map((s) => ({
-            label: s.label || s.stepTitle || "",
-            title: s.title || "",
-            desc: s.description || s.desc || "",
+            title: s.title || s.label || s.stepTitle || "",
             description: s.description || s.desc || "",
           }));
 
+    const baseCards = base.section3Cards || base.detailedRows || [];
+    const dbCards = db.section3Cards || db.detailedRows || [];
+    const mergedCards =
+      dbCards.length > 0
+        ? dbCards.map((c) => ({
+            title: c.title || "",
+            description: c.description || c.desc || "",
+            tag: c.tag || "",
+            image: c.image || "",
+          }))
+        : baseCards.map((c) => ({
+            title: c.title || "",
+            description: c.description || c.desc || "",
+            tag: c.tag || "",
+            image: c.image || "",
+          }));
+
+    const baseTabs = base.tabs || [];
+    const dbTabs = db.tabs || [];
+    const mergedTabs =
+      dbTabs.length > 0
+        ? dbTabs.map((t) => ({
+            title: t.title || t.menuName || "",
+            description: t.description || t.desc || "",
+          }))
+        : baseTabs.map((t) => ({
+            title: t.title || t.menuName || "",
+            description: t.description || t.desc || "",
+          }));
+
     merged[key] = {
-      ...base,
-      ...db,
-      name: db.name || db.title || base.title || key,
-      hero: {
-        heading:
-          db.hero?.heading ||
-          db.hero?.title ||
-          db.whyChooseTitle ||
-          base.whyChooseTitle ||
-          "",
-        title:
-          db.hero?.title ||
-          db.hero?.heading ||
-          db.whyChooseTitle ||
-          base.whyChooseTitle ||
-          "",
-        description: db.hero?.description || db.hero?.subtitle || "",
-        subtitle: db.hero?.subtitle || db.hero?.description || "",
-      },
       slides: mergedSlides,
       steps: mergedSteps,
-      section3Cards:
-        db.section3Cards ||
-        (base.detailedRows
-          ? base.detailedRows.map((r) => ({
-              title: r.title || "",
-              desc: r.description || "",
-            }))
-          : []),
-      sectionFourHeading:
-        db.sectionFourHeading !== undefined
-          ? db.sectionFourHeading
-          : base.sectionFourHeading || "",
-      sectionFourSubheading:
-        db.sectionFourSubheading !== undefined
-          ? db.sectionFourSubheading
-          : base.sectionFourSubheading || "",
-      tabs:
-        db.tabs && db.tabs.length > 0
-          ? db.tabs.map((t) => ({
-              menuName: t.menuName || t.name || "",
-              title: t.title || "",
-              desc: t.desc || t.description || "",
-              description: t.description || t.desc || "",
-            }))
-          : base.tabs
-            ? base.tabs.map((t) => ({
-                menuName: t.menuName || t.name || "",
-                title: t.title || "",
-                desc: t.description || t.desc || "",
-                description: t.description || t.desc || "",
-              }))
-            : [],
+      section3Cards: mergedCards,
+      tabs: mergedTabs,
     };
   });
 
   Object.keys(dbData || {}).forEach((key) => {
     if (!merged[key]) {
-      merged[key] = dbData[key];
+      const db = dbData[key] || {};
+      merged[key] = {
+        slides: (db.slides || []).map((s) => ({
+          title: s.title || s.heading || "",
+          description: s.description || s.desc || "",
+        })),
+        steps: (db.steps || []).map((s) => ({
+          title: s.title || s.label || s.stepTitle || "",
+          description: s.description || s.desc || "",
+        })),
+        section3Cards: (db.section3Cards || db.detailedRows || []).map((c) => ({
+          title: c.title || "",
+          description: c.description || c.desc || "",
+          tag: c.tag || "",
+          image: c.image || "",
+        })),
+        tabs: (db.tabs || []).map((t) => ({
+          title: t.title || t.menuName || "",
+          description: t.description || t.desc || "",
+        })),
+      };
     }
   });
 
@@ -166,47 +161,6 @@ export default function SolutionsPageCMS(props) {
   const solutionsCMSData = isControlled
     ? props.solutionsCMSData || {}
     : localData || {};
-
-  const handleSolutionHeroChange = isControlled
-    ? props.handleSolutionHeroChange
-    : (solutionSlug, field, value) => {
-        setLocalData((prev) => {
-          const currentSolution = prev[solutionSlug] || {};
-          const currentHero = currentSolution.hero || {};
-          const updatedHero = {
-            ...currentHero,
-            [field]: value,
-          };
-          if (field === "heading") {
-            updatedHero.title = value;
-          }
-          if (field === "title") {
-            updatedHero.heading = value;
-          }
-          if (field === "description") {
-            updatedHero.subtitle = value;
-          }
-          if (field === "subtitle") {
-            updatedHero.description = value;
-          }
-
-          return {
-            ...prev,
-            [solutionSlug]: {
-              ...currentSolution,
-              hero: updatedHero,
-              whyChooseTitle:
-                field === "heading" || field === "title"
-                  ? value
-                  : currentSolution.whyChooseTitle,
-              sectionFourSubheading:
-                field === "description" || field === "subtitle"
-                  ? value
-                  : currentSolution.sectionFourSubheading,
-            },
-          };
-        });
-      };
 
   const handleSolutionSlideChange = isControlled
     ? props.handleSolutionSlideChange
@@ -268,7 +222,6 @@ export default function SolutionsPageCMS(props) {
 
           const newSlide = {
             title: "New Hero Slide Title",
-            desc: "Describe workflow features and benefits...",
             description: "Describe workflow features and benefits...",
           };
           return {
@@ -318,18 +271,19 @@ export default function SolutionsPageCMS(props) {
           if (!updatedSteps[stepIdx]) {
             updatedSteps[stepIdx] = {};
           }
-          if (field === "desc" || field === "description") {
-            updatedSteps[stepIdx] = {
-              ...updatedSteps[stepIdx],
-              desc: value,
-              description: value,
-            };
-          } else {
-            updatedSteps[stepIdx] = {
-              ...updatedSteps[stepIdx],
-              [field]: value,
-            };
-          }
+          const targetField =
+            field === "desc" || field === "description"
+              ? "description"
+              : field === "label" || field === "stepTitle" || field === "title"
+                ? "title"
+                : field;
+          updatedSteps[stepIdx] = {
+            ...updatedSteps[stepIdx],
+            [targetField]: value,
+          };
+          delete updatedSteps[stepIdx].desc;
+          delete updatedSteps[stepIdx].label;
+          delete updatedSteps[stepIdx].stepTitle;
 
           return {
             ...prev,
@@ -358,9 +312,7 @@ export default function SolutionsPageCMS(props) {
           }
 
           const newStep = {
-            label: `Step 0${currentSteps.length + 1}`,
             title: "New Process Step",
-            desc: "Describe step details...",
             description: "Describe step details...",
           };
           return {
@@ -411,25 +363,19 @@ export default function SolutionsPageCMS(props) {
           if (!updatedCards[cardIdx]) {
             updatedCards[cardIdx] = {};
           }
-          if (field === "desc" || field === "description") {
-            updatedCards[cardIdx] = {
-              ...updatedCards[cardIdx],
-              desc: value,
-              description: value,
-            };
-          } else {
-            updatedCards[cardIdx] = {
-              ...updatedCards[cardIdx],
-              [field]: value,
-            };
-          }
+          const targetField =
+            field === "desc" || field === "description" ? "description" : field;
+          updatedCards[cardIdx] = {
+            ...updatedCards[cardIdx],
+            [targetField]: value,
+          };
+          delete updatedCards[cardIdx].desc;
 
           return {
             ...prev,
             [solutionSlug]: {
               ...currentSolution,
               section3Cards: updatedCards,
-              detailedRows: updatedCards,
             },
           };
         });
@@ -454,7 +400,6 @@ export default function SolutionsPageCMS(props) {
 
           const newCard = {
             title: "New Solution Feature Overview",
-            desc: "Describe workflow design, architecture and benefits...",
             description:
               "Describe workflow design, architecture and benefits...",
             image: "",
@@ -464,7 +409,6 @@ export default function SolutionsPageCMS(props) {
             [solutionSlug]: {
               ...currentSolution,
               section3Cards: [...currentCards, newCard],
-              detailedRows: [...currentCards, newCard],
             },
           };
         });
@@ -493,7 +437,6 @@ export default function SolutionsPageCMS(props) {
             [solutionSlug]: {
               ...currentSolution,
               section3Cards: updated,
-              detailedRows: updated,
             },
           };
         });
@@ -510,24 +453,18 @@ export default function SolutionsPageCMS(props) {
           if (!updatedTabs[tabIdx]) {
             updatedTabs[tabIdx] = {};
           }
-          if (field === "desc" || field === "description") {
-            updatedTabs[tabIdx] = {
-              ...updatedTabs[tabIdx],
-              desc: value,
-              description: value,
-            };
-          } else if (field === "title") {
-            updatedTabs[tabIdx] = {
-              ...updatedTabs[tabIdx],
-              title: value,
-              menuName: value,
-            };
-          } else {
-            updatedTabs[tabIdx] = {
-              ...updatedTabs[tabIdx],
-              [field]: value,
-            };
-          }
+          const targetField =
+            field === "desc" || field === "description"
+              ? "description"
+              : field === "menuName" || field === "title"
+                ? "title"
+                : field;
+          updatedTabs[tabIdx] = {
+            ...updatedTabs[tabIdx],
+            [targetField]: value,
+          };
+          delete updatedTabs[tabIdx].desc;
+          delete updatedTabs[tabIdx].menuName;
 
           return {
             ...prev,
@@ -556,9 +493,7 @@ export default function SolutionsPageCMS(props) {
           }
 
           const newTab = {
-            menuName: `New Tab 0${currentTabs.length + 1}`,
             title: "New Feature Tab Title",
-            desc: "Describe interactive workflow features and benefits...",
             description:
               "Describe interactive workflow features and benefits...",
           };
