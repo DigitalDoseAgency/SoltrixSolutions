@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createContactAction } from "@/actions/contact";
-import { ArrowRight, Sparkles, Send, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Send, CheckCircle2 } from "lucide-react";
 
 export default function CTA() {
   const [formData, setFormData] = useState({

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { createContactAction } from "@/actions/contact";
-import { CheckCircle, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -51,7 +51,7 @@ export default function ContactForm() {
       } else {
         setError(result?.error || "Something went wrong. Please try again.");
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred. Please try again later.");
     } finally {
       setLoading(false);

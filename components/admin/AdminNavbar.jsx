@@ -1,17 +1,31 @@
 "use client";
 
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { RefreshCw } from "lucide-react";
 
 export default function AdminNavbar() {
   const { user } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const handleRefresh = () => {
+    setIsRefreshing(true);
+    router.refresh();
+    setTimeout(() => setIsRefreshing(false), 750);
+  };
 
   // Clean title based on active path
   const getPageTitle = () => {
     switch (pathname) {
       case "/admin":
         return "Dashboard Overview";
+      case "/admin/career":
+        return "Career CMS Control";
+      case "/admin/career/applications":
+        return "Job Applications CMS";
       case "/admin/blog":
         return "Blog CMS Control";
       case "/admin/cms":
@@ -35,7 +49,22 @@ export default function AdminNavbar() {
       </div>
 
       {/* User Actions */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
+        {/* Global Refresh Button */}
+        <button
+          onClick={handleRefresh}
+          disabled={isRefreshing}
+          title="Refresh active page data"
+          className="p-2 sm:px-3 sm:py-1.5 rounded-xl text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-800 transition-all cursor-pointer flex items-center gap-2 text-xs font-bold"
+        >
+          <RefreshCw
+            className={`w-3.5 h-3.5 text-orange-500 ${
+              isRefreshing ? "animate-spin" : ""
+            }`}
+          />
+          <span className="hidden sm:inline">Refresh</span>
+        </button>
+
         <div className="flex flex-col text-right">
           <span className="font-semibold text-zinc-900 dark:text-zinc-100">
             {user?.name || "Administrator"}

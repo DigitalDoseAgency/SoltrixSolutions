@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   BarChart3,
   Compass,
@@ -15,12 +14,10 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
-  ChevronDown,
   FolderCheck,
   Users,
   Laptop,
   Trophy,
-  Award,
   Briefcase,
 } from "lucide-react";
 
@@ -134,7 +131,7 @@ export function ServiceCapabilities({ capabilities }) {
   if (!capabilities || capabilities.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-24 bg-zinc-50/50 dark:bg-zinc-950/40 relative overflow-hidden">
+    <section className="py-10 md:py-24 bg-zinc-50/50 dark:bg-zinc-950/40 relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
@@ -217,15 +214,19 @@ export function ServiceShowcaseTabs({
 
   if (!sectionFourTabs || sectionFourTabs.length === 0) return null;
 
+  const activeTabData = sectionFourTabs[activeTab] || sectionFourTabs[0];
+  const ActiveIcon =
+    sectionFourIcons[activeTab % sectionFourIcons.length] || Briefcase;
+
   return (
-    <section className="py-20 md:py-28 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden">
+    <section className="py-10 md:py-28 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
       <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] rounded-full bg-orange-500/5 dark:bg-orange-500/10 blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/3 -right-40 w-[500px] h-[500px] rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-[140px] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
         {(sectionFourHeading || sectionFourSubheading) && (
-          <div className="max-w-4xl mx-auto text-center mb-16 lg:mb-20">
+          <div className="max-w-4xl mx-auto text-center mb-4 lg:mb-20">
             {sectionFourHeading && (
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
                 {sectionFourHeading}
@@ -239,13 +240,13 @@ export function ServiceShowcaseTabs({
           </div>
         )}
 
-        {/* Mobile View */}
-        <div className="flex lg:hidden overflow-x-auto snap-x snap-mandatory gap-4 pb-6 px-1 scrollbar-none -mx-2">
+        {/* Mobile View Tab Selector Buttons */}
+        <div className="flex lg:hidden overflow-x-auto snap-x snap-mandatory gap-3 pb-4 px-1 scrollbar-none -mx-2 mb-6">
           {sectionFourTabs.map((tab, idx) => (
             <button
               key={idx}
               onClick={() => setActiveTab(idx)}
-              className={`snap-center flex-shrink-0 px-5 py-3 rounded-2xl font-extrabold transition-all duration-300 border ${
+              className={`snap-center flex-shrink-0 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl font-bold transition-all duration-300 border text-sm sm:text-base cursor-pointer ${
                 activeTab === idx
                   ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white border-transparent shadow-lg shadow-orange-500/20"
                   : "bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800"
@@ -254,6 +255,35 @@ export function ServiceShowcaseTabs({
               {tab.menuName || tab.title}
             </button>
           ))}
+        </div>
+
+        {/* Mobile View Tab Content Showcase */}
+        <div className="block lg:hidden">
+          <div
+            key={`mobile-${activeTab}`}
+            className="relative p-6 sm:p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800/80 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col justify-between transition-all duration-300"
+          >
+            <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-orange-500/5 dark:bg-orange-500/10 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-3xl pointer-events-none" />
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600" />
+
+            <div className="relative z-10">
+              <div className="flex items-start gap-4 ">
+                <div className="p-3.5 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 text-white shadow-xl shadow-orange-500/30 flex-shrink-0">
+                  <ActiveIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
+                    {activeTabData.title || activeTabData.menuName}
+                  </h3>
+                  <div className="w-14 h-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mt-2" />
+                </div>
+              </div>
+              <p className="text-sm sm:text-base text-zinc-650 dark:text-zinc-300 leading-relaxed font-normal">
+                {activeTabData.description || activeTabData.content}
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Desktop View */}
@@ -300,42 +330,32 @@ export function ServiceShowcaseTabs({
             })}
           </div>
 
-          <div className="col-span-7  flex flex-col">
-            {(() => {
-              const activeTabData =
-                sectionFourTabs[activeTab] || sectionFourTabs[0];
-              const ActiveIcon =
-                sectionFourIcons[activeTab % sectionFourIcons.length] ||
-                Briefcase;
+          <div className="col-span-7 flex flex-col">
+            <div
+              key={`desktop-${activeTab}`}
+              className="relative p-8 lg:p-11 rounded-3xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800/80 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col justify-between"
+            >
+              <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-orange-500/5 dark:bg-orange-500/10 blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-3xl pointer-events-none" />
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600" />
 
-              return (
-                <div
-                  key={activeTab}
-                  className="relative p-8 lg:p-11 rounded-3xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800/80 shadow-xl dark:shadow-2xl overflow-hidden flex flex-col justify-between"
-                >
-                  <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-orange-500/5 dark:bg-orange-500/10 blur-3xl pointer-events-none" />
-                  <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-3xl pointer-events-none" />
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600" />
-
-                  <div className="relative z-10 my-auto">
-                    <div className="flex items-start gap-5 mb-6">
-                      <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 text-white shadow-xl shadow-orange-500/30 flex-shrink-0">
-                        <ActiveIcon className="w-8 h-8" />
-                      </div>
-                      <div>
-                        <h3 className="text-2xl lg:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
-                          {activeTabData.title || activeTabData.menuName}
-                        </h3>
-                        <div className="w-16 h-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mt-3" />
-                      </div>
-                    </div>
-                    <p className="text-base lg:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-normal mb-8">
-                      {activeTabData.description || activeTabData.content}
-                    </p>
+              <div className="relative z-10 my-auto">
+                <div className="flex items-start gap-5 mb-6">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 text-white shadow-xl shadow-orange-500/30 flex-shrink-0">
+                    <ActiveIcon className="w-8 h-8" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl lg:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
+                      {activeTabData.title || activeTabData.menuName}
+                    </h3>
+                    <div className="w-16 h-1 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full mt-3" />
                   </div>
                 </div>
-              );
-            })()}
+                <p className="text-base lg:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-normal mb-8">
+                  {activeTabData.description || activeTabData.content}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -349,7 +369,7 @@ export function ServiceApproachStepper({ sectionSixSteps }) {
   if (!sectionSixSteps || sectionSixSteps.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-24 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden border-t border-zinc-200/50 dark:border-zinc-800/60">
+    <section className="py-10 md:py-24 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden border-t border-zinc-200/50 dark:border-zinc-800/60">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
 
       <div className="mx-auto max-w-6xl px-6 lg:px-8 relative z-10 w-full">

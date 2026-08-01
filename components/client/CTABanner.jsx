@@ -16,7 +16,7 @@ export default function CTABanner({
   secondaryButtonLink,
 }) {
   return (
-    <section className="relative py-12 lg:py-20 overflow-hidden bg-transparent">
+    <section className="relative py-8 lg:py-20 overflow-hidden bg-transparent">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Animated Border Beam Outer Wrapper */}
         <div className="relative rounded-3xl p-[1.5px] overflow-hidden group shadow-2xl shadow-orange-500/10">

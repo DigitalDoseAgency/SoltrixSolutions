@@ -4,11 +4,9 @@ import React from "react";
 import Image from "next/image";
 import {
   ArrowRight,
-  Sparkles,
   Users,
   Award,
   ShieldCheck,
-  ChevronDown,
 } from "lucide-react";
 
 export default function CareerHero() {

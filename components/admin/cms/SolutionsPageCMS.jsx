@@ -5,11 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
-  Workflow,
-  FileText,
   Layers,
-  Heading,
-  Eye,
   Sliders,
   Sparkles,
   Footprints,
@@ -18,8 +14,6 @@ import {
   LayoutGrid,
   Loader2,
   Save,
-  CheckCircle2,
-  AlertCircle,
 } from "lucide-react";
 import { getSolutionsPageCMSAction, saveCMSAction } from "@/actions/cms";
 import baseSolutionsData from "@/app/(client)/solutions/_data/solution.json";

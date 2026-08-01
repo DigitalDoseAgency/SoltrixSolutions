@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 import { getHomePageCMSAction } from "@/actions/cms";
 
 export default function Testimonials() {
@@ -26,10 +26,10 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 py-20 sm:py-28 overflow-x-clip">
+    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 pb-10 md:py-20 overflow-x-clip">
       <div className="mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-4 lg:mb-20">
           <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
             Feedback That <span className="text-orange-500">Matters</span>
           </h2>
@@ -51,7 +51,6 @@ export default function Testimonials() {
 
 function TestimonialCard({ rev, index }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
 
   // Gradient themes based on card index
@@ -98,8 +97,6 @@ function TestimonialCard({ rev, index }) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       className={`relative group flex flex-col justify-between p-6 sm:p-8 pt-20 sm:pt-24 rounded-[32px] bg-white/70 dark:bg-zinc-900/50 border ${borderClass} hover:shadow-2xl transition-all duration-500 select-none overflow-visible min-h-[360px] sm:min-h-[380px] w-[85vw] max-w-[340px] sm:max-w-[380px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink`}
     >
       {/* Interactive Background Glow layer */}

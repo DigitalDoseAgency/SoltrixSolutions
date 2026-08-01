@@ -12,7 +12,6 @@ import {
   Loader2,
   Save,
   Trash2,
-  AlertTriangle,
   Plus,
 } from "lucide-react";
 import { getServicesPageCMSAction, saveCMSAction } from "@/actions/cms";
@@ -145,18 +144,6 @@ export default function ServicesPageCMS(props) {
               ...prev[serviceSlug]?.hero,
               [field]: value,
             },
-          },
-        }));
-      };
-
-  const handleSectionFourChange = isControlled
-    ? props.handleSectionFourChange
-    : (serviceSlug, field, value) => {
-        setLocalData((prev) => ({
-          ...prev,
-          [serviceSlug]: {
-            ...prev[serviceSlug],
-            [field]: value,
           },
         }));
       };

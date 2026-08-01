@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
               "Invalid email address or password. Please try again.",
           };
         }
-      } catch (err) {
+      } catch {
         return {
           success: false,
           error: "An unexpected error occurred. Please try again.",

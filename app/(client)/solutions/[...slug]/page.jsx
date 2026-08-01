@@ -10,7 +10,6 @@ import {
   Cpu,
   Layers,
   ArrowRight,
-  Play,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -127,7 +126,6 @@ export default function SolutionDetailPage() {
   const [activeTab, setActiveTab] = React.useState(0);
   const [activeStep, setActiveStep] = React.useState(0);
   const [isStepAutoplayPaused, setIsStepAutoplayPaused] = React.useState(false);
-  const [openFaq, setOpenFaq] = React.useState(null);
 
   const section3Cards = solution.section3Cards;
 
@@ -188,7 +186,6 @@ export default function SolutionDetailPage() {
     setActiveTab(0);
     setActiveStep(0);
     setIsStepAutoplayPaused(false);
-    setOpenFaq(null);
   }
 
   // Glow colors for category hero backgrounds
@@ -228,30 +225,10 @@ export default function SolutionDetailPage() {
     progressBg: "from-amber-800 to-amber-500",
   };
 
-  // Animation variants
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
   return (
     <div className="flex-1 bg-white dark:bg-zinc-955 overflow-hidden font-sans">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-28 pb-20 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white overflow-hidden">
+      <section className="relative pt-28 pb-10 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white overflow-hidden">
         {/* Fine background grid with fading mask */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_90%)]" />
 
@@ -296,10 +273,10 @@ export default function SolutionDetailPage() {
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full flex flex-col items-start"
                   >
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
+                    <h1 className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
                       {solution.slides[activeSlide]?.title}
                     </h1>
-                    <p className=" text-lg md:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
+                    <p className="text-sm md:text-lg md:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
                       {solution.slides[activeSlide]?.description}
                     </p>
 
@@ -368,7 +345,7 @@ export default function SolutionDetailPage() {
 
       {/* NEW: WHY CHOOSE STATS SECTION */}
       {solution.stats && solution.stats.length > 0 && (
-        <section className="py-12 md:py-18  dark:bg-zinc-955/20  relative overflow-hidden">
+        <section className="py-10 md:py-18  dark:bg-zinc-955/20  relative overflow-hidden">
           {/* Subtle grid background */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_90%)]" />
 
@@ -440,7 +417,7 @@ export default function SolutionDetailPage() {
       {/* 2. OVERVIEW & FEATURES (ALTERNATING ZIG-ZAG LAYOUT) */}
       <section
         id="overview-details"
-        className="py-12 md:py-24 relative overflow-hidden"
+        className="py-10 md:py-24 relative overflow-hidden"
       >
         {/* Modern Dynamic Background Design */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -567,10 +544,10 @@ export default function SolutionDetailPage() {
                       viewport={{ once: true, margin: "-100px" }}
                       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <h3 className="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-5 leading-tight">
+                      <h3 className="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-2 md:mb-5 leading-tight">
                         {row.title}
                       </h3>
-                      <p className="text-xl lg:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed font-medium">
+                      <p className=" lg:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed font-medium">
                         {row.description}
                       </p>
                     </motion.div>
@@ -604,14 +581,14 @@ export default function SolutionDetailPage() {
       </section>
 
       {/* 3. DEMO ACTION TAB SECTION */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-zinc-50/90 via-white to-zinc-50/90 dark:from-zinc-950 dark:via-zinc-900/60 dark:to-zinc-950 text-zinc-900 dark:text-white overflow-hidden relative ">
+      <section className="py-10 md:py-24 bg-gradient-to-b from-zinc-50/90 via-white to-zinc-50/90 dark:from-zinc-950 dark:via-zinc-900/60 dark:to-zinc-950 text-zinc-900 dark:text-white overflow-hidden relative ">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
           {/* Section Header */}
-          <div className="max-w-4xl mx-auto text-center mb-12 md:mb-16">
+          <div className="max-w-4xl mx-auto text-center mb-6 md:mb-16">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
               {solution.sectionFourHeading}
             </h2>
-            <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium max-w-3xl mx-auto">
+            <p className="md:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium max-w-3xl mx-auto">
               {solution.sectionFourSubheading}
             </p>
           </div>
@@ -635,7 +612,7 @@ export default function SolutionDetailPage() {
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <span className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white py-2 max-sm:text-sm font-bold uppercase tracking-wide px-4 text-center truncate shadow-md shadow-orange-500/20">
-                  {solution.tabs[activeTab]?.menuName}
+                  {solution.tabs[activeTab]?.title}
                 </span>
                 <button
                   onClick={() =>
@@ -661,7 +638,7 @@ export default function SolutionDetailPage() {
                           : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
                       }`}
                     >
-                      {tab?.menuName}
+                      {tab?.title}
                     </button>
                   ))}
                 </div>
@@ -669,7 +646,7 @@ export default function SolutionDetailPage() {
 
               {/* Tab Content Card */}
               <div className="w-full bg-white/80 dark:bg-zinc-900/60 border-2 border-orange-500 dark:border-orange-500/30 p-8 sm:p-12 rounded-3xl mt-6 md:mt-10 backdrop-blur-xl relative overflow-hidden shadow-[0_10px_40px_rgba(249,115,22,0.12)] dark:shadow-[0_0_35px_rgba(249,115,22,0.15)] transition-all duration-300">
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-16 items-center">
                   {/* Left: text content */}
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -682,7 +659,7 @@ export default function SolutionDetailPage() {
                       <h3 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-5 leading-tight">
                         {solution.tabs[activeTab]?.title}
                       </h3>
-                      <p className="text-lg md:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-medium">
+                      <p className=" md:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-medium">
                         {solution.tabs[activeTab]?.description}
                       </p>
                     </motion.div>
@@ -702,7 +679,7 @@ export default function SolutionDetailPage() {
         <section
           onMouseEnter={() => setIsStepAutoplayPaused(true)}
           onMouseLeave={() => setIsStepAutoplayPaused(false)}
-          className="py-12 md:py-18  dark:bg-zinc-955  relative overflow-hidden"
+          className="pt-10 md:py-18  dark:bg-zinc-955  relative overflow-hidden"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
             {/* Header */}
@@ -803,7 +780,7 @@ export default function SolutionDetailPage() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.3 }}
-                    className="space-y-4"
+                    className="space-y-2 lg:space-y-4"
                   >
                     <h3 className="text-xl md:text-4xl font-bold md:font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
                       {solution.steps[activeStep]?.title}

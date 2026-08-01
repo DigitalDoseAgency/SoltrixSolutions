@@ -105,6 +105,29 @@ export default function Sidebar() {
       ),
     },
     {
+      name: "Career Management",
+      href: "/admin/career",
+      icon: (
+        <svg
+          className="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M20.25 14.15v4.25c0 .621-.504 1.125-1.125 1.125H4.875A1.125 1.125 0 013.75 18.4V14.15m16.5 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 14.15m16.5 0V7.125a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 7.125v7.025m10.5-9.75V3.75a1.125 1.125 0 00-1.125-1.125h-2.25A1.125 1.125 0 009 3.75v1.125"
+          />
+        </svg>
+      ),
+      submenu: [
+        { name: "Job Openings", href: "/admin/career" },
+        { name: "Job Applications", href: "/admin/career/applications" },
+      ],
+    },
+    {
       name: "Settings",
       href: "/admin/settings",
       icon: (
@@ -146,24 +169,72 @@ export default function Sidebar() {
         {/* Sidebar Nav */}
         <nav className="p-4 space-y-1">
           {links.map((link) => {
-            const isActive = pathname === link.href;
+            const hasSubmenu = Array.isArray(link.submenu);
+            const isParentActive =
+              pathname === link.href ||
+              (hasSubmenu && link.submenu.some((sub) => pathname === sub.href));
+
             return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 font-medium transition-colors ${
-                  isActive
-                    ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-50"
-                    : "text-zinc-655 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
-                }`}
-              >
-                <span
-                  className={isActive ? "text-orange-500" : "text-zinc-400"}
+              <div key={link.name} className="space-y-1">
+                <Link
+                  href={link.href}
+                  className={`flex items-center justify-between rounded-lg px-3 py-2 font-medium transition-colors ${
+                    isParentActive
+                      ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-50"
+                      : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+                  }`}
                 >
-                  {link.icon}
-                </span>
-                {link.name}
-              </Link>
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={
+                        isParentActive ? "text-orange-500" : "text-zinc-400"
+                      }
+                    >
+                      {link.icon}
+                    </span>
+                    <span>{link.name}</span>
+                  </div>
+                  {hasSubmenu && (
+                    <svg
+                      className={`w-4 h-4 text-zinc-400 transition-transform ${
+                        isParentActive ? "rotate-90 text-orange-500" : ""
+                      }`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  )}
+                </Link>
+
+                {/* Submenu links */}
+                {hasSubmenu && isParentActive && (
+                  <div className="pl-9 pr-2 space-y-1 py-1 border-l-2 border-orange-500/20 ml-4">
+                    {link.submenu.map((sub) => {
+                      const isSubActive = pathname === sub.href;
+                      return (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          className={`block rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                            isSubActive
+                              ? "bg-orange-50 text-orange-600 dark:bg-orange-950/40 dark:text-orange-400 font-bold"
+                              : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-900"
+                          }`}
+                        >
+                          {sub.name}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             );
           })}
         </nav>

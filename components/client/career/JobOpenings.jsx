@@ -1,46 +1,60 @@
 "use client";
 
-import React, { useState } from "react";
-import { OPEN_POSITIONS } from "./careerData";
-import ApplyModal from "./ApplyModal";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { getAllJobsAction } from "@/actions/job";
 import {
   Search,
-  MapPin,
-  Briefcase,
-  Clock,
-  DollarSign,
   Filter,
   Sparkles,
   ArrowUpRight,
-  CheckCircle2,
 } from "lucide-react";
 
 export default function JobOpenings() {
+  const [positions, setPositions] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedDept, setSelectedDept] = useState("All");
   const [selectedExp, setSelectedExp] = useState("All");
   const [selectedLoc, setSelectedLoc] = useState("All");
   const [selectedType, setSelectedType] = useState("All");
 
-  const [selectedJobForModal, setSelectedJobForModal] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  useEffect(() => {
+    async function fetchJobsFromDb() {
+      try {
+        const res = await getAllJobsAction();
+        if (res?.success && Array.isArray(res.jobs)) {
+          const activeJobs = res.jobs.filter(
+            (j) => (j.status || "active") === "active"
+          );
+          setPositions(activeJobs);
+        } else {
+          setPositions([]);
+        }
+      } catch (err) {
+        console.error("Failed to fetch jobs from DB in JobOpenings:", err);
+        setPositions([]);
+      }
+    }
+    fetchJobsFromDb();
+  }, []);
 
   // Extract unique departments, locations, types
   const departments = [
     "All",
-    ...Array.from(new Set(OPEN_POSITIONS.map((j) => j.department))),
+    ...Array.from(new Set(positions.map((j) => j.department).filter(Boolean))),
   ];
   const locations = ["All", "Remote", "Hybrid", "On-site"];
   const experiences = ["All", "Mid-Level", "Senior", "Lead / Executive"];
   const types = ["All", "Full-time", "Contract"];
 
   // Filtering Logic
-  const filteredJobs = OPEN_POSITIONS.filter((job) => {
+  const filteredJobs = positions.filter((job) => {
     const matchesSearch =
       job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      job.skills.some((s) =>
-        s.toLowerCase().includes(searchTerm.toLowerCase()),
-      ) ||
+      (Array.isArray(job.skills) &&
+        job.skills.some((s) =>
+          s.toLowerCase().includes(searchTerm.toLowerCase())
+        )) ||
       job.department.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesDept =
@@ -58,7 +72,9 @@ export default function JobOpenings() {
     const matchesExp =
       selectedExp === "All"
         ? true
-        : job.experience.toLowerCase().includes(selectedExp.toLowerCase());
+        : (job.experience || "")
+            .toLowerCase()
+            .includes(selectedExp.toLowerCase());
 
     const matchesType = selectedType === "All" || job.type === selectedType;
 
@@ -242,84 +258,24 @@ export default function JobOpenings() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredJobs.map((job) => (
-              <div
-                key={job.id}
-                className="bg-slate-50/80 dark:bg-slate-800/60 backdrop-blur-md p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-700/80 hover:border-orange-500/50 hover:bg-slate-100/90 dark:hover:bg-slate-800/90 shadow-md transition-all duration-300 group flex flex-col justify-between gap-6"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredJobs.map((job, idx) => (
+              <Link
+                key={job._id || job.id || `job-${idx}`}
+                href={`/career/${job._id || job.id}`}
+                className="group relative bg-slate-50/80 dark:bg-slate-900/60 backdrop-blur-md p-6 sm:p-7 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-orange-500/50 hover:bg-white dark:hover:bg-slate-850 shadow-sm hover:shadow-xl transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer"
               >
-                {/* Role Details */}
-                <div className="space-y-3 flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-2.5">
-                    <span className="px-3 py-1 bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 rounded-full text-xs font-bold uppercase tracking-wider">
-                      {job.department}
-                    </span>
-                    <span className="px-3 py-1 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-full text-xs font-medium">
-                      {job.type}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                    {job.title}
-                  </h3>
-
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed line-clamp-3">
-                    {job.description}
-                  </p>
-
-                  {/* Badges & Meta */}
-                  <div className="flex flex-wrap items-center gap-y-2 gap-x-4 pt-2 text-xs text-slate-600 dark:text-slate-400">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400" />{" "}
-                      {job.location}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Briefcase className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400" />{" "}
-                      {job.experience}
-                    </span>
-                    <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
-                      <DollarSign className="w-3.5 h-3.5" /> {job.salary}
-                    </span>
-                  </div>
-
-                  {/* Required Skill Badges */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {job.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-0.5 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 rounded-md text-[11px] font-medium border border-slate-200 dark:border-slate-700/60"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors line-clamp-2">
+                  {job.title}
+                </h3>
+                <div className="w-10 h-10 rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400 group-hover:bg-orange-500 group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-300 shadow-sm">
+                  <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
-
-                {/* Bottom Card Footer with Apply Trigger & Posted Date */}
-                <div className="pt-4 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-between gap-4 mt-auto">
-                  <span className="text-xs text-slate-500">
-                    Posted {job.postedDate}
-                  </span>
-                  <button
-                    onClick={() => handleOpenApplyModal(job)}
-                    className="px-6 py-3 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 flex items-center justify-center gap-2 transition-all duration-300 group/btn cursor-pointer"
-                  >
-                    <span>Apply Now</span>
-                    <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                  </button>
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
       </div>
-
-      {/* Apply Modal */}
-      <ApplyModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        job={selectedJobForModal}
-      />
     </section>
   );
 }

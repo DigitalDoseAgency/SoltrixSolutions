@@ -128,35 +128,6 @@ export default function HomePageCMS(props) {
         });
       };
 
-  const handleAddUsp = isControlled
-    ? props.handleAddUsp
-    : (solIndex) => {
-        setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : [];
-          const updated = [...base];
-          const sol = { ...updated[solIndex] };
-          const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
-          usps.push({ label: "Title", text: "Content description..." });
-          sol.usps = usps;
-          updated[solIndex] = sol;
-          return updated;
-        });
-      };
-
-  const handleRemoveUsp = isControlled
-    ? props.handleRemoveUsp
-    : (solIndex, uspIndex) => {
-        setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : [];
-          const updated = [...base];
-          const sol = { ...updated[solIndex] };
-          const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
-          sol.usps = usps.filter((_, idx) => idx !== uspIndex);
-          updated[solIndex] = sol;
-          return updated;
-        });
-      };
-
   const handleSaveAll = async () => {
     setSaving(true);
     setSaveMsg(null);

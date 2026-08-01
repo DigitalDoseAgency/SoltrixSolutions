@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { submitJobApplicationAction } from "@/actions/jobapplication";
 import {
   X,
   Upload,
@@ -13,6 +14,9 @@ import {
   FileText,
   Send,
   Sparkles,
+  Calendar,
+  Clock,
+  Users,
 } from "lucide-react";
 
 export default function ApplyModal({ isOpen, onClose, job }) {
@@ -20,13 +24,23 @@ export default function ApplyModal({ isOpen, onClose, job }) {
     fullName: "",
     email: "",
     phone: "",
+    gender: "",
+    dateOfBirth: "",
+    noticePeriod: "",
     linkedin: "",
-
     coverLetter: "",
   });
   const [file, setFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // Maximum allowed date of birth (must be at least 18 years old)
+  const maxDobDate = (() => {
+    const d = new Date();
+    d.setFullYear(d.getFullYear() - 18);
+    return d.toISOString().split("T")[0];
+  })();
 
   if (!isOpen || !job) return null;
 
@@ -37,18 +51,66 @@ export default function ApplyModal({ isOpen, onClose, job }) {
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0]);
+      const selectedFile = e.target.files[0];
+      const maxSizeBytes = 3 * 1024 * 1024; // 3MB limit
+      if (selectedFile.size > maxSizeBytes) {
+        setErrorMessage("File size exceeds 3MB. Please upload a smaller file.");
+        setFile(null);
+        e.target.value = "";
+        return;
+      }
+      setErrorMessage("");
+      setFile(selectedFile);
     }
   };
 
-  const handleSubmit = (e) => {
+  const convertFileToBase64 = (fileToConvert) => {
+    return new Promise((resolve, reject) => {
+      if (!fileToConvert) resolve("");
+      const reader = new FileReader();
+      reader.readAsDataURL(fileToConvert);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = (error) => reject(error);
+    });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage("");
 
-    setTimeout(() => {
+    try {
+      let base64Data = "";
+      if (file) {
+        base64Data = await convertFileToBase64(file);
+      }
+
+      const payload = {
+        jobId: job._id,
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        gender: formData.gender,
+        dateOfBirth: formData.dateOfBirth,
+        noticePeriod: formData.noticePeriod,
+        linkedin: formData.linkedin,
+        coverLetter: formData.coverLetter,
+        resumeName: file ? file.name : "Resume",
+        resumeData: base64Data,
+      };
+
+      const res = await submitJobApplicationAction(payload);
+      if (res?.success) {
+        setIsSubmitted(true);
+      } else {
+        setErrorMessage(res?.error || "Failed to submit application.");
+      }
+    } catch (err) {
+      console.error("Error submitting application:", err);
+      setErrorMessage("An unexpected error occurred. Please try again.");
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 1500);
+    }
   };
 
   const handleResetAndClose = () => {
@@ -57,8 +119,10 @@ export default function ApplyModal({ isOpen, onClose, job }) {
       fullName: "",
       email: "",
       phone: "",
+      gender: "",
+      dateOfBirth: "",
+      noticePeriod: "",
       linkedin: "",
-
       coverLetter: "",
     });
     setFile(null);
@@ -132,6 +196,18 @@ export default function ApplyModal({ isOpen, onClose, job }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {errorMessage && (
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold flex items-center justify-between">
+                  <span>{errorMessage}</span>
+                  <button
+                    type="button"
+                    onClick={() => setErrorMessage("")}
+                    className="text-red-500 hover:text-red-800"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Full Name */}
                 <div>
@@ -192,22 +268,97 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                   </div>
                 </div>
 
-                {/* LinkedIn */}
+                {/* Gender */}
                 <div>
                   <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    LinkedIn Profile
+                    Gender *
                   </label>
                   <div className="relative">
-                    <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                    <input
-                      type="url"
-                      name="linkedin"
-                      value={formData.linkedin}
+                    <Users className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <select
+                      name="gender"
+                      required
+                      value={formData.gender}
                       onChange={handleInputChange}
-                      placeholder="https://linkedin.com/in/profile"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="" hidden>
+                        Select Gender
+                      </option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Date of Birth */}
+                <div>
+                  <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Date of Birth *
+                  </label>
+                  <div className="relative">
+                    <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <input
+                      type="date"
+                      name="dateOfBirth"
+                      required
+                      max={maxDobDate}
+                      value={formData.dateOfBirth}
+                      onChange={handleInputChange}
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all cursor-pointer"
                     />
                   </div>
+                </div>
+
+                {/* Notice Period */}
+                <div>
+                  <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Notice Period *
+                  </label>
+                  <div className="relative">
+                    <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <select
+                      name="noticePeriod"
+                      required
+                      value={formData.noticePeriod}
+                      onChange={handleInputChange}
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="" hidden>
+                        Select Notice Period
+                      </option>
+                      <option value="Immediate">Immediate / 0 Days</option>
+                      <option value="15 Days">15 Days</option>
+                      <option value="30 Days">30 Days</option>
+                      <option value="45 Days">45 Days</option>
+                      <option value="60 Days">60 Days</option>
+                      <option value="90 Days">90 Days</option>
+                      <option value="Serving Notice">
+                        Currently Serving Notice
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* LinkedIn */}
+              <div>
+                <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  LinkedIn Profile
+                </label>
+                <div className="relative">
+                  <Link2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                  <input
+                    type="url"
+                    name="linkedin"
+                    value={formData.linkedin}
+                    onChange={handleInputChange}
+                    placeholder="https://linkedin.com/in/profile"
+                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all"
+                  />
                 </div>
               </div>
 
@@ -222,7 +373,7 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                     {file ? file.name : "Click to upload or drag & drop resume"}
                   </span>
                   <span className=" text-slate-400 mt-1">
-                    PDF or Word format, up to 10MB
+                    PDF or Word format, up to 3MB
                   </span>
                   <input
                     type="file"

@@ -21,7 +21,6 @@ import {
   Loader2,
   Mail,
   User,
-  Calendar,
   Search,
   CheckCircle2,
   Clock,
@@ -31,7 +30,6 @@ import {
   X,
   ExternalLink,
   Inbox,
-  Filter,
 } from "lucide-react";
 
 export default function ContactQueriesAdminPage() {

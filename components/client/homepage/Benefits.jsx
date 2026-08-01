@@ -3,13 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Play,
-  Pause,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const caseStudies = [
   {
@@ -39,7 +33,6 @@ export default function Benefits() {
   const INITIAL_INDEX = 2; // Start with center card (TRC Companies, index 2 in extended array)
   const [currentIndex, setCurrentIndex] = useState(INITIAL_INDEX);
   const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
 
   const containerRef = useRef(null);
   const timerRef = useRef(null);
@@ -52,14 +45,6 @@ export default function Benefits() {
 
   const activeOriginalIndex =
     (currentIndex - 1 + caseStudies.length) % caseStudies.length;
-
-  const handleScrollToContact = (e) => {
-    e.preventDefault();
-    const contactSection = document.getElementById("contact-section");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   const scrollToCard = (index) => {
     const container = containerRef.current;
@@ -79,22 +64,6 @@ export default function Benefits() {
         });
       }
     }, 50);
-  };
-
-  const handlePrev = () => {
-    const prevIndex =
-      currentIndex > 0 ? currentIndex - 1 : extendedCaseStudies.length - 1;
-    scrollToCard(prevIndex);
-  };
-
-  const handleNext = () => {
-    const nextIndex =
-      currentIndex < extendedCaseStudies.length - 1 ? currentIndex + 1 : 0;
-    scrollToCard(nextIndex);
-  };
-
-  const togglePlay = () => {
-    setIsPlaying(!isPlaying);
   };
 
   // Sync index on manual swipe/scroll
@@ -171,8 +140,6 @@ export default function Benefits() {
 
   // Auto-play timer implementation
   useEffect(() => {
-    if (!isPlaying) return;
-
     timerRef.current = setInterval(() => {
       scrollToCard(currentIndex + 1);
     }, 4000);
@@ -180,12 +147,12 @@ export default function Benefits() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, currentIndex]);
+  }, [currentIndex]);
 
   return (
     <section
       id="case-studies"
-      className="relative py-6 lg:py-16 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white  overflow-hidden"
+      className="relative pb-6 lg:py-16 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white  overflow-hidden"
     >
       {/* Scrollbar hidden styling */}
       <style
@@ -200,11 +167,11 @@ export default function Benefits() {
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="relative flex flex-col items-center justify-center mb-10 text-center select-none">
+        <div className="relative flex flex-col items-center justify-center mb-6 md:mb-10 text-center select-none">
           {/* Subtle background glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-12 bg-orange-500/10 dark:bg-orange-500/5 blur-2xl rounded-full pointer-events-none" />
 
-          <h2 className="relative z-10 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2">
+          <h2 className="relative z-10 text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-700 dark:from-white dark:via-zinc-200 dark:to-zinc-300 pb-2">
             Partner in Meaningful Change
           </h2>
 

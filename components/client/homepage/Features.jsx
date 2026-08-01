@@ -285,7 +285,7 @@ function CustomerWorkflowVisual({ isHovered }) {
 }
 
 // 4. Automation - Isometric Stack layers
-function AutomationVisual({ isHovered }) {
+function AutomationVisual() {
   const drawIsometricRhombus = (cx, cy, rx, ry, className) => {
     const points = `
       ${cx},${cy - ry}
@@ -305,7 +305,6 @@ function AutomationVisual({ isHovered }) {
       className="max-w-[150px] max-h-[150px] w-full h-full"
     >
       {[-40, 0, 40].map((dx, idx) => {
-        const rx = 40;
         const ry = 20;
         let x = 100 + dx;
         let yTop = 60 + (dx === 0 ? ry : 0);
@@ -442,7 +441,7 @@ const renderVisual = (type = "", isHovered) => {
   }
 };
 
-function SolutionRow({ sol, index }) {
+function SolutionRow({ sol }) {
   const [isHovered, setIsHovered] = useState(false);
   const usps = Array.isArray(sol?.usps) ? sol.usps : [];
 
@@ -520,7 +519,7 @@ export default function Features() {
       id="solutions"
       className="bg-zinc-50 py-8 md:py-16 dark:bg-zinc-950 transition-colors duration-300"
     >
-      <div className="mx-auto  px-6 lg:px-8">
+      <div className="mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <div className="relative flex flex-col items-center justify-center  mb-10 text-center select-none">
           {/* Subtle background glow */}
@@ -541,7 +540,7 @@ export default function Features() {
         </div>
 
         {/* Redesigned Bento Table/Grid */}
-        <div className="mt-16 border border-zinc-200 dark:border-zinc-800 rounded-3xl overflow-hidden divide-y divide-zinc-200 dark:divide-zinc-800 shadow-xl">
+        <div className=" mt-0 md:mt-16 border border-zinc-200 dark:border-zinc-800 rounded-3xl overflow-hidden divide-y divide-zinc-200 dark:divide-zinc-800 shadow-xl">
           {solutions.map((sol, index) => (
             <SolutionRow key={index} sol={sol} index={index} />
           ))}

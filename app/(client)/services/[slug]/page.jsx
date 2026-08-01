@@ -149,7 +149,7 @@ export default async function ServiceDetailPage({ params }) {
 
       {/* 2. WHY CHOOSE STATS SECTION */}
       {service.stats && service.stats.length > 0 && (
-        <section className="py-8 md:py-16 relative overflow-hidden bg-white dark:bg-zinc-950">
+        <section className="pt-8 md:py-16 relative overflow-hidden bg-white dark:bg-zinc-950">
           {service.whyChooseTitle && (
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6 md:mb-10 lg:mb-12">
               <div className="text-center max-w-3xl mx-auto">
@@ -230,7 +230,7 @@ export default async function ServiceDetailPage({ params }) {
       />
 
       {/* 5. LOGOS ROW SECTION */}
-      <section className="py-16 md:py-24 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden border-t border-zinc-200/50 dark:border-zinc-800/60">
+      <section className="pt-8 md:py-24 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
@@ -246,12 +246,12 @@ export default async function ServiceDetailPage({ params }) {
             )}
           </div>
 
-          <div className="mb-14">
-            <div className="flex flex-wrap items-center justify-center gap-6">
+          <div className="mb-10 md:mb-14">
+            <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 md:gap-6 pb-4 md:pb-0 md:flex-wrap md:justify-center px-1 -mx-2 md:mx-0">
               {clientLogos.map((logo, index) => (
                 <div
                   key={`sec5-logo-${index}`}
-                  className="px-8 py-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold uppercase tracking-wider text-base sm:text-lg flex items-center justify-center hover:border-orange-500/50 hover:text-orange-400 transition-all duration-300 hover:scale-105 shadow-lg cursor-pointer min-w-[140px] group"
+                  className="shrink-0 snap-center px-6 sm:px-8 py-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold uppercase tracking-wider text-base sm:text-lg flex items-center justify-center hover:border-orange-500/50 hover:text-orange-400 transition-all duration-300 hover:scale-105 shadow-lg cursor-pointer min-w-[140px] group"
                 >
                   {logo.src ? (
                     <div className="relative h-12 w-28">
