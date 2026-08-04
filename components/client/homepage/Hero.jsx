@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -32,9 +32,6 @@ function HeadlineWithAccent({ headline, accentWord }) {
 export default function Hero() {
   const [heroSlides, setHeroSlides] = useState(defaultSlides);
   const [activeTab, setActiveTab] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const isInteractingRef = useRef(false);
-  const progressAnimRef = useRef(null);
 
   useEffect(() => {
     async function loadCMSData() {
@@ -64,37 +61,14 @@ export default function Hero() {
 
   const handleNextSlide = useCallback(() => {
     setActiveTab((prev) => (prev + 1) % currentSlides.length);
-    setProgress(0);
   }, [currentSlides.length]);
 
-  const handleTabClick = (idx) => {
-    if (idx === activeTab) return;
-    setActiveTab(idx);
-    setProgress(0);
-  };
-
   useEffect(() => {
-    let start = null;
-    const animate = (timestamp) => {
-      if (!start) start = timestamp;
-      const elapsed = timestamp - start;
-      const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
-      setProgress(pct);
-
-      if (elapsed < SLIDE_DURATION) {
-        progressAnimRef.current = requestAnimationFrame(animate);
-      } else {
-        handleNextSlide();
-      }
-    };
-
-    progressAnimRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (progressAnimRef.current) {
-        cancelAnimationFrame(progressAnimRef.current);
-      }
-    };
-  }, [activeTab, handleNextSlide]);
+    const timer = setInterval(() => {
+      handleNextSlide();
+    }, SLIDE_DURATION);
+    return () => clearInterval(timer);
+  }, [handleNextSlide]);
 
   return (
     <section
@@ -160,7 +134,7 @@ export default function Hero() {
 
       {/* ── Main content container ────────────────────────────────────── */}
       <div
-        className="relative z-10 flex flex-col justify-between max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-18 mt-20"
+        className="relative z-10 flex flex-col justify-between max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-18 mt-25 md:mt-20"
         style={{ paddingTop: "4rem", paddingBottom: "2rem" }}
       >
         {/* ── Text block (left-aligned, vertically centered) ─────────── */}
@@ -188,7 +162,7 @@ export default function Hero() {
                     transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
                   },
                 }}
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold leading-[1.08] tracking-tight text-white mb-5 sm:mb-6"
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.04] tracking-tight text-white mb-2 sm:mb-4"
               >
                 <HeadlineWithAccent
                   headline={slide?.headline}

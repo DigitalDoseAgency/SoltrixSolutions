@@ -12,7 +12,6 @@ import {
   Loader2,
   Save,
   Trash2,
-  AlertTriangle,
   Plus,
 } from "lucide-react";
 import { getServicesPageCMSAction, saveCMSAction } from "@/actions/cms";
@@ -27,54 +26,38 @@ function getInitialServicesCMSData(dbData = {}) {
     const base = baseServicesData[key] || {};
     const db = dbData[key] || {};
 
-    const defaultApproach = base.sectionSixSteps
+    const defaultSteps = base.sectionSixSteps
       ? base.sectionSixSteps.map((s) => ({
-          title: s.title || s.stepTitle || "",
-          desc: s.description || "",
+          title: s.title || "",
+          description: s.description || "",
         }))
       : [];
 
     const defaultSectionFourTabs = base.sectionFourTabs
       ? base.sectionFourTabs.map((t) => ({
-          menuName: t.menuName || t.title || "",
-          title: t.title || t.menuName || "",
+          title: t.title || "",
           description: t.description || "",
         }))
       : [];
 
     merged[key] = {
-      name: db.name || db.title || base.title || key,
+      name: db.name || key,
       hero: {
-        heading:
-          db.hero?.heading ||
-          db.hero?.tagline ||
-          db.tagline ||
-          base.tagline ||
-          base.title ||
-          "",
-        description:
-          db.hero?.description || db.description || base.description || "",
+        heading: db.hero?.heading || "",
+        description: db.hero?.description || "",
       },
-      sectionFourHeading:
-        db.sectionFourHeading !== undefined
-          ? db.sectionFourHeading
-          : base.sectionFourHeading || "",
-      sectionFourSubheading:
-        db.sectionFourSubheading !== undefined
-          ? db.sectionFourSubheading
-          : base.sectionFourSubheading || "",
       sectionFourTabs:
         db.sectionFourTabs && db.sectionFourTabs.length > 0
           ? db.sectionFourTabs
           : defaultSectionFourTabs,
-      approachCards:
-        db.approachCards ||
+      steps:
+        db.steps ||
         (db.sectionSixSteps
           ? db.sectionSixSteps.map((s) => ({
-              title: s.title || s.stepTitle,
-              desc: s.description,
+              title: s.title,
+              description: s.description,
             }))
-          : defaultApproach),
+          : defaultSteps),
       ...db,
     };
   });
@@ -149,18 +132,6 @@ export default function ServicesPageCMS(props) {
         }));
       };
 
-  const handleSectionFourChange = isControlled
-    ? props.handleSectionFourChange
-    : (serviceSlug, field, value) => {
-        setLocalData((prev) => ({
-          ...prev,
-          [serviceSlug]: {
-            ...prev[serviceSlug],
-            [field]: value,
-          },
-        }));
-      };
-
   const handleSectionFourTabChange = isControlled
     ? props.handleSectionFourTabChange
     : (serviceSlug, tabIdx, field, value) => {
@@ -173,11 +144,10 @@ export default function ServicesPageCMS(props) {
             updatedTabs[tabIdx] = {};
           }
 
-          if (field === "title" || field === "menuName") {
+          if (field === "title") {
             updatedTabs[tabIdx] = {
               ...updatedTabs[tabIdx],
               title: value,
-              menuName: value,
             };
           } else {
             updatedTabs[tabIdx] = { ...updatedTabs[tabIdx], [field]: value };
@@ -193,13 +163,56 @@ export default function ServicesPageCMS(props) {
         });
       };
 
-  const handleServiceApproachCardChange = isControlled
-    ? props.handleServiceApproachCardChange
+  const handleAddSectionFourTab = isControlled
+    ? props.handleAddSectionFourTab
+    : (serviceSlug) => {
+        setLocalData((prev) => {
+          const currentService = prev[serviceSlug] || {};
+          const currentTabs = currentService.sectionFourTabs || [];
+          if (currentTabs.length >= 6) return prev;
+
+          const newTab = {
+            title: `New Feature Tab ${currentTabs.length + 1}`,
+            description: "",
+          };
+
+          return {
+            ...prev,
+            [serviceSlug]: {
+              ...currentService,
+              sectionFourTabs: [...currentTabs, newTab],
+            },
+          };
+        });
+      };
+
+  const handleRemoveSectionFourTab = isControlled
+    ? props.handleRemoveSectionFourTab
+    : (serviceSlug, tabIdx) => {
+        setLocalData((prev) => {
+          const currentService = prev[serviceSlug] || {};
+          const currentTabs = currentService.sectionFourTabs || [];
+          if (currentTabs.length <= 1) return prev;
+
+          const updatedTabs = currentTabs.filter((_, idx) => idx !== tabIdx);
+
+          return {
+            ...prev,
+            [serviceSlug]: {
+              ...currentService,
+              sectionFourTabs: updatedTabs,
+            },
+          };
+        });
+      };
+
+  const handleServiceStepCardChange = isControlled
+    ? props.handleServiceStepCardChange
     : (serviceSlug, cardIdx, field, value) => {
         setLocalData((prev) => {
           const currentService = prev[serviceSlug] || {};
-          const currentApproach = currentService.approachCards || [];
-          const updatedCards = [...currentApproach];
+          const currentStep = currentService.steps || [];
+          const updatedCards = [...currentStep];
 
           if (!updatedCards[cardIdx]) {
             updatedCards[cardIdx] = {};
@@ -210,46 +223,46 @@ export default function ServicesPageCMS(props) {
             ...prev,
             [serviceSlug]: {
               ...currentService,
-              approachCards: updatedCards,
+              steps: updatedCards,
             },
           };
         });
       };
 
-  const handleAddApproachStep = (serviceSlug) => {
+  const handleAddSteps = (serviceSlug) => {
     setLocalData((prev) => {
       const currentService = prev[serviceSlug] || {};
-      const currentApproach = currentService.approachCards || [];
-      if (currentApproach.length >= 6) return prev;
+      const currentStep = currentService.steps || [];
+      if (currentStep.length >= 6) return prev;
 
       const newStep = {
-        title: `Step ${currentApproach.length + 1}`,
-        desc: "",
+        title: `Step ${currentStep.length + 1}`,
+        description: "",
       };
 
       return {
         ...prev,
         [serviceSlug]: {
           ...currentService,
-          approachCards: [...currentApproach, newStep],
+          steps: [...currentStep, newStep],
         },
       };
     });
   };
 
-  const handleRemoveApproachStep = (serviceSlug, stepIdx) => {
+  const handleRemoveSteps = (serviceSlug, stepIdx) => {
     setLocalData((prev) => {
       const currentService = prev[serviceSlug] || {};
-      const currentApproach = currentService.approachCards || [];
-      if (currentApproach.length <= 3) return prev;
+      const currentSteps = currentService.steps || [];
+      if (currentSteps.length <= 3) return prev;
 
-      const updatedCards = currentApproach.filter((_, idx) => idx !== stepIdx);
+      const updatedCards = currentSteps.filter((_, idx) => idx !== stepIdx);
 
       return {
         ...prev,
         [serviceSlug]: {
           ...currentService,
-          approachCards: updatedCards,
+          steps: updatedCards,
         },
       };
     });
@@ -303,10 +316,10 @@ export default function ServicesPageCMS(props) {
       heading: "Strategic ServiceNow Architecture",
       description: "Transform your enterprise workflows.",
     },
-    approachCards: [],
+    steps: [],
   };
 
-  const approachCards = activeService.approachCards || [];
+  const steps = activeService.steps || [];
 
   if (loading) {
     return (
@@ -408,7 +421,7 @@ export default function ServicesPageCMS(props) {
 
       {/* ── SECTION 4: WHY CHOOSE SOLTRIX (SHOWCASE TABS) ────────────────── */}
       <Card className="border-zinc-200/90 dark:border-zinc-800/90">
-        <CardHeader className=" border-b border-zinc-200/80 dark:border-zinc-800/80 py-2 px-6">
+        <CardHeader className=" border-b border-zinc-200/80 dark:border-zinc-800/80 py-2 px-6 flex flex-row items-center justify-between">
           <CardTitle className="font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <LayoutGrid className="h-4 w-4 text-orange-500" />
             <span className="uppercase tracking-wider font-extrabold">
@@ -416,6 +429,16 @@ export default function ServicesPageCMS(props) {
               {tabLabels[effectiveTab] || effectiveTab}]
             </span>
           </CardTitle>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => handleAddSectionFourTab(effectiveTab)}
+            disabled={(activeService.sectionFourTabs || []).length >= 6}
+            className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Add Tab ({(activeService.sectionFourTabs || []).length}/6)</span>
+          </Button>
         </CardHeader>
         <CardContent className="px-6 py-2 space-y-4">
           {/* Showcase Tabs List */}
@@ -429,24 +452,37 @@ export default function ServicesPageCMS(props) {
                   key={idx}
                   className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 space-y-3"
                 >
-                  <div className="flex items-center gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                    <span className="flex items-center justify-center h-7 w-7 rounded-full bg-orange-500 text-white  ">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-bold uppercase tracking-wider text-zinc-900 dark:text-white ">
-                      Tab #{idx + 1}
-                    </span>
+                  <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+                    <div className="flex items-center gap-2">
+                      <span className="flex items-center justify-center h-7 w-7 rounded-full bg-orange-500 text-white font-bold text-xs">
+                        0{idx + 1}
+                      </span>
+                      <span className="font-bold uppercase tracking-wider text-zinc-900 dark:text-white">
+                        Tab #{idx + 1}
+                      </span>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleRemoveSectionFourTab(effectiveTab, idx)}
+                      disabled={(activeService.sectionFourTabs || []).length <= 1}
+                      className="text-red-500 hover:text-red-700 h-7 px-2 font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Remove</span>
+                    </Button>
                   </div>
 
                   <div className="flex flex-col gap-1.5 w-full">
                     <label className=" font-bold uppercase text-zinc-500 flex items-center justify-between">
                       <span>Tab Heading</span>
                       <span className=" font-medium">
-                        {(tab.title || tab.menuName || "").length} / 45
+                        {tab.title.length} / 45
                       </span>
                     </label>
                     <Input
-                      value={tab.title || tab.menuName || ""}
+                      value={tab.title}
                       onChange={(e) =>
                         handleSectionFourTabChange(
                           effectiveTab,
@@ -500,17 +536,17 @@ export default function ServicesPageCMS(props) {
           <Button
             type="button"
             size="sm"
-            onClick={() => handleAddApproachStep(effectiveTab)}
-            disabled={approachCards.length >= 6}
+            onClick={() => handleAddSteps(effectiveTab)}
+            disabled={steps.length >= 6}
             className="bg-orange-500 hover:bg-orange-600 text-white font-bold  px-3 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>Add Step ({approachCards.length}/6)</span>
+            <span>Add Step ({steps.length}/6)</span>
           </Button>
         </CardHeader>
         <CardContent className="px-6 py-2 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {approachCards.map((card, idx) => (
+            {steps.map((card, idx) => (
               <div
                 key={idx}
                 className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 space-y-3"
@@ -526,10 +562,10 @@ export default function ServicesPageCMS(props) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleRemoveApproachStep(effectiveTab, idx)}
-                    disabled={approachCards.length <= 3}
+                    onClick={() => handleRemoveSteps(effectiveTab, idx)}
+                    disabled={steps.length <= 3}
                     title={
-                      approachCards.length <= 3
+                      steps.length <= 3
                         ? "Minimum 3 steps required"
                         : "Remove Step"
                     }
@@ -544,9 +580,9 @@ export default function ServicesPageCMS(props) {
                     Step Title
                   </label>
                   <Input
-                    value={card.title || card.stepTitle || ""}
+                    value={card.title || ""}
                     onChange={(e) =>
-                      handleServiceApproachCardChange(
+                      handleServiceStepCardChange(
                         effectiveTab,
                         idx,
                         "title",
@@ -564,12 +600,12 @@ export default function ServicesPageCMS(props) {
                   </label>
                   <textarea
                     rows={5}
-                    value={card.desc || card.description || ""}
+                    value={card.description || ""}
                     onChange={(e) =>
-                      handleServiceApproachCardChange(
+                      handleServiceStepCardChange(
                         effectiveTab,
                         idx,
-                        "desc",
+                        "description",
                         e.target.value,
                       )
                     }
@@ -583,13 +619,12 @@ export default function ServicesPageCMS(props) {
         </CardContent>
       </Card>
 
-      {/* ── SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
-
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      {/* ── STICKY SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
+      <div className="sticky bottom-4 z-40 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-2xl ring-1 ring-black/5 dark:ring-white/5 transition-all">
         <div className="flex items-center gap-3">
-          <Save className="h-6 w-6 text-orange-500 shrink-0" />
-          <span className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
-            Save changes to persist all About Page CMS updates directly to
+          <Save className="h-5 w-5 text-orange-500 shrink-0" />
+          <span className="text-sm sm:text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            Save changes to persist all Services Page CMS updates directly to
             database.
           </span>
         </div>
@@ -597,7 +632,7 @@ export default function ServicesPageCMS(props) {
           type="button"
           disabled={saving}
           onClick={() => setShowConfirmModal(true)}
-          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-lg px-8 py-3 h-12 gap-2.5 cursor-pointer shadow-md w-full sm:w-auto shrink-0"
+          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-base sm:text-lg px-6 py-2.5 h-11 gap-2 cursor-pointer shadow-lg w-full sm:w-auto shrink-0 transition-all active:scale-95"
         >
           {saving ? (
             <>

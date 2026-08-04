@@ -17,8 +17,6 @@ import {
   Briefcase,
   Cpu,
   Headphones,
-  Bot,
-  RefreshCw,
   Terminal,
   Users,
   MessageSquare,
@@ -31,6 +29,7 @@ import {
   ShoppingBag,
   HeartHandshake,
 } from "lucide-react";
+import { getCompanyDetailsAction } from "@/actions/companyDetails";
 
 const announcements = [
   {
@@ -59,6 +58,10 @@ export default function Header() {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
   const [announcementIndex, setAnnouncementIndex] = useState(0);
+  const [companyDetails, setCompanyDetails] = useState({
+    supportEmail: "info@soltrix.net",
+    phoneNumber: "+1 (774) 293-1293",
+  });
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -67,6 +70,21 @@ export default function Header() {
     const interval = setInterval(() => {
       setAnnouncementIndex((prev) => (prev + 1) % announcements.length);
     }, 4500);
+
+    async function fetchCompanyData() {
+      try {
+        const res = await getCompanyDetailsAction();
+        if (res?.success && res?.data) {
+          setCompanyDetails({
+            supportEmail: res.data.supportEmail || "info@soltrix.net",
+            phoneNumber: res.data.phoneNumber || "+1 (774) 293-1293",
+          });
+        }
+      } catch (err) {
+        console.error("Failed to fetch company details in Header:", err);
+      }
+    }
+    fetchCompanyData();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -205,39 +223,6 @@ export default function Header() {
     { name: "Career", href: "/career" },
   ];
 
-  // Staggered container for nav links
-
-  // Mobile menu animation variants
-  const mobileMenuVariants = {
-    hidden: {
-      opacity: 0,
-      height: 0,
-      transition: {
-        height: { duration: 0.3, ease: [0.4, 0, 0.2, 1] },
-        opacity: { duration: 0.2 },
-      },
-    },
-    visible: {
-      opacity: 1,
-      height: "auto",
-      transition: {
-        height: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-        opacity: { duration: 0.25, delay: 0.05 },
-        staggerChildren: 0.05,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const mobileNavItem = {
-    hidden: { opacity: 0, x: -16 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
   // True when we're on the homepage and haven't scrolled past the hero
   const isHeroTransparent = pathname === "/" && !scrolled;
 
@@ -285,20 +270,20 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-3">
               {/* Email Contact Pill */}
               <a
-                href="mailto:info@soltrix.net"
+                href={`mailto:${companyDetails.supportEmail}`}
                 className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 hover:border-white/40 hover:bg-white/25 text-white/95 transition-all duration-300 group  font-semibold backdrop-blur-sm shadow-sm"
               >
                 <Mail className="h-3.5 w-3.5 text-amber-200 group-hover:text-white transition-colors" />
-                <span>info@soltrix.net</span>
+                <span>{companyDetails.supportEmail}</span>
               </a>
 
               {/* Phone Contact Pill */}
               <a
-                href="tel:+17742931293"
+                href={`tel:${companyDetails.phoneNumber}`}
                 className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 hover:border-white/40 hover:bg-white/25 text-white/95 transition-all duration-300 group  font-semibold backdrop-blur-sm shadow-sm"
               >
                 <Phone className="h-3.5 w-3.5 text-amber-200 group-hover:text-white transition-colors" />
-                <span>+1 (774) 293-1293</span>
+                <span>{companyDetails.phoneNumber}</span>
               </a>
 
               {/* Topbar Contact Us CTA (Attractive Dark Glass & Gradient Glow) */}
@@ -574,7 +559,23 @@ export default function Header() {
             })}
 
             {/* Mobile Menu Action CTA */}
-            <div className="pt-3 px-1">
+            <div className="pt-3 px-1 space-y-3">
+              <div className="flex flex-col gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                <a
+                  href={`mailto:${companyDetails.supportEmail}`}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 text-sm font-semibold transition-colors"
+                >
+                  <Mail className="h-4 w-4 text-orange-500" />
+                  <span>{companyDetails.supportEmail}</span>
+                </a>
+                <a
+                  href={`tel:${companyDetails.phoneNumber}`}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 text-sm font-semibold transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-orange-500" />
+                  <span>{companyDetails.phoneNumber}</span>
+                </a>
+              </div>
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
@@ -599,7 +600,7 @@ export default function Header() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             onMouseEnter={() => setActiveDropdown(activeDropdown)}
             onMouseLeave={() => setActiveDropdown(null)}
-            className="hidden lg:block absolute top-full left-0 right-0 w-full z-50 bg-white/95 dark:bg-zinc-955/95 backdrop-blur-2xl border-t border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-2xl shadow-zinc-900/15 dark:shadow-black/70 overflow-hidden"
+            className="hidden lg:block absolute top-full left-0 right-0 w-full z-50 bg-white dark:bg-zinc-955/95 backdrop-blur-2xl border-t border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-2xl shadow-zinc-900/15 dark:shadow-black/70 overflow-hidden"
           >
             {(() => {
               const activeLink = navLinks.find((l) => l.id === activeDropdown);
@@ -614,14 +615,20 @@ export default function Header() {
                         {/* Section Header */}
                         <div className="flex items-center gap-3 mb-6 pb-3 border-b border-zinc-100 dark:border-zinc-800/60">
                           <span className="font-bold text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/40 px-3 py-1 rounded-full border border-orange-200/50 dark:border-orange-900/40">
-                            {activeDropdown === "services" && "Our Core Capabilities"}
-                            {activeDropdown === "solutions" && "Enterprise Workflow Solutions"}
-                            {activeDropdown === "industries" && "Tailored Solutions By Industry"}
+                            {activeDropdown === "services" &&
+                              "Our Core Capabilities"}
+                            {activeDropdown === "solutions" &&
+                              "Enterprise Workflow Solutions"}
+                            {activeDropdown === "industries" &&
+                              "Tailored Solutions By Industry"}
                           </span>
                           <span className="text-sm text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">
-                            {activeDropdown === "services" && "End-to-end ServiceNow consulting, implementation, & operations"}
-                            {activeDropdown === "solutions" && "Modular, pre-configured workflow packages built for enterprise scale"}
-                            {activeDropdown === "industries" && "Domain-specific architectures aligned with industry standards"}
+                            {activeDropdown === "services" &&
+                              "End-to-end ServiceNow consulting, implementation, & operations"}
+                            {activeDropdown === "solutions" &&
+                              "Modular, pre-configured workflow packages built for enterprise scale"}
+                            {activeDropdown === "industries" &&
+                              "Domain-specific architectures aligned with industry standards"}
                           </span>
                         </div>
 
@@ -671,20 +678,28 @@ export default function Header() {
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-400 border border-orange-500/30">
                             <Sparkles className="h-3 w-3" />
                             {activeDropdown === "services" && "Expert Advisory"}
-                            {activeDropdown === "solutions" && "Enterprise Scale"}
-                            {activeDropdown === "industries" && "Proven Results"}
+                            {activeDropdown === "solutions" &&
+                              "Enterprise Scale"}
+                            {activeDropdown === "industries" &&
+                              "Proven Results"}
                           </span>
 
                           <h4 className="text-lg font-bold text-white leading-tight">
-                            {activeDropdown === "services" && "Accelerate Your Digital Transformation"}
-                            {activeDropdown === "solutions" && "Ready to Streamline Enterprise Workflows?"}
-                            {activeDropdown === "industries" && "Custom Solutions for Your Sector"}
+                            {activeDropdown === "services" &&
+                              "Accelerate Your Digital Transformation"}
+                            {activeDropdown === "solutions" &&
+                              "Ready to Streamline Enterprise Workflows?"}
+                            {activeDropdown === "industries" &&
+                              "Custom Solutions for Your Sector"}
                           </h4>
 
                           <p className="text-xs text-zinc-400 leading-relaxed">
-                            {activeDropdown === "services" && "Connect with our certified ServiceNow architects for customized implementation roadmaps."}
-                            {activeDropdown === "solutions" && "Explore how our pre-integrated solutions reduce deployment time by up to 60%."}
-                            {activeDropdown === "industries" && "Get domain-tailored workflows designed to meet strict regulatory and operational needs."}
+                            {activeDropdown === "services" &&
+                              "Connect with our certified ServiceNow architects for customized implementation roadmaps."}
+                            {activeDropdown === "solutions" &&
+                              "Explore how our pre-integrated solutions reduce deployment time by up to 60%."}
+                            {activeDropdown === "industries" &&
+                              "Get domain-tailored workflows designed to meet strict regulatory and operational needs."}
                           </p>
                         </div>
 

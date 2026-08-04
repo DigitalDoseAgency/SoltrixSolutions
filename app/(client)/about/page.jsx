@@ -2,15 +2,11 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Sparkles,
-  Target,
   Workflow,
   ArrowRight,
   Compass,
   Cpu,
   BookOpen,
-  UserCheck,
-  CheckCircle,
   GitBranch,
   Layers,
   Database,
@@ -102,69 +98,6 @@ export default async function AboutPage() {
         }))
       : defaultMissionCards;
 
-  // const fallbackTeam = [
-  //   {
-  //     name: "Raghu Nandan",
-  //     role: "President",
-  //     initials: "RN",
-  //     image:
-  //       "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=256&h=256&q=80",
-  //     color: "from-orange-500 to-amber-500",
-  //     socials: { linkedin: "#", twitter: "#" },
-  //     bio: "Experienced executive leading Soltrix strategic direction and client relationship success across enterprises.",
-  //   },
-  //   {
-  //     name: "Kalyan Pamula",
-  //     role: "Lead Developer",
-  //     initials: "KP",
-  //     image:
-  //       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80",
-  //     color: "from-blue-500 to-indigo-500",
-  //     socials: { linkedin: "#", twitter: "#" },
-  //     bio: "Full-stack engineer crafting high-performance, automated solutions with precision and scalable code.",
-  //   },
-  //   {
-  //     name: "Dr. Mohan Venkataramana",
-  //     role: "CTO",
-  //     initials: "MV",
-  //     image:
-  //       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&h=256&q=80",
-  //     color: "from-purple-500 to-pink-500",
-  //     socials: { linkedin: "#", twitter: "#" },
-  //     bio: "Architecting complex technical ecosystems and guiding long-term digital transformation strategies.",
-  //   },
-  //   {
-  //     name: "Gary Dockham",
-  //     role: "VP of BD",
-  //     initials: "GD",
-  //     image:
-  //       "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&h=256&q=80",
-  //     color: "from-teal-500 to-emerald-500",
-  //     socials: { linkedin: "#", twitter: "#" },
-  //     bio: "Driving business growth and alignment through strategic partnerships and enterprise relationship development.",
-  //   },
-  //   {
-  //     name: "Waleed Salha",
-  //     role: "PPM Solutions Architect",
-  //     initials: "WS",
-  //     image:
-  //       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80",
-  //     color: "from-rose-500 to-orange-500",
-  //     socials: { linkedin: "#", twitter: "#" },
-  //     bio: "Designing intelligent portfolio management frameworks that align operations with business goals.",
-  //   },
-  //   {
-  //     name: "Cesar Camacho",
-  //     role: "Account Sales",
-  //     initials: "CC",
-  //     image:
-  //       "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=256&h=256&q=80",
-  //     color: "from-cyan-500 to-blue-500",
-  //     socials: { linkedin: "#", twitter: "#" },
-  //     bio: "Fostering client success by aligning Soltrix capabilities with unique enterprise operational needs.",
-  //   },
-  // ];
-
   let team = [];
   try {
     const res = await getAllTeamMembersAction();
@@ -214,7 +147,7 @@ export default async function AboutPage() {
         <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl dark:bg-indigo-500/5 pointer-events-none" />
 
         <div className="mx-auto px-6 lg:px-12 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-zinc-900 dark:text-white leading-none mb-6">
@@ -251,7 +184,7 @@ export default async function AboutPage() {
             </div>
 
             {/* Right Abstract Visual Element */}
-            <div className="lg:col-span-5 relative w-full h-[400px] flex items-center justify-center">
+            <div className="lg:col-span-5 relative w-full h-[350px] md:h-[400px] flex items-center justify-center">
               <div className="absolute w-[320px] h-[320px] sm:w-[380px] sm:h-[380px] rounded-[48px] bg-gradient-to-tr from-orange-500/10 to-indigo-500/10 border border-zinc-200/50 dark:border-zinc-800/50 backdrop-blur-sm shadow-2xl overflow-hidden flex items-center justify-center">
                 {/* Visual workflow loop mockup */}
                 <div className="relative w-full h-full p-8 flex flex-col justify-between">
@@ -326,7 +259,7 @@ export default async function AboutPage() {
                   <div className="self-center p-6 rounded-3xl bg-white dark:bg-zinc-900 shadow-xl border border-zinc-150 dark:border-zinc-800 flex flex-col items-center gap-1.5">
                     <div className="h-3 w-3 rounded-full bg-orange-500 animate-ping" />
                     <span className=" font-black tracking-wider text-zinc-400 dark:text-zinc-500 uppercase">
-                      SOLTRIX SOLUTION
+                      SOLTRIX SOLUTIONS
                     </span>
                   </div>
 
@@ -348,26 +281,26 @@ export default async function AboutPage() {
       {/* 2. INTRODUCTION & NARRATIVE */}
       <section
         id="about-soltrix"
-        className="py-18 bg-white dark:bg-zinc-950  relative"
+        className="py-10 md:py-18 bg-white dark:bg-zinc-950  relative"
       >
         <div className="mx-auto  px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center md:items-start">
             {/* Left Narrative Column */}
             <div className="lg:col-span-7">
-              <span className="text-xl font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest block mb-4">
+              <span className="text-2xl font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest block mb-2 md:mb-4">
                 About Soltrix
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-8">
+              <h2 className="text-3xl sm:text-4xl font-bold md:font-extrabold text-zinc-900 dark:text-white tracking-tight mb-2 md:mb-8">
                 {cmsData?.aboutTitle}
               </h2>
 
-              <div className="space-y-6 text-zinc-655 dark:text-zinc-400  leading-relaxed font-medium text-lg">
+              <div className="space-y-2 lg:space-y-6 text-zinc-655 dark:text-zinc-400  leading-relaxed font-medium md:text-lg">
                 <p>{cmsData?.aboutParagraph1}</p>
                 <p>{cmsData?.aboutParagraph2}</p>
               </div>
 
               {/* Stats Counters Row */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-8">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-4 lg:pt-8">
                 <div className="flex items-baseline gap-2 group">
                   <span className="text-3xl sm:text-4xl font-black text-orange-600 dark:text-orange-400 tracking-tight transition-transform duration-200 group-hover:scale-102">
                     2005
@@ -398,11 +331,11 @@ export default async function AboutPage() {
             </div>
 
             {/* Right Visual Timeline Column */}
-            <div className="lg:col-span-5 relative pl-8 lg:pl-12 border-none my-auto">
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-8 pl-4">
+            <div className="lg:col-span-5 relative md:pl-8 lg:pl-12 border-none my-auto">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4 lg:mb-8 pl-4">
                 Our Partner Roster
               </h3>
-              <div className="space-y-8 pl-4 ">
+              <div className="space-y-3 lg:space-y-8 md:pl-4 ">
                 {[
                   {
                     name: "McKinsey & Co",
@@ -430,10 +363,10 @@ export default async function AboutPage() {
                       <span className="uppercase tracking-wider font-black text-orange-500 dark:text-orange-400 block mb-1">
                         Partner 0{index + 1}
                       </span>
-                      <h4 className="font-extrabold text-2xl text-zinc-900 dark:text-white  group-hover:text-orange-500 group-hover:translate-x-1 transition-all duration-300">
+                      <h4 className="font-extrabold text-xl md:text-2xl text-zinc-900 dark:text-white  group-hover:text-orange-500 group-hover:translate-x-1 transition-all duration-300">
                         {item.name}
                       </h4>
-                      <p className="text-lg text-zinc-550 dark:text-zinc-400 mt-1 leading-relaxed max-w-sm">
+                      <p className="md:text-lg text-zinc-550 dark:text-zinc-400 mt-1 leading-relaxed max-w-sm">
                         {item.desc}
                       </p>
                     </div>
@@ -446,9 +379,9 @@ export default async function AboutPage() {
       </section>
 
       {/* 3. OUR MISSION */}
-      <section className="py-18">
+      <section className="pb-8 lg:py-18">
         <div className="mx-auto px-6 lg:px-12">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-4 lg:mb-16">
             <span className="text-lg font-bold text-orange-500 uppercase tracking-widest block mb-2">
               Our Mission
             </span>
@@ -461,24 +394,24 @@ export default async function AboutPage() {
             {missionCards.map((card, idx) => (
               <div
                 key={idx}
-                className="group relative pt-8 hover:border-t  hover:border-orange-500 transition-colors duration-300"
+                className="group relative pt-4 lg:pt-8 hover:border-t hover:border-orange-500 transition-colors duration-300"
               >
-                <div className="absolute right-0 top-4 text-6xl font-black  select-none group-hover:text-orange-600 transition-colors duration-300">
+                <div className="absolute right-0 top-1 sm:top-3 text-4xl sm:text-5xl lg:text-6xl font-black text-orange/500 md:text-zinc-200/90 dark:text-zinc-800/70 group-hover:text-orange-500/40 select-none pointer-events-none transition-colors duration-300">
                   0{idx + 1}
                 </div>
 
-                <div className="flex items-center gap-3.5 mb-4">
+                <div className="flex items-center gap-3.5 mb-4 pr-12 sm:pr-16">
                   <div
-                    className={`h-10 w-10 rounded-xl bg-gradient-to-tr ${card.gradient} flex items-center justify-center border border-[${card.gradient}] group-hover:scale-105 transition-transform duration-300 text-zinc-200`}
+                    className={`h-10 w-10 shrink-0 rounded-xl bg-gradient-to-tr ${card.gradient} flex items-center justify-center border border-[${card.gradient}] group-hover:scale-105 transition-transform duration-300 text-zinc-200`}
                   >
                     {card.icon}
                   </div>
-                  <h3 className="text-2xl font-bold  group-hover:text-orange-500 transition-colors duration-250">
+                  <h3 className="text-xl sm:text-2xl font-bold group-hover:text-orange-500 transition-colors duration-250">
                     {card.title}
                   </h3>
                 </div>
 
-                <p className="text-lg text-zinc-600 hover:text-black sm:text-base leading-relaxed font-medium px-4">
+                <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200 leading-relaxed font-medium transition-colors duration-200">
                   {card.description}
                 </p>
               </div>
@@ -488,9 +421,9 @@ export default async function AboutPage() {
       </section>
 
       {/* 4. HOW WE WORK (CLIENT INTERACTIVE STEPPER) */}
-      <section className="py-18 bg-white dark:bg-zinc-950 ">
+      <section className="pt-8 lg:py-18 bg-white dark:bg-zinc-950 ">
         <div className="mx-auto  px-6 lg:px-12">
-          <div className="text-center  mx-auto mb-10">
+          <div className="text-center  mx-auto mb-4 lg:mb-10">
             <span className="text-xl font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest block mb-2">
               How We Work
             </span>
@@ -504,16 +437,16 @@ export default async function AboutPage() {
       </section>
 
       {/* 5. MEET OUR EXPERTS */}
-      <section className="py-18 bg-white dark:bg-zinc-950">
+      <section className="pb-6 lg:py-18 bg-white dark:bg-zinc-950">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mb-16 text-center">
+          <div className="mb-6 lg:mb-16 text-center">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
               <span className="text-orange-500">Our</span> Team
             </h2>
             <div className="w-40 h-1 bg-orange-500 mt-4 mx-auto" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-md:gap-y-8 lg:gap-y-16 gap-x-12">
             {team.map((member, idx) => (
               <div
                 key={idx}
@@ -548,7 +481,7 @@ export default async function AboutPage() {
                   {member.role}
                 </p>
 
-                <p className="mt-4 text-zinc-655 dark:text-zinc-400  leading-relaxed max-w-[280px]">
+                <p className="max-md:text-sm mt-4 text-zinc-655 dark:text-zinc-400  leading-relaxed max-w-[280px]">
                   {member.bio}
                 </p>
               </div>

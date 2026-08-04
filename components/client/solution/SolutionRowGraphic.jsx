@@ -10,9 +10,7 @@ import {
 } from "lucide-react";
 
 export const SolutionRowGraphic = ({
-  type,
   index,
-  titleGradients,
   svgGradients,
   image,
 }) => {

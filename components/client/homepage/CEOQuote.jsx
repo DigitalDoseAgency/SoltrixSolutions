@@ -70,8 +70,8 @@ export default function CEOQuote() {
           </div>
 
           {/* Right Column: CEO Image */}
-          <div className="relative z-10 lg:col-span-5 h-[320px] sm:h-[400px] lg:h-auto flex items-start md:items-end  justify-center lg:justify-end lg:pr-8 overflow-hidden">
-            <div className="relative w-full h-full min-h-[300px] lg:h-[480px] aspect-[4/5] sm:aspect-auto">
+          <div className="relative z-10 lg:col-span-5  flex items-center   justify-center lg:justify-end lg:pr-8 overflow-hidden pb-0">
+            <div className="relative w-full h-full object-bottom   aspect-[4/5] sm:aspect-auto">
               <Image
                 src="/images/CEO.png"
                 alt="Sagar Pelaprolu, CEO"

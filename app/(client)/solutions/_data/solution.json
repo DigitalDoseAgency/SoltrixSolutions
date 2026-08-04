@@ -1,6 +1,6 @@
 {
   "it-workflows": {
-    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their IT Solution",
+    "whyChooseTitle": "Choose Solitrix for their IT Solution",
     "stats": [
       { "label": "Faster Case Resolution", "value": "40%" },
       { "label": "Security against data breach", "value": "99%" },
@@ -30,16 +30,28 @@
         "question": "Will your ServiceNow solutions grow as our business evolves?",
         "answer": "Your business won't stand still, and neither should your platform. We've supported 120+ ServiceNow implementations by continuously optimising their workflows and introducing new AI capabilities every quarter. Rest assured, we'll help your ServiceNow environment scale with confidence and deliver long-term value."
       }
+    ],
+    "section3cards":[
+      {
+        "image":"/solutions/ITzigzag1.webp"   
+      },
+      {
+        "image":"/solutions/ITzigzag2.webp"
+      },
+      {
+        "image":"/solutions/ITzigzag3.webp"
+      },{
+        "image":"/solutions/ITzigzag4.webp"
+      }
     ]
   },
   "hr-workflows": {
-    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their HR Workflows Solution",
+    "whyChooseTitle": "Choose Solitrix for their HR Workflows Solution",
     "stats": [
       { "label": "Faster Employee Onboarding", "value": "50%" },
       { "label": "Reduction in Manual HR Tasks", "value": "60%" },
       { "label": "Employee Request SLA Compliance", "value": "95%" }
     ],
- 
     "sectionThreeHeading": "Discover How Our HR Solutions Improves Employee Experiences", 
     "sectionFourHeading": "Automate Your HR Processes To Improve Productivity from Day One",
     "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
@@ -60,10 +72,24 @@
         "question": "What is Employee Centre?",
         "answer": "It is a stream of AI agents working in cohesion to help employees confirm requests and get answers from an LLM they trust. These agents connect AI, data and workflows to run business processes from start to finish."
       }
+    ],
+     "section3cards":[
+      {
+        "image":"/solutions/HRzigzag1.webp"   
+      },
+      {
+        "image":"/solutions/HRzigzag2.webp"
+      },
+      {
+        "image":"/solutions/HRzigzag3.webp"
+      },
+      {
+        "image":"/solutions/HRzigzag4.webp"
+      }
     ]
   },
   "customer-workflows": {
-    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Customer Workflows Solution",
+    "whyChooseTitle": "Choose Solitrix for their Customer Workflows Solution",
     "stats": [
       { "label": "Reduction in Customer Churn", "value": "20%" },
       { "label": "Faster Case Resolution Time", "value": "33%" },
@@ -90,10 +116,23 @@
         "question": "Will this replace our sales and service teams?",
         "answer": "No, it removes the busywork so your people can focus on what they're best at. AI agents are meant to handle the repetitive, rules-based work while your team handles the judgment calls."
       }
+    ],
+    "section3cards":[
+      {
+        "image":"/solutions/CWzigzag1.webp"   
+      },
+      {
+        "image":"/solutions/CWzigzag2.webp"
+      },
+      {
+        "image":"/solutions/CWzigzag3.webp"
+      },{
+        "image":"/solutions/CWzigzag4.webp"
+      }
     ]
   },
   "automation": {
-    "whyChooseTitle": "Why the World’s Leading Organisations Choose Solitrix for their Automation",
+    "whyChooseTitle": "Choose Solitrix for their Automation",
     "stats": [
       { "label": "Faster App Development & Onboarding", "value": "2X" },
       { "label": "Less Time Spent on Manual Processes", "value": "22%" },
@@ -120,6 +159,19 @@
       {
         "question": "What happens if our app needs to change after launch?",
         "answer": "As everything is built on low-code foundations, we can iterate and extend your app or portal quickly with additional features or customised workflows without a full rebuild."
+      }
+    ],
+     "section3cards":[
+      {
+        "image":"/solutions/AEzigzag1.webp"   
+      },
+      {
+        "image":"/solutions/AEzigzag2.webp"
+      },
+      {
+        "image":"/solutions/AEzigzag2.webp"
+      },{
+        "image":"/solutions/AEzigzag4.webp"
       }
     ]
   }

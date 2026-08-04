@@ -5,12 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
-  Factory,
   FileText,
-  Layers,
   Heading,
-  Eye,
-  Sliders,
   Sparkles,
   Plus,
   Trash2,
@@ -38,11 +34,10 @@ function getInitialIndustriesCMSData(dbData = {}) {
       : [];
 
     merged[key] = {
-      name: db.name || db.title || base.title || key,
-      heroTitle: db.heroTitle || db.herotitle || base.herotitle || "",
-      heroSubtitle:
-        db.heroSubtitle || db.herosubtitle || base.herosubtitle || "",
-      section3Cards: db.section3Cards || defaultCards,
+      name: db.name,
+      heroTitle: db.heroTitle,
+      heroSubtitle: db.heroSubtitle,
+      section3Cards: db.section3Cards,
       ...db,
     };
   });
@@ -391,12 +386,12 @@ export default function IndustriesPageCMS(props) {
                     </label>
                     <textarea
                       rows={5}
-                      value={card.desc || ""}
+                      value={card.description || ""}
                       onChange={(e) =>
                         handleIndustrySection3CardChange(
                           activeIndustryTab,
                           idx,
-                          "desc",
+                          "description",
                           e.target.value,
                         )
                       }
@@ -411,13 +406,12 @@ export default function IndustriesPageCMS(props) {
         </CardContent>
       </Card>
 
-      {/* ── SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
-
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      {/* ── STICKY SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
+      <div className="sticky bottom-4 z-40 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-2xl ring-1 ring-black/5 dark:ring-white/5 transition-all">
         <div className="flex items-center gap-3">
-          <Save className="h-6 w-6 text-orange-500 shrink-0" />
-          <span className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
-            Save changes to persist all About Page CMS updates directly to
+          <Save className="h-5 w-5 text-orange-500 shrink-0" />
+          <span className="text-sm sm:text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            Save changes to persist all Industries Page CMS updates directly to
             database.
           </span>
         </div>
@@ -425,7 +419,7 @@ export default function IndustriesPageCMS(props) {
           type="button"
           disabled={saving}
           onClick={() => setShowConfirmModal(true)}
-          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-lg px-8 py-3 h-12 gap-2.5 cursor-pointer shadow-md w-full sm:w-auto shrink-0"
+          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-base sm:text-lg px-6 py-2.5 h-11 gap-2 cursor-pointer shadow-lg w-full sm:w-auto shrink-0 transition-all active:scale-95"
         >
           {saving ? (
             <>

@@ -42,6 +42,7 @@ export default function HomePageCMS(props) {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState(null);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   useEffect(() => {
     if (!isControlled) {
@@ -123,35 +124,6 @@ export default function HomePageCMS(props) {
           }
           usps[uspIndex] = { ...usps[uspIndex], [field]: value };
           sol.usps = usps;
-          updated[solIndex] = sol;
-          return updated;
-        });
-      };
-
-  const handleAddUsp = isControlled
-    ? props.handleAddUsp
-    : (solIndex) => {
-        setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : [];
-          const updated = [...base];
-          const sol = { ...updated[solIndex] };
-          const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
-          usps.push({ label: "Title", text: "Content description..." });
-          sol.usps = usps;
-          updated[solIndex] = sol;
-          return updated;
-        });
-      };
-
-  const handleRemoveUsp = isControlled
-    ? props.handleRemoveUsp
-    : (solIndex, uspIndex) => {
-        setStateSolutionsData((prev) => {
-          const base = prev.length > 0 ? prev : [];
-          const updated = [...base];
-          const sol = { ...updated[solIndex] };
-          const usps = Array.isArray(sol.usps) ? [...sol.usps] : [];
-          sol.usps = usps.filter((_, idx) => idx !== uspIndex);
           updated[solIndex] = sol;
           return updated;
         });
@@ -854,19 +826,19 @@ export default function HomePageCMS(props) {
         </CardContent>
       </Card>
 
-      {/* ── SAVE ALL CHANGES BUTTON ────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      {/* ── STICKY SAVE ALL CHANGES BAR ────────────────────────────────────── */}
+      <div className="sticky bottom-4 z-40 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-2xl ring-1 ring-black/5 dark:ring-white/5 transition-all">
         <div className="flex items-center gap-3">
-          <Save className="h-6 w-6 text-orange-500 shrink-0" />
-          <span className="text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+          <Save className="h-5 w-5 text-orange-500 shrink-0" />
+          <span className="text-sm sm:text-base font-semibold text-zinc-800 dark:text-zinc-200">
             Save changes to persist all Home Page CMS updates to database.
           </span>
         </div>
         <Button
           type="button"
           disabled={saving}
-          onClick={handleSaveAll}
-          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-xl px-8 py-3 h-12 gap-2.5 cursor-pointer shadow-md w-full sm:w-auto"
+          onClick={() => setShowConfirmModal(true)}
+          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-base sm:text-lg px-6 py-2.5 h-11 gap-2 cursor-pointer shadow-lg w-full sm:w-auto shrink-0 transition-all active:scale-95"
         >
           {saving ? (
             <>
@@ -881,6 +853,52 @@ export default function HomePageCMS(props) {
           )}
         </Button>
       </div>
+
+      {/* ── CONFIRMATION MODAL ────────────────────────────────────────────── */}
+      {showConfirmModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+          <div className="w-full max-w-sm bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 text-center space-y-4">
+            <div className="h-12 w-12 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 flex items-center justify-center mx-auto border border-orange-200 dark:border-orange-900">
+              <Save className="h-6 w-6" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="font-bold text-lg text-zinc-900 dark:text-white">
+                Confirm Save Changes?
+              </h3>
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                Are you sure you want to save all Home Page CMS updates? Changes
+                will persist directly to the database.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowConfirmModal(false)}
+                className="cursor-pointer font-semibold text-zinc-700 dark:text-zinc-300"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                onClick={() => {
+                  setShowConfirmModal(false);
+                  handleSaveAll();
+                }}
+                disabled={saving}
+                className="bg-orange-600 hover:bg-orange-500 text-white font-bold cursor-pointer min-w-24 shadow-sm"
+              >
+                {saving ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-white" />
+                ) : (
+                  "Yes, Confirm"
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {saveMsg && (
         <div

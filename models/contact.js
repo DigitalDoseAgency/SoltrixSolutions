@@ -16,17 +16,21 @@ const ContactSchema = new mongoose.Schema(
     phone: {
       type: String,
       trim: true,
-      default: "",
+    },
+    company: {
+      type: String,
+      trim: true,
+    },
+    tag: {
+      type: String,
+      trim: true,
+      required: true,
     },
     subject: {
       type: String,
-      default: "General Inquiry",
-      trim: true,
     },
     message: {
       type: String,
-      required: [true, "Message is required"],
-      trim: true,
     },
     status: {
       type: String,
@@ -36,7 +40,8 @@ const ContactSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
-export default mongoose.models.Contact || mongoose.model("Contact", ContactSchema);
+export default mongoose.models.Contact ||
+  mongoose.model("Contact", ContactSchema);

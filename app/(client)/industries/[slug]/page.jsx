@@ -40,16 +40,8 @@ export default async function IndustryDetailPage({ params }) {
   const industry = {
     ...(baseIndustry || {}),
     ...(cmsData || {}),
-    herotitle:
-      cmsData?.heroTitle ||
-      cmsData?.herotitle ||
-      baseIndustry?.herotitle ||
-      baseIndustry?.heroTitle,
-    herosubtitle:
-      cmsData?.heroSubtitle ||
-      cmsData?.herosubtitle ||
-      baseIndustry?.herosubtitle ||
-      baseIndustry?.heroSubtitle,
+    herotitle: cmsData?.heroTitle,
+    herosubtitle: cmsData?.heroSubtitle,
     section3Cards:
       cmsData?.section3Cards && cmsData.section3Cards.length > 0
         ? cmsData.section3Cards
@@ -61,7 +53,7 @@ export default async function IndustryDetailPage({ params }) {
   return (
     <div className="flex-1 bg-white dark:bg-zinc-955 overflow-hidden font-sans pb-16">
       {/* 1. HERO BANNER SECTION */}
-      <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-amber-50/20 text-zinc-900 border-b border-zinc-200/70">
+      <section className="relative pt-32 pb-8 lg:pt-40 lg:pb-32 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-amber-50/20 text-zinc-900 border-b border-zinc-200/70">
         {/* Background Design Layer 1: Soft Dot Matrix Texture */}
         <div className="absolute inset-0 opacity-[0.35] bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [bg-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] pointer-events-none" />
 
@@ -244,7 +236,7 @@ export default async function IndustryDetailPage({ params }) {
 
       {/* 4. KEY FEATURES GRID SECTION */}
       {industry.section4 && (
-        <section className="relative py-14 sm:py-20 lg:py-28 overflow-hidden bg-white text-zinc-900 border-b border-zinc-100">
+        <section className="relative py-10sm:py-20 lg:py-28 overflow-hidden bg-white text-zinc-900 border-b border-zinc-100">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-[800px] h-64 sm:h-[500px] bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute inset-0 opacity-[0.15] bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] [bg-size:24px_24px] pointer-events-none" />
 
@@ -305,28 +297,6 @@ export default async function IndustryDetailPage({ params }) {
           </div>
         </section>
       )}
-
-      {/* 5. OUR HAPPY CUSTOMERS LOGOS SECTION */}
-      <section className="relative py-12 sm:py-16 lg:py-24 overflow-hidden bg-slate-50/60 text-zinc-900 border-b border-zinc-200/70">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-900 mb-8 sm:mb-12">
-            Our happy customer
-          </h2>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-8 lg:gap-12">
-            {["Logo 1", "Logo 2", "Logo 3", "Logo 4", "Logo 5"].map(
-              (logoText, lIdx) => (
-                <div
-                  key={lIdx}
-                  className="px-5 py-3.5 sm:px-8 sm:py-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm  sm:text-xl font-extrabold text-zinc-400 hover:text-zinc-900 hover:border-orange-500/40 hover:shadow-md transition-all duration-300 tracking-wider select-none min-w-[100px] sm:min-w-[140px] text-center"
-                >
-                  {logoText}
-                </div>
-              ),
-            )}
-          </div>
-        </div>
-      </section>
 
       {/* 6. FREQUENTLY ASKED QUESTIONS (FAQ CLIENT COMPONENT) */}
       <FAQLayout faq={industry.faq} />

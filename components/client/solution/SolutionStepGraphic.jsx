@@ -3,7 +3,7 @@
 import React from "react";
 import { Search, Rocket, Activity } from "lucide-react";
 
-export const SolutionStepGraphic = ({ index, category }) => {
+export const SolutionStepGraphic = ({ index }) => {
   return (
     <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-3xl border border-zinc-800 bg-zinc-955/80 shadow-2xl overflow-hidden flex flex-col items-center justify-center p-6 select-none">
       {/* Background radial gradient glow */}

@@ -48,7 +48,7 @@ export default function Stats() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {stats.map((stat, index) => (
-            <StatCard key={index} stat={stat} index={index} />
+            <StatCard key={index} stat={stat} />
           ))}
         </div>
       </div>
@@ -56,7 +56,7 @@ export default function Stats() {
   );
 }
 
-function StatCard({ stat, index }) {
+function StatCard({ stat }) {
   const [count, setCount] = useState(0);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
 

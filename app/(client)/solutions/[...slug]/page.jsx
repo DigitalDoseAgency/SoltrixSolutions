@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams, notFound } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -10,7 +11,6 @@ import {
   Cpu,
   Layers,
   ArrowRight,
-  Play,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -23,6 +23,7 @@ import { SolutionTabGraphic } from "@/components/client/solution/SolutionTabGrap
 import { SolutionStepGraphic } from "@/components/client/solution/SolutionStepGraphic";
 import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
+import DemoModal from "@/components/client/DemoModal";
 
 const iconMap = {
   Monitor: <Monitor className="h-10 w-10 text-blue-500" />,
@@ -42,6 +43,7 @@ export default function SolutionDetailPage() {
   const baseSolution = solutionsData[slugStr];
 
   const [cmsSolution, setCmsSolution] = React.useState(null);
+  const [isDemoModalOpen, setIsDemoModalOpen] = React.useState(false);
 
   React.useEffect(() => {
     async function loadSolutionsCMS() {
@@ -80,13 +82,10 @@ export default function SolutionDetailPage() {
   const solution = {
     ...(baseSolution || {}),
     ...(cmsSolution || {}),
-    whyChooseTitle: cmsSolution?.whyChooseTitle || baseSolution?.whyChooseTitle,
-    sectionThreeHeading:
-      cmsSolution?.sectionThreeHeading || baseSolution?.sectionThreeHeading,
-    sectionFourHeading:
-      cmsSolution?.sectionFourHeading || baseSolution?.sectionFourHeading,
-    sectionFourSubheading:
-      cmsSolution?.sectionFourSubheading || baseSolution?.sectionFourSubheading,
+    whyChooseTitle: baseSolution?.whyChooseTitle,
+    sectionThreeHeading: baseSolution?.sectionThreeHeading,
+    sectionFourHeading: baseSolution?.sectionFourHeading,
+    sectionFourSubheading: baseSolution?.sectionFourSubheading,
     slides:
       cmsSolution?.slides && cmsSolution.slides.length > 0
         ? cmsSolution.slides
@@ -106,20 +105,25 @@ export default function SolutionDetailPage() {
       cmsSolution?.tabs && cmsSolution.tabs.length > 0
         ? cmsSolution.tabs
         : baseSolution?.tabs || [],
-    stats:
-      cmsSolution?.stats && cmsSolution.stats.length > 0
-        ? cmsSolution.stats
-        : baseSolution?.stats || [],
-    faqs:
-      cmsSolution?.faqs && cmsSolution.faqs.length > 0
-        ? cmsSolution.faqs
-        : baseSolution?.faqs || [],
-    section3Cards:
-      cmsSolution?.section3Cards && cmsSolution.section3Cards.length > 0
-        ? cmsSolution.section3Cards
-        : cmsSolution?.detailedRows && cmsSolution.detailedRows.length > 0
-          ? cmsSolution.detailedRows
-          : baseSolution?.section3Cards || baseSolution?.detailedRows || [],
+    stats: baseSolution?.stats || [],
+    faqs: baseSolution?.faqs || [],
+    section3Cards: (() => {
+      const baseCards = baseSolution?.section3cards || [];
+      const cmsCards =
+        cmsSolution?.section3Cards && cmsSolution.section3Cards.length > 0
+          ? cmsSolution.section3Cards
+          : cmsSolution?.detailedRows && cmsSolution.detailedRows.length > 0
+            ? cmsSolution.detailedRows
+            : null;
+
+      if (cmsCards) {
+        return cmsCards.map((card, idx) => ({
+          ...card,
+          image: card.image || baseCards[idx]?.image || "",
+        }));
+      }
+      return baseCards;
+    })(),
     icon: iconMap[baseSolution?.icon] || null,
   };
 
@@ -127,29 +131,33 @@ export default function SolutionDetailPage() {
   const [activeTab, setActiveTab] = React.useState(0);
   const [activeStep, setActiveStep] = React.useState(0);
   const [isStepAutoplayPaused, setIsStepAutoplayPaused] = React.useState(false);
-  const [openFaq, setOpenFaq] = React.useState(null);
 
   const section3Cards = solution.section3Cards;
 
   const rows =
     section3Cards && section3Cards.length > 0
-      ? section3Cards.map((card) => ({
+      ? section3Cards.map((card, idx) => ({
           title: card.title,
-          description: card.desc || card.description,
-          tag: card.tag || "Key Benefit",
+          description: card.description,
+          sectionHeader:
+            card.sectionHeader ||
+            (slugStr === "automation"
+              ? idx === 0
+                ? "App Engine"
+                : idx === 4
+                  ? "Service Portal"
+                  : undefined
+              : undefined),
           image: card.image,
-          sectionHeader: card.sectionHeader,
         }))
       : solution.detailedRows || [
           {
             title: "Solution Overview",
             description: solution.detailedOverview,
-            tag: "Solution Details",
           },
           ...(solution.features || []).map((feature) => ({
             title: feature.title,
-            description: feature.desc || feature.description,
-            tag: "Key Benefit",
+            description: feature.description,
           })),
         ];
 
@@ -188,7 +196,6 @@ export default function SolutionDetailPage() {
     setActiveTab(0);
     setActiveStep(0);
     setIsStepAutoplayPaused(false);
-    setOpenFaq(null);
   }
 
   // Glow colors for category hero backgrounds
@@ -228,30 +235,10 @@ export default function SolutionDetailPage() {
     progressBg: "from-amber-800 to-amber-500",
   };
 
-  // Animation variants
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
   return (
     <div className="flex-1 bg-white dark:bg-zinc-955 overflow-hidden font-sans">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-28 pb-20 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white overflow-hidden">
+      <section className="relative pt-28 pb-10 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white overflow-hidden my-auto">
         {/* Fine background grid with fading mask */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_90%)]" />
 
@@ -285,7 +272,7 @@ export default function SolutionDetailPage() {
         <div className="mx-auto  px-6 lg:px-16 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Content Column */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left min-h-[380px] justify-center">
+            <div className="lg:col-span-7 flex flex-col items-start text-left min-h-[380px] justify-center ">
               <div className="w-full flex flex-col items-start">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -296,33 +283,23 @@ export default function SolutionDetailPage() {
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full flex flex-col items-start"
                   >
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
+                    <h1 className="text-2xl sm:text-3xl lg:text-5xl xl:text-6xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5">
                       {solution.slides[activeSlide]?.title}
                     </h1>
-                    <p className=" text-lg md:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
+                    <p className="text-sm md:text-lg md:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed max-w-2xl mb-8">
                       {solution.slides[activeSlide]?.description}
                     </p>
 
                     {/* Slider CTAs */}
                     <div className="flex flex-wrap gap-4">
-                      <Link href="#overview-details">
-                        <Button
-                          size="lg"
-                          variant="outline"
-                          className="border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 text-zinc-900 dark:text-white rounded-full px-6 py-5.5 font-bold uppercase tracking-wider transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
-                        >
-                          <span>Learn more</span>
-                        </Button>
-                      </Link>
-                      <Link href="/contact">
-                        <Button
-                          size="lg"
-                          className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-6 py-5.5 font-bold uppercase tracking-wider shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 transition-all duration-200 flex items-center gap-2 hover:scale-[1.03] active:scale-[0.97]"
-                        >
-                          <span>Demo</span>
-                          <ArrowRight className="h-4 w-4" />
-                        </Button>
-                      </Link>
+                      <Button
+                        size="lg"
+                        onClick={() => setIsDemoModalOpen(true)}
+                        className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-6 py-5.5 font-bold uppercase tracking-wider shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 transition-all duration-200 flex items-center gap-2 hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+                      >
+                        <span>Request Demo</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
                     </div>
                   </motion.div>
                 </AnimatePresence>
@@ -366,9 +343,9 @@ export default function SolutionDetailPage() {
         </div>
       </section>
 
-      {/* NEW: WHY CHOOSE STATS SECTION */}
+      {/* 2.NEW: WHY CHOOSE STATS SECTION */}
       {solution.stats && solution.stats.length > 0 && (
-        <section className="py-12 md:py-18  dark:bg-zinc-955/20  relative overflow-hidden">
+        <section className="py-10 md:py-18  dark:bg-zinc-955/20  relative overflow-hidden">
           {/* Subtle grid background */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_90%)]" />
 
@@ -380,7 +357,7 @@ export default function SolutionDetailPage() {
             className={`absolute -bottom-12 -right-12 w-96 h-96 ${sectionTwoTheme.glow2} rounded-full blur-[100px] pointer-events-none opacity-40`}
           />
 
-          <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
+          <div className="mx-auto px-6 lg:px-8 relative z-10">
             <motion.h3
               className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-zinc-900 dark:text-white text-center mb-8 lg:mb-16 max-w-4xl mx-auto leading-tight uppercase"
               initial={{ opacity: 0, y: 15 }}
@@ -388,7 +365,11 @@ export default function SolutionDetailPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {solution.whyChooseTitle}
+              Why the World’s Leading Organisations <br />
+              <span className="text-orange-500">
+                {" "}
+                {solution.whyChooseTitle}
+              </span>
             </motion.h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
@@ -437,10 +418,10 @@ export default function SolutionDetailPage() {
         </section>
       )}
 
-      {/* 2. OVERVIEW & FEATURES (ALTERNATING ZIG-ZAG LAYOUT) */}
+      {/* 3. OVERVIEW & FEATURES (ALTERNATING ZIG-ZAG LAYOUT) */}
       <section
         id="overview-details"
-        className="py-12 md:py-24 relative overflow-hidden"
+        className="py-10 md:py-18 relative overflow-hidden"
       >
         {/* Modern Dynamic Background Design */}
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -510,37 +491,28 @@ export default function SolutionDetailPage() {
 
         <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
           {/* Top Section Header */}
-          <div className="max-w-3xl mx-auto text-center mb-10 md:mb-28">
+          <div className="max-w-3xl mx-auto text-center mb-6 md:mb-18">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-zinc-900 dark:text-white tracking-tight leading-tight">
               {(() => {
-                const headingText =
-                  solution.sectionThreeHeading ||
-                  "Automating workflows with certified architectural design.";
-                const words = headingText.split(" ");
-                if (words.length <= 2) {
+                const headingText = solution.sectionThreeHeading || "";
+                const match = headingText.match(/(.*?\bsolutions?\b)(.*)/i);
+                if (match && match[2].trim()) {
                   return (
-                    <span className="bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 bg-clip-text text-transparent">
-                      {headingText}
-                    </span>
+                    <>
+                      {match[1].trim()} <br />
+                      <span className="bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 bg-clip-text text-transparent">
+                        {match[2].trim()}
+                      </span>
+                    </>
                   );
                 }
-                const lastTwoIndex = words.length - 2;
-                const firstPart = words.slice(0, lastTwoIndex).join(" ");
-                const secondPart = words.slice(lastTwoIndex).join(" ");
-                return (
-                  <>
-                    {firstPart}{" "}
-                    <span className="bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 bg-clip-text text-transparent">
-                      {secondPart}
-                    </span>
-                  </>
-                );
+                return headingText;
               })()}
             </h2>
           </div>
 
           {/* Alternating Zig-Zag Content Rows */}
-          <div className="space-y-8 md:space-y-16">
+          <div className="space-y-8 md:space-y-10">
             {rows.map((row, idx) => {
               const isEven = idx % 2 === 0;
               return (
@@ -551,9 +523,9 @@ export default function SolutionDetailPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.6 }}
-                      className={`w-full text-center ${idx > 0 ? "pt-16 md:pt-24 mt-8 border-t border-zinc-200/80 dark:border-zinc-800/80" : "pb-4"}`}
+                      className={`w-full text-center ${idx > 0 ? "pt-16 md:pt-20" : "pb-4"}`}
                     >
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-zinc-900 dark:text-white tracking-tight uppercase">
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-black  dark:text-white tracking-tight uppercase text-orange-500">
                         {row.sectionHeader}
                       </h3>
                     </motion.div>
@@ -567,10 +539,10 @@ export default function SolutionDetailPage() {
                       viewport={{ once: true, margin: "-100px" }}
                       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <h3 className="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-5 leading-tight">
+                      <h3 className="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-2 md:mb-5 leading-tight">
                         {row.title}
                       </h3>
-                      <p className="text-xl lg:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed font-medium">
+                      <p className=" lg:text-xl text-zinc-650 dark:text-zinc-400 leading-relaxed font-medium">
                         {row.description}
                       </p>
                     </motion.div>
@@ -587,12 +559,12 @@ export default function SolutionDetailPage() {
                         delay: 0.1,
                       }}
                     >
-                      <SolutionRowGraphic
-                        type={row.tag}
-                        index={idx % 4}
-                        titleGradients={titleGradients}
-                        svgGradients={svgGradients}
-                        image={row.image}
+                      <Image
+                        src={row?.image}
+                        alt={row.title || "Solution graphic"}
+                        width={600}
+                        height={400}
+                        className="w-full h-auto object-cover rounded-xl"
                       />
                     </motion.div>
                   </div>
@@ -603,15 +575,31 @@ export default function SolutionDetailPage() {
         </div>
       </section>
 
-      {/* 3. DEMO ACTION TAB SECTION */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-zinc-50/90 via-white to-zinc-50/90 dark:from-zinc-950 dark:via-zinc-900/60 dark:to-zinc-950 text-zinc-900 dark:text-white overflow-hidden relative ">
+      {/* 4. DEMO ACTION TAB SECTION */}
+      <section className="py-10 md:py-18 bg-gradient-to-b from-zinc-50/90 via-white to-zinc-50/90 dark:from-zinc-950 dark:via-zinc-900/60 dark:to-zinc-950 text-zinc-900 dark:text-white overflow-hidden relative ">
         <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
           {/* Section Header */}
-          <div className="max-w-4xl mx-auto text-center mb-12 md:mb-16">
+          <div className="max-w-4xl mx-auto text-center mb-6 md:mb-16">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight mb-5 uppercase">
-              {solution.sectionFourHeading}
+              {(() => {
+                const headingText = (solution.sectionFourHeading || "").trim();
+                const words = headingText.split(/\s+/);
+                if (words.length <= 4) {
+                  return headingText;
+                }
+                const firstFour = words.slice(0, 4).join(" ");
+                const rest = words.slice(4).join(" ");
+                return (
+                  <>
+                    {firstFour} <br />
+                    <span className="bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 bg-clip-text text-transparent">
+                      {rest}
+                    </span>
+                  </>
+                );
+              })()}
             </h2>
-            <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium max-w-3xl mx-auto">
+            <p className="md:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium max-w-3xl mx-auto">
               {solution.sectionFourSubheading}
             </p>
           </div>
@@ -635,7 +623,7 @@ export default function SolutionDetailPage() {
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <span className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl text-white py-2 max-sm:text-sm font-bold uppercase tracking-wide px-4 text-center truncate shadow-md shadow-orange-500/20">
-                  {solution.tabs[activeTab]?.menuName}
+                  {solution.tabs[activeTab]?.title}
                 </span>
                 <button
                   onClick={() =>
@@ -661,7 +649,7 @@ export default function SolutionDetailPage() {
                           : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
                       }`}
                     >
-                      {tab?.menuName}
+                      {tab?.title}
                     </button>
                   ))}
                 </div>
@@ -669,7 +657,7 @@ export default function SolutionDetailPage() {
 
               {/* Tab Content Card */}
               <div className="w-full bg-white/80 dark:bg-zinc-900/60 border-2 border-orange-500 dark:border-orange-500/30 p-8 sm:p-12 rounded-3xl mt-6 md:mt-10 backdrop-blur-xl relative overflow-hidden shadow-[0_10px_40px_rgba(249,115,22,0.12)] dark:shadow-[0_0_35px_rgba(249,115,22,0.15)] transition-all duration-300">
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-16 items-center">
                   {/* Left: text content */}
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -682,14 +670,18 @@ export default function SolutionDetailPage() {
                       <h3 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-5 leading-tight">
                         {solution.tabs[activeTab]?.title}
                       </h3>
-                      <p className="text-lg md:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-medium">
+                      <p className=" md:text-xl text-zinc-650 dark:text-zinc-300 leading-relaxed font-medium">
                         {solution.tabs[activeTab]?.description}
                       </p>
                     </motion.div>
                   </AnimatePresence>
 
                   {/* Right: screenshot graphic */}
-                  <SolutionTabGraphic index={activeTab} category={slugStr} />
+                  <SolutionTabGraphic
+                    index={activeTab}
+                    category={slugStr}
+                    image={solution.tabs[activeTab]?.image}
+                  />
                 </div>
               </div>
             </div>
@@ -702,7 +694,7 @@ export default function SolutionDetailPage() {
         <section
           onMouseEnter={() => setIsStepAutoplayPaused(true)}
           onMouseLeave={() => setIsStepAutoplayPaused(false)}
-          className="py-12 md:py-18  dark:bg-zinc-955  relative overflow-hidden"
+          className="pt-10 md:py-18  dark:bg-zinc-955  relative overflow-hidden"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
             {/* Header */}
@@ -803,7 +795,7 @@ export default function SolutionDetailPage() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: 20 }}
                     transition={{ duration: 0.3 }}
-                    className="space-y-4"
+                    className="space-y-2 lg:space-y-4"
                   >
                     <h3 className="text-xl md:text-4xl font-bold md:font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
                       {solution.steps[activeStep]?.title}
@@ -830,6 +822,10 @@ export default function SolutionDetailPage() {
         />
       )}
       <CTABanner />
+      <DemoModal
+        isOpen={isDemoModalOpen}
+        onClose={() => setIsDemoModalOpen(false)}
+      />
     </div>
   );
 }

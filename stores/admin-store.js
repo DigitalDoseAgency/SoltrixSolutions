@@ -11,7 +11,7 @@ import { adminLogoutAction } from "@/actions/auth/logout";
  */
 export const useAdminStore = create(
   persist(
-    (set, get) => ({
+    (set) => ({
       user: null,
       isAuthenticated: false,
       isLoading: false,

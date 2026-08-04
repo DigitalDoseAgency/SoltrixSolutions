@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Star, Quote } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { getHomePageCMSAction } from "@/actions/cms";
 
 export default function Testimonials() {
   const [reviews, setReviews] = useState([]);
+  const scrollRef = useRef(null);
 
   useEffect(() => {
     async function loadCMSData() {
@@ -25,23 +26,66 @@ export default function Testimonials() {
     loadCMSData();
   }, []);
 
+  const isScrollable = reviews.length > 3;
+
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const scrollAmount = direction === "left" ? -400 : 400;
+      scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+
   return (
-    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 py-20 sm:py-28 overflow-x-clip">
+    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 pb-10 md:py-20 overflow-x-clip">
       <div className="mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
-            Feedback That <span className="text-orange-500">Matters</span>
-          </h2>
-          <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed">
-            From the People We Support
-          </p>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-7xl mx-auto mb-8 lg:mb-16">
+          <div className="text-center md:text-left">
+            <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
+              Feedback That <span className="text-orange-500">Matters</span>
+            </h2>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed">
+              From the People We Support
+            </p>
+          </div>
+
+          {/* Horizontal Scroll Navigation Arrows (Only rendered when > 3 cards) */}
+          {isScrollable && (
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                onClick={() => scroll("left")}
+                className="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-orange-500 hover:text-white dark:hover:bg-orange-600 hover:border-orange-500 shadow-md transition-all cursor-pointer active:scale-95"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => scroll("right")}
+                className="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-orange-500 hover:text-white dark:hover:bg-orange-600 hover:border-orange-500 shadow-md transition-all cursor-pointer active:scale-95"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Testimonials Track (Horizontal Scroll on Mobile, Grid on MD+) */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden space-x-5 px-6 -mx-6 pt-4 pb-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:space-x-0 md:px-0 md:mx-0 md:gap-12 lg:gap-10">
+        {/* Testimonials Container */}
+        <div
+          ref={scrollRef}
+          className={
+            isScrollable
+              ? "flex overflow-x-auto snap-x snap-mandatory scroll-smooth space-x-6 pt-4 pb-8 px-4 -mx-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 pt-4 pb-8"
+          }
+        >
           {reviews.map((rev, index) => (
-            <TestimonialCard key={index} rev={rev} index={index} />
+            <TestimonialCard
+              key={index}
+              rev={rev}
+              index={index}
+              isScrollable={isScrollable}
+            />
           ))}
         </div>
       </div>
@@ -49,9 +93,8 @@ export default function Testimonials() {
   );
 }
 
-function TestimonialCard({ rev, index }) {
+function TestimonialCard({ rev, index, isScrollable }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
 
   // Gradient themes based on card index
@@ -98,9 +141,11 @@ function TestimonialCard({ rev, index }) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={`relative group flex flex-col justify-between p-6 sm:p-8 pt-20 sm:pt-24 rounded-[32px] bg-white/70 dark:bg-zinc-900/50 border ${borderClass} hover:shadow-2xl transition-all duration-500 select-none overflow-visible min-h-[360px] sm:min-h-[380px] w-[85vw] max-w-[340px] sm:max-w-[380px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink`}
+      className={`relative group flex flex-col justify-between p-6 sm:p-8 pt-20 sm:pt-24 rounded-[32px] bg-white/70 dark:bg-zinc-900/50 border ${borderClass} hover:shadow-2xl transition-all duration-500 select-none overflow-visible min-h-[360px] sm:min-h-[380px] ${
+        isScrollable
+          ? "w-[85vw] max-w-[340px] sm:w-[360px] sm:max-w-[360px] md:w-[380px] md:max-w-[380px] shrink-0 snap-center"
+          : "w-full shrink"
+      }`}
     >
       {/* Interactive Background Glow layer */}
       <div
@@ -139,14 +184,14 @@ function TestimonialCard({ rev, index }) {
           <div
             className={`w-[3px] rounded-full shrink-0 ${lineClass} opacity-80`}
           />
-          <p className="text-zinc-900 dark:text-zinc-100  sm:text-base leading-relaxed italic font-medium select-none">
+          <p className="text-zinc-900 dark:text-zinc-100 sm:text-base leading-relaxed italic font-medium select-none">
             &ldquo;{rev.quote}&rdquo;
           </p>
         </div>
 
         {/* Footer Details */}
         <div className="flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800/60 pt-4 mt-auto">
-          <span className=" font-semibold text-zinc-500 dark:text-zinc-400 tracking-wider">
+          <span className="font-semibold text-zinc-500 dark:text-zinc-400 tracking-wider">
             {rev.role}
           </span>
         </div>

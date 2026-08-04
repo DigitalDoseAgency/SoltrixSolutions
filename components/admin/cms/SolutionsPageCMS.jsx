@@ -5,11 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import {
-  Workflow,
-  FileText,
   Layers,
-  Heading,
-  Eye,
   Sliders,
   Sparkles,
   Footprints,
@@ -18,8 +14,6 @@ import {
   LayoutGrid,
   Loader2,
   Save,
-  CheckCircle2,
-  AlertCircle,
 } from "lucide-react";
 import { getSolutionsPageCMSAction, saveCMSAction } from "@/actions/cms";
 import baseSolutionsData from "@/app/(client)/solutions/_data/solution.json";
@@ -38,12 +32,12 @@ function getInitialSolutionsCMSData(dbData = {}) {
     const mergedSlides =
       dbSlides.length > 0
         ? dbSlides.map((s) => ({
-            title: s.title || s.heading || "",
-            description: s.description || s.desc || "",
+            title: s.title,
+            description: s.description,
           }))
         : baseSlides.map((s) => ({
-            title: s.title || s.heading || "",
-            description: s.description || s.desc || "",
+            title: s.title,
+            description: s.description,
           }));
 
     const baseSteps = base.steps || [];
@@ -51,12 +45,12 @@ function getInitialSolutionsCMSData(dbData = {}) {
     const mergedSteps =
       dbSteps.length > 0
         ? dbSteps.map((s) => ({
-            title: s.title || s.label || s.stepTitle || "",
-            description: s.description || s.desc || "",
+            title: s.title,
+            description: s.description,
           }))
         : baseSteps.map((s) => ({
-            title: s.title || s.label || s.stepTitle || "",
-            description: s.description || s.desc || "",
+            title: s.title,
+            description: s.description,
           }));
 
     const baseCards = base.section3Cards || base.detailedRows || [];
@@ -65,13 +59,13 @@ function getInitialSolutionsCMSData(dbData = {}) {
       dbCards.length > 0
         ? dbCards.map((c) => ({
             title: c.title || "",
-            description: c.description || c.desc || "",
+            description: c.description || "",
             tag: c.tag || "",
             image: c.image || "",
           }))
         : baseCards.map((c) => ({
             title: c.title || "",
-            description: c.description || c.desc || "",
+            description: c.description || "",
             tag: c.tag || "",
             image: c.image || "",
           }));
@@ -81,12 +75,12 @@ function getInitialSolutionsCMSData(dbData = {}) {
     const mergedTabs =
       dbTabs.length > 0
         ? dbTabs.map((t) => ({
-            title: t.title || t.menuName || "",
-            description: t.description || t.desc || "",
+            title: t.title,
+            description: t.description,
           }))
         : baseTabs.map((t) => ({
-            title: t.title || t.menuName || "",
-            description: t.description || t.desc || "",
+            title: t.title,
+            description: t.description,
           }));
 
     merged[key] = {
@@ -102,22 +96,20 @@ function getInitialSolutionsCMSData(dbData = {}) {
       const db = dbData[key] || {};
       merged[key] = {
         slides: (db.slides || []).map((s) => ({
-          title: s.title || s.heading || "",
-          description: s.description || s.desc || "",
+          title: s.title,
+          description: s.description,
         })),
         steps: (db.steps || []).map((s) => ({
-          title: s.title || s.label || s.stepTitle || "",
-          description: s.description || s.desc || "",
+          title: s.title,
+          description: s.description,
         })),
         section3Cards: (db.section3Cards || db.detailedRows || []).map((c) => ({
           title: c.title || "",
-          description: c.description || c.desc || "",
-          tag: c.tag || "",
-          image: c.image || "",
+          description: c.description,
         })),
         tabs: (db.tabs || []).map((t) => ({
-          title: t.title || t.menuName || "",
-          description: t.description || t.desc || "",
+          title: t.title,
+          description: t.description,
         })),
       };
     }
@@ -177,11 +169,11 @@ export default function SolutionsPageCMS(props) {
           const finalVal =
             field === "title"
               ? value.slice(0, 70)
-              : field === "desc" || field === "description"
+              : field === "description"
                 ? value.slice(0, 170)
                 : value;
 
-          if (field === "desc" || field === "description") {
+          if (field === "description") {
             updatedSlides[slideIdx] = {
               ...updatedSlides[slideIdx],
               desc: finalVal,
@@ -272,18 +264,15 @@ export default function SolutionsPageCMS(props) {
             updatedSteps[stepIdx] = {};
           }
           const targetField =
-            field === "desc" || field === "description"
+            field === "description"
               ? "description"
-              : field === "label" || field === "stepTitle" || field === "title"
+              : field === "title"
                 ? "title"
                 : field;
           updatedSteps[stepIdx] = {
             ...updatedSteps[stepIdx],
             [targetField]: value,
           };
-          delete updatedSteps[stepIdx].desc;
-          delete updatedSteps[stepIdx].label;
-          delete updatedSteps[stepIdx].stepTitle;
 
           return {
             ...prev,
@@ -363,13 +352,11 @@ export default function SolutionsPageCMS(props) {
           if (!updatedCards[cardIdx]) {
             updatedCards[cardIdx] = {};
           }
-          const targetField =
-            field === "desc" || field === "description" ? "description" : field;
+          const targetField = field === "description" ? "description" : field;
           updatedCards[cardIdx] = {
             ...updatedCards[cardIdx],
             [targetField]: value,
           };
-          delete updatedCards[cardIdx].desc;
 
           return {
             ...prev,
@@ -389,11 +376,13 @@ export default function SolutionsPageCMS(props) {
           const currentCards =
             currentSolution.section3Cards || currentSolution.detailedRows || [];
 
-          if (currentCards.length >= 4) {
+          const maxCards = solutionSlug === "automation" ? 8 : 4;
+
+          if (currentCards.length >= maxCards) {
             setToast({
               show: true,
               type: "error",
-              message: "Maximum 4 feature cards allowed for Section 3.",
+              message: `Maximum ${maxCards} feature cards allowed for Section 3.`,
             });
             return prev;
           }
@@ -402,7 +391,6 @@ export default function SolutionsPageCMS(props) {
             title: "New Solution Feature Overview",
             description:
               "Describe workflow design, architecture and benefits...",
-            image: "",
           };
           return {
             ...prev,
@@ -454,17 +442,15 @@ export default function SolutionsPageCMS(props) {
             updatedTabs[tabIdx] = {};
           }
           const targetField =
-            field === "desc" || field === "description"
+            field === "description"
               ? "description"
-              : field === "menuName" || field === "title"
+              : field === "title"
                 ? "title"
                 : field;
           updatedTabs[tabIdx] = {
             ...updatedTabs[tabIdx],
             [targetField]: value,
           };
-          delete updatedTabs[tabIdx].desc;
-          delete updatedTabs[tabIdx].menuName;
 
           return {
             ...prev,
@@ -575,9 +561,9 @@ export default function SolutionsPageCMS(props) {
   const activeSolution = solutionsCMSData[effectiveTab] || {
     name: "Solution",
     hero: {
-      tag: "Enterprise Capability",
-      heading: "ServiceNow Workflows",
-      description: "Transform service delivery.",
+      tag: " ",
+      heading: "",
+      description: "",
     },
     slides: [],
     steps: [],
@@ -752,24 +738,23 @@ export default function SolutionsPageCMS(props) {
                         </label>
                         <span
                           className={`text-sm font-mono font-bold ${
-                            (slide.desc || slide.description || "").length >=
-                            170
+                            (slide.description || "").length >= 170
                               ? "text-amber-500 dark:text-amber-400"
                               : "text-zinc-400"
                           }`}
                         >
-                          {(slide.desc || slide.description || "").length}/170
+                          {(slide.description || "").length}/170
                         </span>
                       </div>
                       <textarea
                         rows={5}
                         maxLength={170}
-                        value={slide.desc || slide.description || ""}
+                        value={slide.description || ""}
                         onChange={(e) =>
                           handleSolutionSlideChange(
                             effectiveTab,
                             idx,
-                            "desc",
+                            "description",
                             e.target.value.slice(0, 170),
                           )
                         }
@@ -794,27 +779,37 @@ export default function SolutionsPageCMS(props) {
               Section 3: Overview & Feature Rows — [{getTabLabel(effectiveTab)}]
             </span>
           </CardTitle>
-          <Button
-            type="button"
-            size="sm"
-            disabled={section3Cards.length >= 4}
-            onClick={() => handleAddSolutionSection3Card(effectiveTab)}
-            className={`font-bold h-8 px-3 gap-1 transition-all ${
-              section3Cards.length >= 4
-                ? "opacity-50 cursor-not-allowed bg-zinc-300 dark:bg-zinc-800 text-zinc-500"
-                : "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
-            }`}
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Add Feature Card ({section3Cards.length}/4)</span>
-          </Button>
+          {(() => {
+            const maxSection3Cards = effectiveTab === "automation" ? 8 : 4;
+            return (
+              <Button
+                type="button"
+                size="sm"
+                disabled={section3Cards.length >= maxSection3Cards}
+                onClick={() => handleAddSolutionSection3Card(effectiveTab)}
+                className={`font-bold h-8 px-3 gap-1 transition-all ${
+                  section3Cards.length >= maxSection3Cards
+                    ? "opacity-50 cursor-not-allowed bg-zinc-300 dark:bg-zinc-800 text-zinc-500"
+                    : "bg-orange-600 hover:bg-orange-500 text-white cursor-pointer"
+                }`}
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add Feature Card ({section3Cards.length}/{maxSection3Cards})</span>
+              </Button>
+            );
+          })()}
         </CardHeader>
         <CardContent className="px-6 py-2 space-y-6">
           <div className="space-y-4">
-            <h4 className="text-sm font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
-              <Layers className="h-4 w-4 text-orange-500" />
-              <span>Overview & Feature Rows ({section3Cards.length}/4)</span>
-            </h4>
+            {(() => {
+              const maxSection3Cards = effectiveTab === "automation" ? 8 : 4;
+              return (
+                <h4 className="text-sm font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
+                  <Layers className="h-4 w-4 text-orange-500" />
+                  <span>Overview & Feature Rows ({section3Cards.length}/{maxSection3Cards})</span>
+                </h4>
+              );
+            })()}
 
             {section3Cards.length === 0 ? (
               <p className="text-zinc-400 italic text-center py-4">
@@ -829,9 +824,22 @@ export default function SolutionsPageCMS(props) {
                     className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 space-y-3"
                   >
                     <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                      <span className="font-bold uppercase tracking-wider text-orange-500">
-                        Feature Card #{idx + 1}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold uppercase tracking-wider text-orange-500">
+                          Feature Card #{idx + 1}
+                        </span>
+                        {effectiveTab === "automation" && (
+                          <span
+                            className={`text-xs px-2.5 py-0.5 rounded-full font-extrabold ${
+                              idx < 4
+                                ? "bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20"
+                                : "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                            }`}
+                          >
+                            {idx < 4 ? "App Engine" : "Service Portal"}
+                          </span>
+                        )}
+                      </div>
                       <Button
                         type="button"
                         variant="ghost"
@@ -876,12 +884,12 @@ export default function SolutionsPageCMS(props) {
                       </label>
                       <textarea
                         rows={3}
-                        value={card.desc || card.description || ""}
+                        value={card.description || ""}
                         onChange={(e) =>
                           handleSolutionSection3CardChange(
                             effectiveTab,
                             idx,
-                            "desc",
+                            "description",
                             e.target.value,
                           )
                         }
@@ -987,12 +995,12 @@ export default function SolutionsPageCMS(props) {
                       </label>
                       <textarea
                         rows={3}
-                        value={tab.desc || tab.description || ""}
+                        value={tab.description || ""}
                         onChange={(e) =>
                           handleSolutionTabChange(
                             effectiveTab,
                             idx,
-                            "desc",
+                            "description",
                             e.target.value,
                           )
                         }
@@ -1092,12 +1100,12 @@ export default function SolutionsPageCMS(props) {
                     </label>
                     <textarea
                       rows={4}
-                      value={step.desc || step.description || ""}
+                      value={step.description || ""}
                       onChange={(e) =>
                         handleSolutionStepChange(
                           effectiveTab,
                           idx,
-                          "desc",
+                          "description",
                           e.target.value,
                         )
                       }
@@ -1112,12 +1120,12 @@ export default function SolutionsPageCMS(props) {
         </CardContent>
       </Card>
 
-      {/* ── SAVE ALL CHANGES BOTTOM BAR ─────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      {/* ── STICKY SAVE ALL CHANGES BOTTOM BAR ─────────────────────────────────── */}
+      <div className="sticky bottom-4 z-40 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-200/90 dark:border-zinc-800/90 shadow-2xl ring-1 ring-black/5 dark:ring-white/5 transition-all">
         <div className="flex items-center gap-3">
-          <Save className="h-6 w-6 text-orange-500 shrink-0" />
-          <span className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
-            Save changes to persist all About Page CMS updates directly to
+          <Save className="h-5 w-5 text-orange-500 shrink-0" />
+          <span className="text-sm sm:text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            Save changes to persist all Solutions Page CMS updates directly to
             database.
           </span>
         </div>
@@ -1125,7 +1133,7 @@ export default function SolutionsPageCMS(props) {
           type="button"
           disabled={saving}
           onClick={() => setShowConfirmModal(true)}
-          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-lg px-8 py-3 h-12 gap-2.5 cursor-pointer shadow-md w-full sm:w-auto shrink-0"
+          className="bg-orange-600 hover:bg-orange-500 text-white font-bold text-base sm:text-lg px-6 py-2.5 h-11 gap-2 cursor-pointer shadow-lg w-full sm:w-auto shrink-0 transition-all active:scale-95"
         >
           {saving ? (
             <>

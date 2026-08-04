@@ -7,7 +7,7 @@ export default function HowWeWorkStepper({ steps }) {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center pt-6">
       {/* Left: Active steps content switcher (Typographical Vertical Tracker) */}
       <div className="lg:col-span-6 relative pl-6 border-l border-zinc-200 dark:border-zinc-800 py-2 space-y-6">
         {steps.map((step, idx) => (
@@ -51,7 +51,7 @@ export default function HowWeWorkStepper({ steps }) {
             </h1>
 
             {activeStep === idx && (
-              <p className="text-zinc-650 text-lg dark:text-zinc-400 leading-relaxed mt-2 transition-all duration-300">
+              <p className="text-zinc-650 lg:text-lg dark:text-zinc-400 leading-relaxed mt-2 transition-all duration-300">
                 {step.description}
               </p>
             )}
@@ -66,9 +66,9 @@ export default function HowWeWorkStepper({ steps }) {
           <div className="w-72 h-72 rounded-full bg-gradient-to-tr from-orange-500 to-indigo-500 blur-3xl animate-pulse" />
         </div>
 
-        <div className="w-full max-w-[420px] flex flex-col justify-between py-6 relative z-10">
+        <div className="w-full max-w-[420px] flex flex-col justify-between lg:py-6 relative z-10">
           {/* Meta header */}
-          <div className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-900 pb-4 mb-8">
+          <div className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-900 pb-4 lg:mb-8">
             <span className="font-black text-zinc-400 dark:text-zinc-550 uppercase tracking-widest">
               Active Workspace
             </span>

@@ -23,7 +23,6 @@ import {
 import {
   getAllTeamMembersAction,
   saveCompanyDetailsAction,
-  addTeamMemberAction,
   deleteTeamMemberAction,
 } from "@/actions/companyDetails";
 
