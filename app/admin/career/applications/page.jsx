@@ -38,6 +38,7 @@ import {
   Calendar,
   Link2,
   Award,
+  ExternalLink,
 } from "lucide-react";
 
 export default function AdminJobApplicationsPage() {
@@ -207,8 +208,8 @@ export default function AdminJobApplicationsPage() {
     }
   };
 
-  const handleDownloadResume = async (app) => {
-    if (!app.resumeData) {
+  const handleOpenResume = async (app) => {
+    if (!app || !app.resumeData) {
       setToast({
         show: true,
         type: "error",
@@ -218,6 +219,17 @@ export default function AdminJobApplicationsPage() {
     }
 
     try {
+      // If it's a direct public web URL or file path, open directly
+      if (
+        typeof app.resumeData === "string" &&
+        (app.resumeData.startsWith("http://") ||
+          app.resumeData.startsWith("https://") ||
+          app.resumeData.startsWith("/uploads/"))
+      ) {
+        window.open(app.resumeData, "_blank", "noopener,noreferrer");
+        return;
+      }
+
       const res = await getResumeDownloadAction(app.resumeData);
       if (!res?.success || !res?.dataUrl) {
         setToast({
@@ -228,33 +240,22 @@ export default function AdminJobApplicationsPage() {
         return;
       }
 
-      const downloadFileName =
-        app.resumeName ||
-        res.filename ||
-        `${app.fullName.replace(/\s+/g, "_")}_Resume.pdf`;
-
-      // Convert Base64 string directly to binary Blob without fetch() byte re-encoding
+      // Convert Base64 data URL to Blob and open in new browser tab
       const blob = base64ToBlob(res.dataUrl);
       if (!blob) {
         throw new Error("Failed to decode binary file bytes.");
       }
 
       const blobUrl = window.URL.createObjectURL(blob);
+      window.open(blobUrl, "_blank");
 
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = downloadFileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
+      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 30000);
     } catch (err) {
-      console.error("Error downloading resume:", err);
+      console.error("Error opening resume in new tab:", err);
       setToast({
         show: true,
         type: "error",
-        message: "Failed to download resume file.",
+        message: "Failed to open resume file in new tab.",
       });
     }
   };
@@ -550,11 +551,11 @@ export default function AdminJobApplicationsPage() {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => handleDownloadResume(app)}
+                            onClick={() => handleOpenResume(app)}
                             className="h-8 text-xs gap-1.5 cursor-pointer border-orange-200 dark:border-orange-900 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/40"
                           >
-                            <Download className="w-3.5 h-3.5" />
-                            <span>Download</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            <span>View Resume</span>
                           </Button>
                         ) : (
                           <span className="text-xs text-zinc-400 italic">
@@ -771,11 +772,11 @@ export default function AdminJobApplicationsPage() {
                 </div>
 
                 <Button
-                  onClick={() => handleDownloadResume(selectedApp)}
+                  onClick={() => handleOpenResume(selectedApp)}
                   className="bg-orange-600 hover:bg-orange-500 text-white font-bold cursor-pointer gap-2"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume</span>
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Open Resume in New Tab</span>
                 </Button>
               </div>
 

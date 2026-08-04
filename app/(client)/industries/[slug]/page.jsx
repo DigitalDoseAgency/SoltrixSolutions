@@ -40,16 +40,8 @@ export default async function IndustryDetailPage({ params }) {
   const industry = {
     ...(baseIndustry || {}),
     ...(cmsData || {}),
-    herotitle:
-      cmsData?.heroTitle ||
-      cmsData?.herotitle ||
-      baseIndustry?.herotitle ||
-      baseIndustry?.heroTitle,
-    herosubtitle:
-      cmsData?.heroSubtitle ||
-      cmsData?.herosubtitle ||
-      baseIndustry?.herosubtitle ||
-      baseIndustry?.heroSubtitle,
+    herotitle: cmsData?.heroTitle,
+    herosubtitle: cmsData?.heroSubtitle,
     section3Cards:
       cmsData?.section3Cards && cmsData.section3Cards.length > 0
         ? cmsData.section3Cards
@@ -305,28 +297,6 @@ export default async function IndustryDetailPage({ params }) {
           </div>
         </section>
       )}
-
-      {/* 5. OUR HAPPY CUSTOMERS LOGOS SECTION */}
-      <section className="relative py-10 sm:py-16 lg:py-24 overflow-hidden bg-slate-50/60 text-zinc-900 border-b border-zinc-200/70">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
-          <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-900 mb-8 sm:mb-12">
-            Our happy customer
-          </h2>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-8 lg:gap-12">
-            {["Logo 1", "Logo 2", "Logo 3", "Logo 4", "Logo 5"].map(
-              (logoText, lIdx) => (
-                <div
-                  key={lIdx}
-                  className="px-5 py-3.5 sm:px-8 sm:py-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm  sm:text-xl font-extrabold text-zinc-400 hover:text-zinc-900 hover:border-orange-500/40 hover:shadow-md transition-all duration-300 tracking-wider select-none min-w-[100px] sm:min-w-[140px] text-center"
-                >
-                  {logoText}
-                </div>
-              ),
-            )}
-          </div>
-        </div>
-      </section>
 
       {/* 6. FREQUENTLY ASKED QUESTIONS (FAQ CLIENT COMPONENT) */}
       <FAQLayout faq={industry.faq} />

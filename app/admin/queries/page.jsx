@@ -30,6 +30,9 @@ import {
   X,
   ExternalLink,
   Inbox,
+  Building2,
+  Phone,
+  Tag,
 } from "lucide-react";
 
 export default function ContactQueriesAdminPage() {
@@ -37,6 +40,7 @@ export default function ContactQueriesAdminPage() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all"); // 'all' | 'unread' | 'read' | 'resolved'
+  const [tagFilter, setTagFilter] = useState("all"); // 'all' | 'contactus' | 'ctaform'
   const [selectedQuery, setSelectedQuery] = useState(null);
   const [toast, setToast] = useState({
     show: false,
@@ -46,8 +50,9 @@ export default function ContactQueriesAdminPage() {
 
   const headers = [
     "Sender",
+    "Source",
     "Subject",
-    "Message Preview",
+    "Message / Details",
     "Date",
     "Status",
     "Actions",
@@ -194,6 +199,20 @@ export default function ContactQueriesAdminPage() {
     }
   };
 
+  const getTagBadge = (tag) => {
+    const t = (tag || "").toLowerCase();
+    if (t === "ctaform") {
+      return "bg-orange-100 text-orange-800 dark:bg-orange-950/80 dark:text-orange-300 border-orange-300 dark:border-orange-800 font-semibold";
+    }
+    if (t === "contactus") {
+      return "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800 font-semibold";
+    }
+    if (t === "demorequest") {
+      return "bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300 border-purple-300 dark:border-purple-800 font-semibold";
+    }
+    return "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700";
+  };
+
   // Filter & Search Logic
   const filteredQueries = queries.filter((q) => {
     const matchesStatus =
@@ -201,15 +220,22 @@ export default function ContactQueriesAdminPage() {
         ? true
         : (q.status || "").toLowerCase() === statusFilter;
 
+    const matchesTag =
+      tagFilter === "all"
+        ? true
+        : (q.tag || "").toLowerCase() === tagFilter.toLowerCase();
+
     const term = searchQuery.toLowerCase();
     const matchesSearch =
       !term ||
       (q.name && q.name.toLowerCase().includes(term)) ||
       (q.email && q.email.toLowerCase().includes(term)) ||
       (q.subject && q.subject.toLowerCase().includes(term)) ||
+      (q.company && q.company.toLowerCase().includes(term)) ||
+      (q.tag && q.tag.toLowerCase().includes(term)) ||
       (q.message && q.message.toLowerCase().includes(term));
 
-    return matchesStatus && matchesSearch;
+    return matchesStatus && matchesTag && matchesSearch;
   });
 
   const totalQueries = queries.length;
@@ -302,38 +328,69 @@ export default function ContactQueriesAdminPage() {
 
       {/* Filter and Search Bar */}
       <Card className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-        <CardContent className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          {/* Status Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto">
-            {["all", "unread", "read", "resolved"].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setStatusFilter(tab)}
-                className={`px-3 py-1.5  font-semibold rounded-lg capitalize transition-colors cursor-pointer ${
-                  statusFilter === tab
-                    ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-xs"
-                    : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                }`}
-              >
-                {tab}
-                {tab === "unread" && unreadCount > 0 && (
-                  <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500 text-white">
-                    {unreadCount}
-                  </span>
-                )}
-              </button>
-            ))}
+        <CardContent className="px-4 py-3 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            {/* Status Tabs */}
+            <div className="flex items-center gap-1 overflow-x-auto bg-zinc-100 dark:bg-zinc-800/60 p-1 rounded-xl">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 px-2 select-none">
+                Status:
+              </span>
+              {["all", "unread", "read", "resolved"].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setStatusFilter(tab)}
+                  className={`px-3 py-1 text-xs font-semibold rounded-lg capitalize transition-all cursor-pointer ${
+                    statusFilter === tab
+                      ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-xs"
+                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-700/60"
+                  }`}
+                >
+                  {tab}
+                  {tab === "unread" && unreadCount > 0 && (
+                    <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500 text-white font-bold">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Tag / Source Filter */}
+            <div className="flex items-center gap-1 overflow-x-auto bg-zinc-100 dark:bg-zinc-800/60 p-1 rounded-xl">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 px-2 select-none flex items-center gap-1">
+                <Tag className="w-3 h-3 text-orange-500" />
+                Source:
+              </span>
+              {[
+                { label: "All", value: "all" },
+                { label: "Contact Form", value: "contactus" },
+                { label: "CTA Form", value: "ctaform" },
+                { label: "Demo Request", value: "demorequest" },
+              ].map((t) => (
+                <button
+                  key={t.value}
+                  onClick={() => setTagFilter(t.value)}
+                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                    tagFilter === t.value
+                      ? "bg-orange-600 text-white font-bold shadow-xs"
+                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-700/60"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full xl:w-72 shrink-0">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               placeholder="Search sender, email, subject..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-1.5  rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-orange-500"
+              className="w-full pl-9 pr-4 py-1.5 text-xs rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/60 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-orange-500"
             />
           </div>
         </CardContent>
@@ -385,23 +442,50 @@ export default function ContactQueriesAdminPage() {
                       {/* Sender Info */}
                       <TableCell className="px-6 py-4">
                         <div className="flex flex-col">
-                          <span className="font-bold text-zinc-900 dark:text-white ">
+                          <span className="font-bold text-zinc-900 dark:text-white">
                             {query.name}
                           </span>
-                          <span className=" text-zinc-500 dark:text-zinc-400">
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400">
                             {query.email}
                           </span>
+                          {query?.company && (
+                            <span className="text-xs font-semibold text-orange-600 dark:text-orange-400 mt-0.5">
+                              {query.company}
+                            </span>
+                          )}
+                          {query?.phone && (
+                            <span className="text-xs text-zinc-400 dark:text-zinc-500">
+                              {query.phone}
+                            </span>
+                          )}
                         </div>
                       </TableCell>
 
-                      {/* Subject */}
-                      <TableCell className="px-6 py-4 max-w-[180px] truncate font-medium text-zinc-800 dark:text-zinc-200">
-                        {query.subject || "General Inquiry"}
+                      {/* Source Tag */}
+                      <TableCell className="px-6 py-4 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs border ${getTagBadge(
+                            query.tag,
+                          )}`}
+                        >
+                          {query.tag === "CTAForm"
+                            ? "CTA Form"
+                            : query.tag === "ContactUs"
+                              ? "Contact Form"
+                              : query.tag === "DemoRequest"
+                                ? "Demo Request"
+                                : query.tag || "General"}
+                        </span>
                       </TableCell>
 
-                      {/* Message Preview */}
-                      <TableCell className="px-6 py-4 max-w-xs truncate  text-zinc-600 dark:text-zinc-400">
-                        {query.message}
+                      {/* Subject */}
+                      <TableCell className="px-6 py-4 max-w-[180px] truncate font-medium text-zinc-800 dark:text-zinc-200 text-sm">
+                        {query?.subject || "-"}
+                      </TableCell>
+
+                      {/* Message / Details */}
+                      <TableCell className="px-6 py-4 max-w-xs truncate text-sm text-zinc-600 dark:text-zinc-400">
+                        {query?.message || "-"}
                       </TableCell>
 
                       {/* Date */}
@@ -514,15 +598,15 @@ export default function ContactQueriesAdminPage() {
             {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[70vh]">
               {/* Sender Details */}
-              <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/60 space-y-2">
+              <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/60 space-y-2.5">
                 <div className="flex items-center gap-2">
-                  <User className="w-4 h-4 text-orange-500" />
+                  <User className="w-4 h-4 text-orange-500 shrink-0" />
                   <span className="font-bold text-zinc-900 dark:text-white">
                     {selectedQuery.name}
                   </span>
                 </div>
-                <div className="flex items-center gap-2  text-zinc-600 dark:text-zinc-400">
-                  <Mail className="w-4 h-4 text-orange-500" />
+                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                  <Mail className="w-4 h-4 text-orange-500 shrink-0" />
                   <a
                     href={`mailto:${selectedQuery.email}`}
                     className="hover:underline text-orange-600 dark:text-orange-400 font-medium flex items-center gap-1"
@@ -532,29 +616,66 @@ export default function ContactQueriesAdminPage() {
                   </a>
                 </div>
                 {selectedQuery.phone && (
-                  <div className=" text-zinc-600 dark:text-zinc-400">
-                    <strong>Phone:</strong> {selectedQuery.phone}
+                  <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    <Phone className="w-4 h-4 text-orange-500 shrink-0" />
+                    <span>
+                      <strong>Phone:</strong> {selectedQuery.phone}
+                    </span>
                   </div>
                 )}
+                {selectedQuery.company && (
+                  <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    <Building2 className="w-4 h-4 text-orange-500 shrink-0" />
+                    <span>
+                      <strong>Company:</strong> {selectedQuery.company}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 pt-1">
+                  <Tag className="w-4 h-4 text-orange-500 shrink-0" />
+                  <span className="font-semibold text-zinc-500">Source:</span>
+                  <span
+                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs border ${getTagBadge(
+                      selectedQuery.tag,
+                    )}`}
+                  >
+                    {selectedQuery.tag === "CTAForm"
+                      ? "CTA Form"
+                      : selectedQuery.tag === "ContactUs"
+                        ? "Contact Form"
+                        : selectedQuery.tag === "DemoRequest"
+                          ? "Demo Request"
+                          : selectedQuery.tag || "General"}
+                  </span>
+                </div>
               </div>
 
               {/* Subject */}
               <div>
-                <h4 className=" font-bold uppercase tracking-wider text-zinc-400 mb-1">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
                   Subject
                 </h4>
                 <p className="text-lg font-bold text-zinc-900 dark:text-white">
-                  {selectedQuery.subject || "General Inquiry"}
+                  {selectedQuery.subject ||
+                    (selectedQuery.tag === "CTAForm"
+                      ? "CTA Lead Submission"
+                      : selectedQuery.tag === "DemoRequest"
+                        ? "Request for Product Demo"
+                        : "General Inquiry")}
                 </p>
               </div>
 
               {/* Message Content */}
               <div>
-                <h4 className=" font-bold uppercase tracking-wider text-zinc-400 mb-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">
                   Message Content
                 </h4>
-                <div className="p-4 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed ">
-                  {selectedQuery.message}
+                <div className="p-4 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed text-sm">
+                  {selectedQuery.message || (
+                    <span className="text-zinc-400 italic">
+                      No message body provided for this submission.
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -602,22 +723,6 @@ export default function ContactQueriesAdminPage() {
                     Mark as Read
                   </Button>
                 )}
-
-                <Button
-                  variant="default"
-                  size="sm"
-                  className="bg-orange-600 hover:bg-orange-700 text-white cursor-pointer gap-1.5"
-                  asChild
-                >
-                  <a
-                    href={`mailto:${selectedQuery.email}?subject=Re: ${encodeURIComponent(
-                      selectedQuery.subject || "Your Inquiry",
-                    )}`}
-                  >
-                    <Mail className="w-4 h-4" />
-                    Reply via Email
-                  </a>
-                </Button>
               </div>
             </div>
           </div>

@@ -6,11 +6,9 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { servicesData } from "../_data/service";
 import { getServicesPageCMSAction } from "@/actions/cms";
-import {
-  ServiceCapabilities,
-  ServiceShowcaseTabs,
-  ServiceApproachStepper,
-} from "@/components/client/services/ServiceInteractiveSections";
+import ServiceCapabilities from "@/components/client/services/ServiceCapabilities";
+import ServiceShowcaseTabs from "@/components/client/services/ServiceShowcaseTabs";
+import ServiceApproachStepper from "@/components/client/services/ServiceApproachStepper";
 import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
 
@@ -29,14 +27,6 @@ export async function generateStaticParams() {
     slug,
   }));
 }
-
-const clientLogos = [
-  { name: "Logo 1" },
-  { name: "Logo 2" },
-  { name: "Logo 3" },
-  { name: "Logo 4" },
-  { name: "Logo 5" },
-];
 
 export default async function ServiceDetailPage({ params }) {
   const resolvedParams = params ? await params : {};
@@ -78,12 +68,13 @@ export default async function ServiceDetailPage({ params }) {
     sectionFourSubheading: baseService?.sectionFourSubheading,
     sectionFourTabs:
       cmsServiceData?.sectionFourTabs?.length > 0
-        ? cmsServiceData.sectionFourTabs
-        : [],
+        ? cmsServiceData.sectionFourTabs.map((tab, idx) => ({
+            ...tab,
+            image: tab?.image || baseService?.sectionFourTabs?.[idx]?.image,
+          }))
+        : baseService?.sectionFourTabs || [],
     sectionSixSteps:
-      cmsServiceData?.approachSteps?.length > 0
-        ? cmsServiceData.approachSteps
-        : [],
+      cmsServiceData?.steps?.length > 0 ? cmsServiceData.steps : [],
     faqs: baseService?.faqs || baseService?.faq?.items || [],
   };
 
@@ -133,7 +124,7 @@ export default async function ServiceDetailPage({ params }) {
 
               <div className="relative w-full h-full min-h-[360px] sm:min-h-[440px] lg:min-h-[480px] rounded-2xl sm:rounded-3xl border-2 border-zinc-200/80 dark:border-zinc-700/80 shadow-xl overflow-hidden bg-white dark:bg-zinc-900 group">
                 <Image
-                  src={service.heroImage || "/solutions/hero_minimal.png"}
+                  src={"/services/hero_minimal.webp"}
                   alt={service.slug || "Service visual"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
@@ -228,52 +219,6 @@ export default async function ServiceDetailPage({ params }) {
         sectionFourSubheading={service.sectionFourSubheading}
         sectionFourTabs={service.sectionFourTabs}
       />
-
-      {/* 5. LOGOS ROW SECTION */}
-      <section className="pt-8 md:py-24 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808006_1px,transparent_1px),linear-gradient(to_bottom,#80808006_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] pointer-events-none" />
-
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-4xl mx-auto text-center mb-10 lg:mb-14">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight uppercase leading-tight mb-4 text-zinc-900 dark:text-white">
-              Our <span className="text-orange-500">Happy Customers</span>
-            </h2>
-            <div className="w-16 h-1 bg-orange-500 mx-auto shadow-[0_2px_10px_rgba(249,115,22,0.4)] mb-4" />
-            {service.sectionFiveSubheading && (
-              <p className="text-base sm:text-lg text-zinc-650 dark:text-zinc-400 font-medium">
-                {service.sectionFiveSubheading}
-              </p>
-            )}
-          </div>
-
-          <div className="mb-10 md:mb-14">
-            <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 md:gap-6 pb-4 md:pb-0 md:flex-wrap md:justify-center px-1 -mx-2 md:mx-0">
-              {clientLogos.map((logo, index) => (
-                <div
-                  key={`sec5-logo-${index}`}
-                  className="shrink-0 snap-center px-6 sm:px-8 py-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold uppercase tracking-wider text-base sm:text-lg flex items-center justify-center hover:border-orange-500/50 hover:text-orange-400 transition-all duration-300 hover:scale-105 shadow-lg cursor-pointer min-w-[140px] group"
-                >
-                  {logo.src ? (
-                    <div className="relative h-12 w-28">
-                      <Image
-                        src={logo.src}
-                        alt={logo.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-contain transition-all duration-300"
-                      />
-                    </div>
-                  ) : (
-                    <span className="font-extrabold text-zinc-300 dark:text-zinc-200 group-hover:text-orange-400 transition-colors">
-                      {logo.name}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 6. STEP-BY-STEP PROCESS SECTION (CLIENT LEAF) */}
       <ServiceApproachStepper sectionSixSteps={service.sectionSixSteps} />

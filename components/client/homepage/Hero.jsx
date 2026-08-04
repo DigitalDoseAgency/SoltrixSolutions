@@ -162,7 +162,7 @@ export default function Hero() {
                     transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
                   },
                 }}
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold leading-[1.08] tracking-tight text-white mb-5 sm:mb-6"
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.04] tracking-tight text-white mb-2 sm:mb-4"
               >
                 <HeadlineWithAccent
                   headline={slide?.headline}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createContactAction } from "@/actions/contact";
+import { createCTAContactAction } from "@/actions/contact";
 import { ArrowRight, Send, CheckCircle2 } from "lucide-react";
 
 export default function CTA() {
@@ -31,11 +31,20 @@ export default function CTA() {
     }
     setSubmitting(true);
     try {
-      await createContactAction(formData);
-      setSubmitted(true);
+      const payload = {
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        email: formData.email,
+        company: formData.company,
+      };
+      const res = await createCTAContactAction(payload);
+      if (res?.success) {
+        setSubmitted(true);
+      } else {
+        alert(res?.error || "Failed to submit. Please try again.");
+      }
     } catch (err) {
       console.error("Error submitting CTA form:", err);
-      setSubmitted(true);
+      alert("An unexpected error occurred. Please try again later.");
     } finally {
       setSubmitting(false);
     }

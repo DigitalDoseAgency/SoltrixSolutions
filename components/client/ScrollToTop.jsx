@@ -9,7 +9,8 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const totalScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
       if (totalScroll > 0) {
         setScrollProgress(window.scrollY / totalScroll);
       }
@@ -38,7 +39,10 @@ export default function ScrollToTop() {
       aria-label="Scroll to top"
     >
       {/* Progress circle outline */}
-      <svg className="absolute inset-0 h-full w-full -rotate-90 p-[2px]" viewBox="0 0 48 48">
+      <svg
+        className="absolute inset-0 h-full w-full -rotate-90 p-[2px]"
+        viewBox="0 0 48 48"
+      >
         <circle
           cx="24"
           cy="24"

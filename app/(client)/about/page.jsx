@@ -259,7 +259,7 @@ export default async function AboutPage() {
                   <div className="self-center p-6 rounded-3xl bg-white dark:bg-zinc-900 shadow-xl border border-zinc-150 dark:border-zinc-800 flex flex-col items-center gap-1.5">
                     <div className="h-3 w-3 rounded-full bg-orange-500 animate-ping" />
                     <span className=" font-black tracking-wider text-zinc-400 dark:text-zinc-500 uppercase">
-                      SOLTRIX SOLUTION
+                      SOLTRIX SOLUTIONS
                     </span>
                   </div>
 

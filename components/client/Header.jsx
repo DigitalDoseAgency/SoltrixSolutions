@@ -600,7 +600,7 @@ export default function Header() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             onMouseEnter={() => setActiveDropdown(activeDropdown)}
             onMouseLeave={() => setActiveDropdown(null)}
-            className="hidden lg:block absolute top-full left-0 right-0 w-full z-50 bg-white/95 dark:bg-zinc-955/95 backdrop-blur-2xl border-t border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-2xl shadow-zinc-900/15 dark:shadow-black/70 overflow-hidden"
+            className="hidden lg:block absolute top-full left-0 right-0 w-full z-50 bg-white dark:bg-zinc-955/95 backdrop-blur-2xl border-t border-b border-zinc-200/80 dark:border-zinc-800/80 shadow-2xl shadow-zinc-900/15 dark:shadow-black/70 overflow-hidden"
           >
             {(() => {
               const activeLink = navLinks.find((l) => l.id === activeDropdown);
@@ -615,14 +615,20 @@ export default function Header() {
                         {/* Section Header */}
                         <div className="flex items-center gap-3 mb-6 pb-3 border-b border-zinc-100 dark:border-zinc-800/60">
                           <span className="font-bold text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/40 px-3 py-1 rounded-full border border-orange-200/50 dark:border-orange-900/40">
-                            {activeDropdown === "services" && "Our Core Capabilities"}
-                            {activeDropdown === "solutions" && "Enterprise Workflow Solutions"}
-                            {activeDropdown === "industries" && "Tailored Solutions By Industry"}
+                            {activeDropdown === "services" &&
+                              "Our Core Capabilities"}
+                            {activeDropdown === "solutions" &&
+                              "Enterprise Workflow Solutions"}
+                            {activeDropdown === "industries" &&
+                              "Tailored Solutions By Industry"}
                           </span>
                           <span className="text-sm text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">
-                            {activeDropdown === "services" && "End-to-end ServiceNow consulting, implementation, & operations"}
-                            {activeDropdown === "solutions" && "Modular, pre-configured workflow packages built for enterprise scale"}
-                            {activeDropdown === "industries" && "Domain-specific architectures aligned with industry standards"}
+                            {activeDropdown === "services" &&
+                              "End-to-end ServiceNow consulting, implementation, & operations"}
+                            {activeDropdown === "solutions" &&
+                              "Modular, pre-configured workflow packages built for enterprise scale"}
+                            {activeDropdown === "industries" &&
+                              "Domain-specific architectures aligned with industry standards"}
                           </span>
                         </div>
 
@@ -672,20 +678,28 @@ export default function Header() {
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-400 border border-orange-500/30">
                             <Sparkles className="h-3 w-3" />
                             {activeDropdown === "services" && "Expert Advisory"}
-                            {activeDropdown === "solutions" && "Enterprise Scale"}
-                            {activeDropdown === "industries" && "Proven Results"}
+                            {activeDropdown === "solutions" &&
+                              "Enterprise Scale"}
+                            {activeDropdown === "industries" &&
+                              "Proven Results"}
                           </span>
 
                           <h4 className="text-lg font-bold text-white leading-tight">
-                            {activeDropdown === "services" && "Accelerate Your Digital Transformation"}
-                            {activeDropdown === "solutions" && "Ready to Streamline Enterprise Workflows?"}
-                            {activeDropdown === "industries" && "Custom Solutions for Your Sector"}
+                            {activeDropdown === "services" &&
+                              "Accelerate Your Digital Transformation"}
+                            {activeDropdown === "solutions" &&
+                              "Ready to Streamline Enterprise Workflows?"}
+                            {activeDropdown === "industries" &&
+                              "Custom Solutions for Your Sector"}
                           </h4>
 
                           <p className="text-xs text-zinc-400 leading-relaxed">
-                            {activeDropdown === "services" && "Connect with our certified ServiceNow architects for customized implementation roadmaps."}
-                            {activeDropdown === "solutions" && "Explore how our pre-integrated solutions reduce deployment time by up to 60%."}
-                            {activeDropdown === "industries" && "Get domain-tailored workflows designed to meet strict regulatory and operational needs."}
+                            {activeDropdown === "services" &&
+                              "Connect with our certified ServiceNow architects for customized implementation roadmaps."}
+                            {activeDropdown === "solutions" &&
+                              "Explore how our pre-integrated solutions reduce deployment time by up to 60%."}
+                            {activeDropdown === "industries" &&
+                              "Get domain-tailored workflows designed to meet strict regulatory and operational needs."}
                           </p>
                         </div>
 
