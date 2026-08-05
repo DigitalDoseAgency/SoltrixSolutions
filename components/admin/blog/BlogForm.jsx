@@ -32,6 +32,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
     excerpt: "",
     author: "",
     content: "",
+    tag: "blog",
     tags: "",
     image: "",
     status: "draft",
@@ -84,6 +85,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
         excerpt: initialData.excerpt || "",
         author: initialData.author || "",
         content: initialData.content || "",
+        tag: initialData.tag || "blog",
         tags: Array.isArray(initialData.tags)
           ? initialData.tags.join(", ")
           : initialData.tags || "",
@@ -99,6 +101,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
         excerpt: "",
         author: "",
         content: "",
+        tag: "blog",
         tags: "",
         image: "",
         status: "draft",
@@ -176,6 +179,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
       let contentVal = formData.content;
       let statusVal = formData.status;
       let publishedAtVal = formData.publishedAt;
+      let tagVal = formData.tag;
       let tagsVal = formData.tags;
       let imageVal = formData.image;
 
@@ -186,6 +190,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
         contentVal = formDataPayload.get("content") ?? contentVal;
         statusVal = formDataPayload.get("status") ?? statusVal;
         publishedAtVal = formDataPayload.get("publishedAt") ?? publishedAtVal;
+        tagVal = formDataPayload.get("tag") ?? tagVal;
         tagsVal = formDataPayload.get("tags") ?? tagsVal;
         imageVal = formDataPayload.get("image") ?? imageVal;
       }
@@ -197,6 +202,7 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
         content: contentVal,
         status: statusVal,
         publishedAt: publishedAtVal,
+        tag: tagVal,
         tags: tagsVal,
         image: imageVal,
       };
@@ -808,6 +814,22 @@ export default function BlogForm({ onClose, onSave, initialData = null }) {
                     placeholder="e.g. Marcus Vance"
                     className="w-full bg-white dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white h-9"
                   />
+                </div>
+
+                {/* Category Tag */}
+                <div>
+                  <label className="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                    Category Tag
+                  </label>
+                  <select
+                    name="tag"
+                    value={formData.tag}
+                    onChange={handleChange}
+                    className="w-full rounded-lg bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer capitalize"
+                  >
+                    <option value="blog">Blog</option>
+                    <option value="casestudies">Case Studies</option>
+                  </select>
                 </div>
 
                 {/* Status */}

@@ -90,6 +90,12 @@ export async function updateAdminAction(arg1, arg2) {
     const email = getValue(payload, "email");
     const number = getValue(payload, "number");
     const password = getValue(payload, "password");
+    const oldPassword = getValue(payload, "oldPassword");
+
+    const existingAdminDoc = await Admin.findById(targetId);
+    if (!existingAdminDoc) {
+      return { success: false, error: "Admin account not found." };
+    }
 
     const updateData = {};
     if (name) updateData.name = name;
@@ -113,6 +119,27 @@ export async function updateAdminAction(arg1, arg2) {
     if (number !== null && number !== undefined) updateData.number = number;
 
     if (password && typeof password === "string" && password.trim() !== "") {
+      if (!oldPassword || typeof oldPassword !== "string" || oldPassword.trim() === "") {
+        return { success: false, error: "Current (old) password is required to update password." };
+      }
+
+      let isOldPasswordValid = false;
+      if (existingAdminDoc.password) {
+        if (
+          existingAdminDoc.password.startsWith("$2a$") ||
+          existingAdminDoc.password.startsWith("$2b$") ||
+          existingAdminDoc.password.startsWith("$2y$")
+        ) {
+          isOldPasswordValid = await bcrypt.compare(oldPassword, existingAdminDoc.password);
+        } else {
+          isOldPasswordValid = existingAdminDoc.password === oldPassword;
+        }
+      }
+
+      if (!isOldPasswordValid) {
+        return { success: false, error: "Current (old) password does not match." };
+      }
+
       updateData.password = await bcrypt.hash(password, 10);
     }
 

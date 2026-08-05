@@ -33,7 +33,7 @@ export default function BlogCMSPage() {
     type: "success",
   });
 
-  const headers = ["Title", "Author", "Tags", "Date", "Status", "Actions"];
+  const headers = ["Title", "Category", "Author", "Tags", "Date", "Status", "Actions"];
 
   // Fetch blogs directly from MongoDB database
   const fetchBlogs = async () => {
@@ -255,6 +255,11 @@ export default function BlogCMSPage() {
                     >
                       <TableCell className="px-6 py-4 font-semibold text-zinc-900 dark:text-white max-w-xs truncate">
                         {blog.title}
+                      </TableCell>
+                      <TableCell className="px-6 py-4">
+                        <span className="px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 capitalize">
+                          {blog.tag === "casestudies" ? "Case Study" : blog.tag || "Blog"}
+                        </span>
                       </TableCell>
                       <TableCell className="px-6 py-4">
                         {blog.author || "—"}

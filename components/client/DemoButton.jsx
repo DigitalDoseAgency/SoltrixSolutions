@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles } from "lucide-react";
+
 import DemoModal from "@/components/client/DemoModal";
 
 export default function DemoButton() {
@@ -20,7 +20,7 @@ export default function DemoButton() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-200 opacity-75" />
             <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-100" />
           </span>
-          <Sparkles className="h-4 w-4 stroke-[2.5] text-amber-100 transition-transform duration-300 group-hover:rotate-12" />
+
           <span className="tracking-wide font-semibold">Demo</span>
         </button>
       </div>

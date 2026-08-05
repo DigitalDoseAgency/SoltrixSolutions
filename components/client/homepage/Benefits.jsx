@@ -8,24 +8,27 @@ import { ArrowRight } from "lucide-react";
 const caseStudies = [
   {
     name: "MassGeneral Brigham",
-    logo: "/client_logos/massGB.webp",
+    logo: "/client_logos/massGB.png",
     metric: "70K+",
     desc: "End-users transitioned with a 99% success rate.",
     bgImage: "/images/modern_healthcare.png",
+    casestudy: "https://soltrixsolutions.com/blog/6a61c586fe99d1a603c5226f",
   },
   {
     name: "TRC Companies",
-    logo: "/client_logos/trc.webp",
+    logo: "/client_logos/trc.png",
     metric: "100%",
     desc: "Successful automated workflow routing saved millions.",
     bgImage: "/images/city_skyline.png",
+    casestudy: "https://soltrixsolutions.com/blog/6a6de58885d29b71b124d6b9",
   },
   {
     name: "Delta Dental",
-    logo: "/client_logos/deltadental.webp",
+    logo: "/client_logos/deltadental.png",
     metric: "One",
     desc: "Unified, Amazon-style self-service IT catalogue built in record time.",
     bgImage: "/images/smiling_executive.png",
+    casestudy: "https://soltrixsolutions.com/blog/6a636891c6876f4985eb46dc",
   },
 ];
 
@@ -211,7 +214,7 @@ export default function Benefits() {
                           src={study.logo}
                           alt={study.name}
                           fill
-                          sizes="176px"
+                          sizes="200px"
                           className="object-contain opacity-90"
                         />
                       </div>
@@ -227,7 +230,7 @@ export default function Benefits() {
                   </div>
 
                   <Link
-                    href="/blog"
+                    href={study.casestudy}
                     className="inline-flex items-center gap-2 font-bold text-zinc-900 dark:text-white hover:text-orange-600 dark:hover:text-orange-400 transition-colors group/link mt-6 w-fit text-base"
                   >
                     <span>Learn More</span>
@@ -252,7 +255,7 @@ export default function Benefits() {
                   {/* Text overlay panel */}
                   <div className="relative z-10 w-[58%] ml-auto bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md p-8 flex flex-col justify-between border-l border-zinc-200 dark:border-zinc-800/80 min-h-full transition-all duration-500">
                     <div>
-                      <div className="h-14 relative w-44">
+                      <div className="h-20 relative w-52">
                         <Image
                           src={study.logo}
                           alt={study.name}
@@ -302,7 +305,7 @@ export default function Benefits() {
                     />
                   </div>
                   <div
-                    className={`h-14 w-30 md:w-32 relative transition-all duration-300 ${
+                    className={`h-16 w-30 md:w-45 relative transition-all duration-300 ${
                       activeOriginalIndex === idx
                         ? "opacity-100 scale-105 dark:brightness-110"
                         : "opacity-45 hover:opacity-80 dark:opacity-40 dark:hover:opacity-75"
@@ -312,7 +315,7 @@ export default function Benefits() {
                       src={study.logo}
                       alt={study.name}
                       fill
-                      sizes="128px"
+                      sizes="150px"
                       className="object-contain"
                     />
                   </div>

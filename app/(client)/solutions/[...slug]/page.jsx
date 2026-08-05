@@ -24,6 +24,7 @@ import { SolutionStepGraphic } from "@/components/client/solution/SolutionStepGr
 import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
 import DemoModal from "@/components/client/DemoModal";
+import ApproachSteps from "@/components/client/ApproachSteps";
 
 const iconMap = {
   Monitor: <Monitor className="h-10 w-10 text-blue-500" />,
@@ -690,130 +691,7 @@ export default function SolutionDetailPage() {
       </section>
 
       {/* 6. INTERACTIVE PROCESS FLOW SECTION */}
-      {solution.steps && solution.steps.length > 0 && (
-        <section
-          onMouseEnter={() => setIsStepAutoplayPaused(true)}
-          onMouseLeave={() => setIsStepAutoplayPaused(false)}
-          className="pt-10 md:py-18  dark:bg-zinc-955  relative overflow-hidden"
-        >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
-            {/* Header */}
-            <div className="text-center mb-6 lg:mb-16 max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
-                How We Do It
-              </h2>
-            </div>
-
-            {/* Stepper Navigation bar at top */}
-            <div className="relative w-full max-w-4xl mx-auto mb-6 lg:mb-20 px-4">
-              {/* Progress Track Background */}
-              <div
-                className="absolute top-4 sm:top-6 h-1.5 bg-zinc-200 dark:bg-zinc-800/80 -translate-y-1/2 rounded-full pointer-events-none z-0"
-                style={{
-                  left: `${100 / (solution.steps.length * 2)}%`,
-                  right: `${100 / (solution.steps.length * 2)}%`,
-                }}
-              />
-
-              {/* Active Progress Fill */}
-              <div
-                className="absolute top-4 sm:top-6 h-1.5 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-500 -translate-y-1/2 rounded-full transition-all duration-500 pointer-events-none z-0 shadow-[0_0_12px_rgba(249,115,22,0.4)]"
-                style={{
-                  left: `${100 / (solution.steps.length * 2)}%`,
-                  width: `${(activeStep / Math.max(1, solution.steps.length - 1)) * (100 - 100 / solution.steps.length)}%`,
-                }}
-              />
-
-              {/* Steps indicators */}
-              <div className="relative flex justify-between items-center w-full z-10">
-                {(solution.steps || []).map((step, idx) => {
-                  const isActive = idx === activeStep;
-                  const isCompleted = idx < activeStep;
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => setActiveStep(idx)}
-                      className="group flex flex-col items-center focus:outline-none cursor-pointer select-none"
-                      style={{ width: `${100 / solution.steps.length}%` }}
-                    >
-                      {/* Step Indicator Circle */}
-                      <div className="relative flex items-center justify-center">
-                        <div
-                          className={`h-8 w-8 sm:h-12 sm:w-12 rounded-full border-2 transition-all duration-350 flex items-center justify-center bg-white dark:bg-zinc-955 font-bold font-mono  sm:text-sm shadow-md ${
-                            isActive
-                              ? "border-orange-500 bg-orange-500  ring-4 sm:ring-8 ring-orange-500/10 shadow-[0_0_20px_rgba(249,115,22,0.4)] scale-110"
-                              : isCompleted
-                                ? "border-orange-500/60 text-orange-500 bg-orange-500/[0.04] dark:bg-orange-500/[0.02]"
-                                : "border-zinc-200 dark:border-zinc-800 text-zinc-400 dark:text-zinc-650 group-hover:border-zinc-350 dark:group-hover:border-zinc-700"
-                          }`}
-                        >
-                          {isCompleted ? (
-                            <svg
-                              className="w-4 h-4 sm:w-5 sm:h-5 stroke-[3]"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M4.5 12.75l6 6 9-13.5"
-                              />
-                            </svg>
-                          ) : (
-                            <span>{idx + 1}</span>
-                          )}
-                        </div>
-                        {isActive && (
-                          <div className="absolute inset-0 rounded-full bg-orange-500/20 animate-ping -z-10" />
-                        )}
-                      </div>
-
-                      {/* Step Label */}
-                      <span
-                        className={`hidden sm:block  sm: font-bold sm:font-black uppercase tracking-widest mt-5 text-center px-2 transition-colors duration-300 max-w-full truncate ${
-                          isActive
-                            ? "text-zinc-900 dark:text-white"
-                            : "text-zinc-400 dark:text-zinc-550 group-hover:text-zinc-600 dark:group-hover:text-zinc-450"
-                        }`}
-                      >
-                        {step?.title}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Split layout block: Content (left) vs Graphic (right) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-12 items-center max-w-6xl mx-auto bg-zinc-50/50 dark:bg-zinc-900/10 border border-zinc-200 dark:border-zinc-900/60 p-8 sm:p-12 rounded-[32px]">
-              <div className="lg:col-span-7 text-left flex flex-col justify-center">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeStep}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
-                    transition={{ duration: 0.3 }}
-                    className="space-y-2 lg:space-y-4"
-                  >
-                    <h3 className="text-xl md:text-4xl font-bold md:font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight">
-                      {solution.steps[activeStep]?.title}
-                    </h3>
-                    <p className="text-zinc-650 dark:text-zinc-400  leading-relaxed">
-                      {solution.steps[activeStep]?.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="lg:col-span-5 flex justify-center items-center">
-                <SolutionStepGraphic index={activeStep} category={slugStr} />
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      <ApproachSteps sectionSteps={solution.steps} heading="How We Do It" />
 
       {solution.faqs && solution.faqs.length > 0 && (
         <FAQLayout

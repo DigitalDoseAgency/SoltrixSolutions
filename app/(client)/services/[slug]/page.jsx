@@ -8,9 +8,9 @@ import { servicesData } from "../_data/service";
 import { getServicesPageCMSAction } from "@/actions/cms";
 import ServiceCapabilities from "@/components/client/services/ServiceCapabilities";
 import ServiceShowcaseTabs from "@/components/client/services/ServiceShowcaseTabs";
-import ServiceApproachStepper from "@/components/client/services/ServiceApproachStepper";
 import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
+import ApproachSteps from "@/components/client/ApproachSteps";
 
 export async function generateStaticParams() {
   try {
@@ -221,7 +221,7 @@ export default async function ServiceDetailPage({ params }) {
       />
 
       {/* 6. STEP-BY-STEP PROCESS SECTION (CLIENT LEAF) */}
-      <ServiceApproachStepper sectionSixSteps={service.sectionSixSteps} />
+      <ApproachSteps sectionSteps={service.sectionSixSteps} />
 
       {/* 7. FREQUENTLY ASKED QUESTIONS */}
       {service.faqs && service.faqs.length > 0 && (

@@ -17,7 +17,10 @@ function getValue(data, key) {
 function parseTags(tagsInput) {
   if (Array.isArray(tagsInput)) return tagsInput;
   if (typeof tagsInput === "string" && tagsInput.trim()) {
-    return tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
+    return tagsInput
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
   }
   return [];
 }
@@ -31,9 +34,12 @@ export async function createBlogAction(data) {
     const content = getValue(data, "content");
     const rawImage = getValue(data, "image");
     const author = getValue(data, "author");
+    const tag = getValue(data, "tag");
     const rawTags = getValue(data, "tags");
     const status = getValue(data, "status") || "draft";
-    const publishedAt = getValue(data, "publishedAt") || (status === "published" ? new Date() : null);
+    const publishedAt =
+      getValue(data, "publishedAt") ||
+      (status === "published" ? new Date() : null);
 
     const tags = parseTags(rawTags);
     const imageUrl = await uploadToCloudinary(rawImage);
@@ -44,6 +50,7 @@ export async function createBlogAction(data) {
       content,
       image: imageUrl,
       author,
+      tag,
       tags,
       status,
       publishedAt,
@@ -73,6 +80,7 @@ export async function updateBlogAction(id, data) {
     const content = getValue(data, "content");
     const rawImage = getValue(data, "image");
     const author = getValue(data, "author");
+    const tag = getValue(data, "tag");
     const rawTags = getValue(data, "tags");
     const status = getValue(data, "status");
     const publishedAt = getValue(data, "publishedAt");
@@ -81,21 +89,30 @@ export async function updateBlogAction(id, data) {
     if (title !== null && title !== undefined) updateData.title = title;
     if (excerpt !== null && excerpt !== undefined) updateData.excerpt = excerpt;
     if (content !== null && content !== undefined) updateData.content = content;
-    
+
     if (rawImage !== null && rawImage !== undefined) {
       const newImageUrl = await uploadToCloudinary(rawImage);
-      if (newImageUrl && existingBlog.image && existingBlog.image !== newImageUrl) {
+      if (
+        newImageUrl &&
+        existingBlog.image &&
+        existingBlog.image !== newImageUrl
+      ) {
         await deleteFromCloudinary(existingBlog.image);
       }
       updateData.image = newImageUrl;
     }
 
     if (author !== null && author !== undefined) updateData.author = author;
-    if (rawTags !== null && rawTags !== undefined) updateData.tags = parseTags(rawTags);
+    if (tag !== null && tag !== undefined) updateData.tag = tag;
+    if (rawTags !== null && rawTags !== undefined)
+      updateData.tags = parseTags(rawTags);
     if (status !== null && status !== undefined) updateData.status = status;
-    if (publishedAt !== null && publishedAt !== undefined) updateData.publishedAt = publishedAt;
+    if (publishedAt !== null && publishedAt !== undefined)
+      updateData.publishedAt = publishedAt;
 
-    const updatedBlog = await Blog.findByIdAndUpdate(id, updateData, { new: true }).lean();
+    const updatedBlog = await Blog.findByIdAndUpdate(id, updateData, {
+      new: true,
+    }).lean();
 
     revalidatePath("/blog");
     revalidatePath(`/blog/${id}`);
@@ -176,10 +193,37 @@ export async function getPublishedBlogsAction() {
   try {
     await dbConnect();
 
-    const blogs = await Blog.find({ status: "published" }).sort({ createdAt: -1 }).lean();
+    const blogs = await Blog.find({
+      status: "published",
+      $or: [
+        { tag: { $in: ["blog", "Blog"] } },
+        { tag: { $exists: false } },
+        { tag: null },
+        { tag: "" },
+      ],
+    })
+      .sort({ createdAt: -1 })
+      .lean();
     return { success: true, blogs: JSON.parse(JSON.stringify(blogs)) };
   } catch (error) {
     console.error("Error fetching published blogs:", error);
+    return { success: false, error: error.message };
+  }
+}
+
+export async function getPublishedCaseStudiesAction() {
+  try {
+    await dbConnect();
+
+    const blogs = await Blog.find({
+      status: "published",
+      tag: { $in: ["casestudies", "CaseStudies", "case-studies"] },
+    })
+      .sort({ createdAt: -1 })
+      .lean();
+    return { success: true, blogs: JSON.parse(JSON.stringify(blogs)) };
+  } catch (error) {
+    console.error("Error fetching published case studies:", error);
     return { success: false, error: error.message };
   }
 }

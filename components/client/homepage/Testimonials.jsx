@@ -36,11 +36,11 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 pb-10 md:py-20 overflow-x-clip">
+    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 pb-10 md:py-14 overflow-x-clip">
       <div className="mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-7xl mx-auto mb-8 lg:mb-16">
-          <div className="text-center md:text-left">
+          <div className="text-center ">
             <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
               Feedback That <span className="text-orange-500">Matters</span>
             </h2>

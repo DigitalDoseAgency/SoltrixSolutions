@@ -316,19 +316,18 @@ export default function ApplyModal({ isOpen, onClose, job }) {
                 {/* Notice Period */}
                 <div>
                   <label className="block  font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Notice Period *
+                    Notice Period
                   </label>
                   <div className="relative">
                     <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     <select
                       name="noticePeriod"
-                      required
                       value={formData.noticePeriod}
                       onChange={handleInputChange}
                       className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl  font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all appearance-none cursor-pointer"
                     >
-                      <option value="" hidden>
-                        Select Notice Period
+                      <option value="">
+                        Select Notice Period (Optional)
                       </option>
                       <option value="Immediate">Immediate / 0 Days</option>
                       <option value="15 Days">15 Days</option>

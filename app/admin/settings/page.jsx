@@ -49,6 +49,7 @@ export default function SettingsPage() {
     email: "",
     number: "",
     password: "",
+    oldPassword: "",
   });
   const [selectedAdmin, setSelectedAdmin] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -103,7 +104,7 @@ export default function SettingsPage() {
 
   // Open Add Modal
   const handleOpenAddModal = () => {
-    setFormData({ name: "", email: "", number: "", password: "" });
+    setFormData({ name: "", email: "", number: "", password: "", oldPassword: "" });
     setShowAddModal(true);
   };
 
@@ -115,6 +116,7 @@ export default function SettingsPage() {
       email: admin.email || "",
       number: admin.number || "",
       password: "", // Leave blank unless changing password
+      oldPassword: "",
     });
     setShowEditModal(true);
   };
@@ -181,6 +183,14 @@ export default function SettingsPage() {
         show: true,
         type: "error",
         message: "Name and email are required.",
+      });
+      return;
+    }
+    if (formData.password && !formData.oldPassword) {
+      setToast({
+        show: true,
+        type: "error",
+        message: "Old password is required to change password.",
       });
       return;
     }
@@ -316,12 +326,12 @@ export default function SettingsPage() {
               <table className="w-full text-left  border-collapse">
                 <thead>
                   <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 text-zinc-500 dark:text-zinc-400 font-bold uppercase tracking-wider">
-                    <th className="py-3.5 px-6">Admin Name</th>
-                    <th className="py-3.5 px-6">Email Address</th>
-                    <th className="py-3.5 px-6">Phone Number</th>
-                    <th className="py-3.5 px-6">Role</th>
-                    <th className="py-3.5 px-6">Created On</th>
-                    <th className="py-3.5 px-6 text-right">Actions</th>
+                    <th className="py-3.5 px-5">Admin Name</th>
+                    <th className="py-3.5 px-5">Email Address</th>
+                    <th className="py-3.5 px-5">Phone Number</th>
+                    <th className="py-3.5 px-5">Role</th>
+                    <th className="py-3.5 px-5">Created On</th>
+                    <th className="py-3.5 px-5 ">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 font-medium">
@@ -331,7 +341,7 @@ export default function SettingsPage() {
                       className="hover:bg-zinc-50/60 dark:hover:bg-zinc-900/40 transition-colors"
                     >
                       {/* Name */}
-                      <td className="py-4 px-6 text-zinc-900 dark:text-white font-bold text-sm">
+                      <td className="py-4 px-5 text-zinc-900 dark:text-white font-bold text-sm">
                         <div className="flex items-center gap-2.5">
                           <div className="h-8 w-8 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center font-black  border border-orange-500/20">
                             {admin.name
@@ -343,7 +353,7 @@ export default function SettingsPage() {
                       </td>
 
                       {/* Email */}
-                      <td className="py-4 px-6 text-zinc-600 dark:text-zinc-300">
+                      <td className="py-4 px-5 text-zinc-600 dark:text-zinc-300">
                         <div className="flex items-center gap-1.5">
                           <Mail className="h-3.5 w-3.5 text-zinc-400" />
                           <span>{admin.email}</span>
@@ -351,7 +361,7 @@ export default function SettingsPage() {
                       </td>
 
                       {/* Number */}
-                      <td className="py-4 px-6 text-zinc-600 dark:text-zinc-300">
+                      <td className="py-4 px-5 text-zinc-600 dark:text-zinc-300">
                         <div className="flex items-center gap-1.5">
                           <Phone className="h-3.5 w-3.5 text-zinc-400" />
                           <span>{admin.number || "N/A"}</span>
@@ -359,14 +369,14 @@ export default function SettingsPage() {
                       </td>
 
                       {/* Role */}
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-5">
                         <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900 uppercase">
                           {admin.role || "Admin"}
                         </span>
                       </td>
 
                       {/* Created Date */}
-                      <td className="py-4 px-6 text-zinc-500 dark:text-zinc-400 text-[11px]">
+                      <td className="py-4 px-5 text-zinc-500 dark:text-zinc-400 text-[11px]">
                         {admin.createdAt
                           ? new Date(admin.createdAt).toLocaleDateString(
                               "en-US",
@@ -380,7 +390,7 @@ export default function SettingsPage() {
                       </td>
 
                       {/* Action Buttons: View, Edit, Delete */}
-                      <td className="py-4 px-6 text-right space-x-2">
+                      <td className="py-4 px-5 text-right space-x-2">
                         <Button
                           type="button"
                           variant="outline"
@@ -389,7 +399,6 @@ export default function SettingsPage() {
                           className="h-8 px-2.5  font-semibold gap-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5 text-blue-500" />
-                          <span>View</span>
                         </Button>
                         <Button
                           type="button"
@@ -399,7 +408,6 @@ export default function SettingsPage() {
                           className="h-8 px-2.5  font-semibold gap-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer"
                         >
                           <Edit2 className="h-3.5 w-3.5 text-orange-500" />
-                          <span>Edit</span>
                         </Button>
                         <Button
                           type="button"
@@ -409,7 +417,6 @@ export default function SettingsPage() {
                           className="h-8 px-2.5  font-semibold gap-1 text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
-                          <span>Delete</span>
                         </Button>
                       </td>
                     </tr>
@@ -736,6 +743,26 @@ export default function SettingsPage() {
                   placeholder="Enter new password if changing..."
                 />
               </div>
+
+              {/* Old Password (Required if changing password) */}
+              {formData.password ? (
+                <div className="flex flex-col gap-1.5">
+                  <label className=" font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                    <Lock className="h-3.5 w-3.5 text-orange-500" />
+                    <span>Old Password</span>{" "}
+                    <span className="text-orange-500">*</span>
+                  </label>
+                  <Input
+                    type="password"
+                    required
+                    value={formData.oldPassword}
+                    onChange={(e) =>
+                      setFormData({ ...formData, oldPassword: e.target.value })
+                    }
+                    placeholder="Enter current old password to confirm..."
+                  />
+                </div>
+              ) : null}
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800">
                 <Button
