@@ -100,21 +100,7 @@ export async function updateAdminAction(arg1, arg2) {
     const updateData = {};
     if (name) updateData.name = name;
 
-    if (email) {
-      const normalizedEmail = email.trim().toLowerCase();
-
-      // Check email uniqueness if email is changed
-      const existing = await Admin.findOne({
-        email: normalizedEmail,
-        _id: { $ne: targetId },
-      });
-
-      if (existing) {
-        return { success: false, error: "Another admin account with this email address already exists." };
-      }
-
-      updateData.email = normalizedEmail;
-    }
+    // Note: Email address is immutable after account creation and cannot be updated.
 
     if (number !== null && number !== undefined) updateData.number = number;
 

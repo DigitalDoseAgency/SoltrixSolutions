@@ -695,22 +695,25 @@ export default function SettingsPage() {
                 />
               </div>
 
-              {/* Email */}
+              {/* Email (Immutable in Edit) */}
               <div className="flex flex-col gap-1.5">
                 <label className=" font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
                   <Mail className="h-3.5 w-3.5 text-orange-500" />
-                  <span>Email Address</span>{" "}
-                  <span className="text-orange-500">*</span>
+                  <span>Email Address</span>
                 </label>
                 <Input
                   type="email"
-                  required
+                  disabled
                   value={formData.email}
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="Email address..."
+                  className="bg-zinc-100 dark:bg-zinc-800/60 cursor-not-allowed opacity-75 text-zinc-500 dark:text-zinc-400"
                 />
+                <span className="text-[11px] text-zinc-400">
+                  Email address cannot be changed after account creation.
+                </span>
               </div>
 
               {/* Number */}
