@@ -1,5 +1,4 @@
 "use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,7 +45,7 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
           .filter(Boolean)
       : [];
 
-  const keyId = blog.slug || blog._id || blog.id;
+  const keyId = blog._id;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
@@ -63,6 +62,9 @@ export default function BlogViewModal({ blog, onClose, onEdit }) {
               )}`}
             >
               {blog.status || "Draft"}
+            </span>
+            <span className="px-2.5 py-0.5 font-semibold text-xs rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 capitalize">
+              {blog.tag}
             </span>
             <span className=" text-zinc-500 dark:text-zinc-400 font-mono">
               ID: {keyId}

@@ -18,7 +18,13 @@ export default function Footer() {
     instagramUrl: "#",
     youtubeUrl: "#",
   });
-
+  const links = [
+    { name: "Home", url: "/" },
+    { name: "About", url: "/about" },
+    { name: "Contact", url: "/contact" },
+    { name: "Career", url: "/career" },
+    { name: "News", url: "/news" },
+  ];
   useEffect(() => {
     async function fetchCompanyData() {
       try {
@@ -59,10 +65,10 @@ export default function Footer() {
       {/* Futuristic pattern overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-50 pointer-events-none" />
 
-      <div className="relative mx-auto max-w-8xl px-4 py-14 sm:px-6 lg:px-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="relative mx-auto max-w-8xl px-4 py-8 sm:px-6 lg:px-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-10">
           {/* Logo Section */}
-          <div className="col-span-1 sm:col-span-2 lg:col-span-2 space-y-5">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2 space-y-5 flex flex-col items-center text-center sm:items-start sm:text-left">
             <div className="inline-block transition-transform hover:scale-[1.02] duration-300">
               <Image
                 src="/Soltrix_Logo.png"
@@ -82,7 +88,7 @@ export default function Footer() {
               connect!
             </p>
 
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center justify-center sm:justify-start gap-3 pt-1">
               {/* ServiceNow Badge */}
               <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 px-3.5 py-1.5  font-semibold text-orange-600 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25 shadow-xs backdrop-blur-md">
                 <span className="relative flex h-2 w-2">
@@ -94,7 +100,7 @@ export default function Footer() {
             </div>
 
             {/* Social Links */}
-            <div className="pt-2 flex items-center gap-2.5">
+            <div className="pt-2 flex items-center justify-center sm:justify-start gap-2.5">
               {/* Facebook */}
               <a
                 href={companyDetails.facebookUrl || "#"}
@@ -202,128 +208,61 @@ export default function Footer() {
           </div>
 
           {/* Navigation Links */}
-          <div>
-            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center gap-2">
+          <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
               Company
             </h3>
-            <ul className="mt-5 space-y-3 ">
-              <li>
-                <Link
-                  href="/"
-                  className="group relative inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-orange-500 transition-all duration-300" />
-                  <span className="relative transition-transform duration-200 group-hover:translate-x-0.5">
-                    Home
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="group relative inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-orange-500 transition-all duration-300" />
-                  <span className="relative transition-transform duration-200 group-hover:translate-x-0.5">
-                    About Us
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/career"
-                  className="group relative inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-orange-500 transition-all duration-300" />
-                  <span className="relative transition-transform duration-200 group-hover:translate-x-0.5">
-                    Careers
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="group relative inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-orange-500 transition-all duration-300" />
-                  <span className="relative transition-transform duration-200 group-hover:translate-x-0.5">
-                    Contact
-                  </span>
-                </Link>
-              </li>
+            <ul className="mt-5 space-y-3 flex flex-col items-center sm:items-start">
+              {links.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.url}
+                    className="group relative inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 text-orange-500 transition-all duration-300" />
+                    <span className="relative transition-transform duration-200 group-hover:translate-x-0.5">
+                      {link.name}
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* India Office */}
-          <div>
-            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center gap-2">
+          <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
               <span className="p-1 rounded-md bg-orange-500/10 text-orange-500 ring-1 ring-orange-500/20">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
               </span>
               India
             </h3>
-            <ul className="mt-5 space-y-3  text-zinc-600 dark:text-zinc-400">
+            <ul className="mt-5 space-y-3  text-zinc-600 dark:text-zinc-400 flex flex-col items-center sm:items-start">
               <li className="leading-relaxed whitespace-pre-line  sm:">
                 {companyDetails.address1}
               </li>
-              {/* <li className="flex items-center gap-2 pt-1">
-                <Phone className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                <a
-                  href={`tel:${companyDetails.phoneNumber}`}
-                  className="hover:text-orange-500 transition-colors duration-200"
-                >
-                  {companyDetails.phoneNumber}
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                <a
-                  href={`mailto:${companyDetails.supportEmail}`}
-                  className="hover:text-orange-500 transition-colors duration-200 break-all"
-                >
-                  {companyDetails.supportEmail}
-                </a>
-              </li> */}
             </ul>
           </div>
 
           {/* USA Office */}
-          <div>
-            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center gap-2">
+          <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
               <span className="p-1 rounded-md bg-orange-500/10 text-orange-500 ring-1 ring-orange-500/20">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
               </span>
               USA
             </h3>
-            <ul className="mt-5 space-y-3  text-zinc-600 dark:text-zinc-400">
+            <ul className="mt-5 space-y-3  text-zinc-600 dark:text-zinc-400 flex flex-col items-center sm:items-start">
               <li className="leading-relaxed whitespace-pre-line  sm:">
                 {companyDetails.address2}
               </li>
-              {/* <li className="flex items-center gap-2 pt-1">
-                <Phone className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                <a
-                  href="tel:+917428417676"
-                  className="hover:text-orange-500 transition-colors duration-200"
-                >
-                  +91 74284 17676
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-                <a
-                  href="mailto:infoindia@soltrix.net"
-                  className="hover:text-orange-500 transition-colors duration-200 break-all"
-                >
-                  infoindia@soltrix.net
-                </a>
-              </li> */}
             </ul>
           </div>
         </div>
 
         {/* Footer bottom */}
-        <div className="mt-12 pt-8 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left  sm:">
+        <div className=" mt-4  pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left  sm:">
           <p className="text-zinc-500 dark:text-zinc-400 font-medium">
             &copy; {new Date().getFullYear()} Soltrix Solutions. All rights
             reserved.

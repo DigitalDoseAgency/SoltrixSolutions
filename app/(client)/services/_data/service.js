@@ -457,25 +457,25 @@ export const servicesData = {
         title: "Platform Health Assessment",
         description:
           "A vague sense that something feels slow isn't the same as knowing why. We run a full diagnostic across your instance, scoring configurations, customisations, and integrations against ServiceNow's own health benchmarks.",
-        image: "/services/RCapabilities1.webp",
+        image: "/services/RCapabilites1.webp",
       },
       {
         title: "Technical Debt Remediation",
         description:
           "Custom scripts and workarounds pile up when deadlines outrun best practice, and each one adds friction to every future change. Our engineers refactor flagged code, replace deprecated customisations with supported alternatives, and retire dead configurations.",
-        image: "/services/RCapabilities2.webp",
+        image: "/services/RCapabilites2.webp",
       },
       {
         title: "Upgrade Readiness & Execution",
         description:
           "A single unresolved technical debt can stall an upgrade for months. We find those upgrade-blockers first, test the release in a staging environment against your specific customisations, and execute the upgrade itself. Bring upgrade cycles from months to days.",
-        image: "/services/RCapabilities3.webp",
+        image: "/services/RCapabilites3.webp",
       },
       {
         title: "Governance & Guardrail Implementation",
         description:
           "Debt returns fast without controls, since one fixed issue tends to be replaced by two new ones during the next release cycle. We implement mandatory peer review, automated Health Scan checks on every update set, and required business justification for any exception. Clients report sustained health score improvements of up to 95% once these controls are in place.",
-        image: "/services/RCapabilities4.webp",
+        image: "/services/RCapabilites4.webp",
       },
     ],
     sectionFourHeading:

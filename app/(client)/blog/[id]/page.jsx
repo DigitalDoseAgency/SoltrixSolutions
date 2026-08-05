@@ -14,7 +14,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { parseMarkdown } from "@/lib/markdown";
-import { getBlogAction, getPublishedBlogsAction } from "@/actions/blog";
+import {
+  getBlogAction,
+  getPublishedBlogsAction,
+  getPublishedCaseStudiesAction,
+} from "@/actions/blog";
 import ShareButton from "@/components/client/blog/ShareButton";
 
 export const dynamic = "force-dynamic";
@@ -27,16 +31,26 @@ export default async function BlogPostPage({ params }) {
   let recentPosts = [];
 
   try {
-    const publishedRes = await getPublishedBlogsAction();
-    const allBlogs =
-      publishedRes?.success && Array.isArray(publishedRes.blogs)
-        ? publishedRes.blogs
-        : [];
-
     if (rawId) {
       const res = await getBlogAction(rawId);
-      if (res?.success && res.blog) {
-        const b = res.blog;
+      let b = res?.success && res.blog ? res.blog : null;
+
+      if (!b) {
+        const publishedRes = await getPublishedBlogsAction();
+        const allBlogs =
+          publishedRes?.success && Array.isArray(publishedRes.blogs)
+            ? publishedRes.blogs
+            : [];
+        b =
+          allBlogs.find(
+            (item) =>
+              String(item._id) === String(rawId) ||
+              String(item.id) === String(rawId),
+          ) || allBlogs[0];
+      }
+
+      if (b) {
+        const isCaseStudy = (b.tag || "").toLowerCase() === "casestudies";
         const initials = b.author
           ? b.author
               .split(" ")
@@ -57,7 +71,8 @@ export default async function BlogPostPage({ params }) {
               )
             : "Recent";
         const tagsList = Array.isArray(b.tags) ? b.tags : [];
-        const category = tagsList[0] || "ServiceNow";
+        const category =
+          tagsList[0] || (isCaseStudy ? "Case Study" : "ServiceNow");
 
         post = {
           id: String(b._id || b.id),
@@ -72,100 +87,66 @@ export default async function BlogPostPage({ params }) {
           authorInitials: initials,
           gradient: "from-orange-500 to-amber-500",
           image: b.image || "",
+          isCaseStudy: isCaseStudy,
         };
-      } else if (allBlogs.length > 0) {
-        const found =
-          allBlogs.find(
-            (b) =>
-              String(b._id) === String(rawId) || String(b.id) === String(rawId),
-          ) || allBlogs[0];
 
-        const initials = found.author
-          ? found.author
-              .split(" ")
-              .map((n) => n[0])
-              .join("")
-              .toUpperCase()
-              .slice(0, 2)
-          : "ST";
-        const dateFormatted =
-          found.publishedAt || found.createdAt
-            ? new Date(found.publishedAt || found.createdAt).toLocaleDateString(
-                "en-US",
-                {
-                  month: "short",
-                  day: "2-digit",
-                  year: "numeric",
-                },
-              )
-            : "Recent";
-        const tagsList = Array.isArray(found.tags) ? found.tags : [];
-        const category = tagsList[0] || "ServiceNow";
+        const relatedRes = isCaseStudy
+          ? await getPublishedCaseStudiesAction()
+          : await getPublishedBlogsAction();
 
-        post = {
-          id: String(found._id || found.id),
-          title: found.title,
-          excerpt: found.excerpt || "",
-          content: found.content || "",
-          category: category,
-          tags: tagsList,
-          date: dateFormatted,
-          readTime: "5 min read",
-          author: found.author || "Soltrix Team",
-          authorInitials: initials,
-          gradient: "from-orange-500 to-amber-500",
-          image: found.image || "",
-        };
-      }
-    }
+        const allRelated =
+          relatedRes?.success && Array.isArray(relatedRes.blogs)
+            ? relatedRes.blogs
+            : [];
 
-    if (post && allBlogs.length > 0) {
-      const gradients = [
-        "from-orange-500 to-amber-500",
-        "from-cyan-500 to-emerald-500",
-        "from-blue-500 to-indigo-500",
-        "from-purple-500 to-pink-500",
-        "from-teal-500 to-emerald-500",
-      ];
-      recentPosts = allBlogs
-        .filter((b) => String(b._id || b.id) !== String(post.id))
-        .slice(0, 4)
-        .map((b, idx) => {
-          const initials = b.author
-            ? b.author
-                .split(" ")
-                .map((n) => n[0])
-                .join("")
-                .toUpperCase()
-                .slice(0, 2)
-            : "ST";
-          const dateFormatted =
-            b.publishedAt || b.createdAt
-              ? new Date(b.publishedAt || b.createdAt).toLocaleDateString(
-                  "en-US",
-                  {
+        const gradients = [
+          "from-orange-500 to-amber-500",
+          "from-cyan-500 to-emerald-500",
+          "from-blue-500 to-indigo-500",
+          "from-purple-500 to-pink-500",
+          "from-teal-500 to-emerald-500",
+        ];
+
+        recentPosts = allRelated
+          .filter((item) => String(item._id || item.id) !== String(post.id))
+          .slice(0, 4)
+          .map((item, idx) => {
+            const rInitials = item.author
+              ? item.author
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")
+                  .toUpperCase()
+                  .slice(0, 2)
+              : "ST";
+            const rDateFormatted =
+              item.publishedAt || item.createdAt
+                ? new Date(
+                    item.publishedAt || item.createdAt,
+                  ).toLocaleDateString("en-US", {
                     month: "short",
                     day: "2-digit",
                     year: "numeric",
-                  },
-                )
-              : "Recent";
-          const tagsList = Array.isArray(b.tags) ? b.tags : [];
-          const category = tagsList[0] || "ServiceNow";
+                  })
+                : "Recent";
+            const rTagsList = Array.isArray(item.tags) ? item.tags : [];
+            const rCategory =
+              rTagsList[0] || (isCaseStudy ? "Case Study" : "ServiceNow");
 
-          return {
-            id: String(b._id || b.id),
-            title: b.title,
-            excerpt: b.excerpt || "",
-            category: category,
-            date: dateFormatted,
-            readTime: "5 min read",
-            author: b.author || "Soltrix Team",
-            authorInitials: initials,
-            gradient: gradients[idx % gradients.length],
-            image: b.image || "",
-          };
-        });
+            return {
+              id: String(item._id || item.id),
+              title: item.title,
+              excerpt: item.excerpt || "",
+              category: rCategory,
+              date: rDateFormatted,
+              readTime: "5 min read",
+              author: item.author || "Soltrix Team",
+              authorInitials: rInitials,
+              gradient: gradients[idx % gradients.length],
+              image: item.image || "",
+            };
+          });
+      }
     }
   } catch (err) {
     console.error("Error fetching blog post details on server:", err);
@@ -201,11 +182,15 @@ export default async function BlogPostPage({ params }) {
         <div className="mx-auto  px-8 sm:px-10 lg:px-14 relative z-10">
           {/* Back button */}
           <Link
-            href="/blog"
+            href={post.isCaseStudy ? "/news" : "/blog"}
             className="inline-flex items-center gap-2 font-bold uppercase text-xs tracking-wider text-zinc-500 hover:text-orange-500 transition-colors mb-8 cursor-pointer group"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            <span>Back to All Articles</span>
+            <span>
+              {post.isCaseStudy
+                ? "Back to Case Studies"
+                : "Back to All Articles"}
+            </span>
           </Link>
 
           {/* Main Grid: Content + Sidebar */}
@@ -282,7 +267,7 @@ export default async function BlogPostPage({ params }) {
 
               {/* Main Article Content (Markdown formatted) */}
               <div
-                className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-black prose-headings:uppercase prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:text-zinc-650 dark:prose-p:text-zinc-350 prose-p:leading-relaxed prose-p:mb-6 prose-blockquote:border-l-4 prose-blockquote:border-orange-500 prose-blockquote:bg-orange-500/5 prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-xl prose-blockquote:italic prose-blockquote:font-semibold prose-blockquote:my-8 text-zinc-850 dark:text-zinc-200"
+                className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-black prose-headings:uppercase prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-p:text-zinc-655 dark:prose-p:text-zinc-350 prose-p:leading-relaxed prose-p:mb-6 prose-blockquote:border-l-4 prose-blockquote:border-orange-500 prose-blockquote:bg-orange-500/5 prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-xl prose-blockquote:italic prose-blockquote:font-semibold prose-blockquote:my-8 text-zinc-850 dark:text-zinc-200"
                 dangerouslySetInnerHTML={{ __html: htmlContent }}
               />
 
@@ -305,13 +290,17 @@ export default async function BlogPostPage({ params }) {
 
               {/* Bottom Navigation CTA */}
               <div className="mt-14 pt-8 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <Link href="/blog">
+                <Link href={post.isCaseStudy ? "/news" : "/blog"}>
                   <Button
                     variant="outline"
                     className="rounded-xl px-5 py-2.5 font-bold uppercase tracking-wider text-xs gap-2 border-zinc-200 dark:border-zinc-800 hover:border-orange-500/50 hover:text-orange-500 transition-all"
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    <span>Back to All Posts</span>
+                    <span>
+                      {post.isCaseStudy
+                        ? "Back to Case Studies"
+                        : "Back to All Posts"}
+                    </span>
                   </Button>
                 </Link>
 
@@ -334,7 +323,9 @@ export default async function BlogPostPage({ params }) {
                       <TrendingUp className="h-4 w-4" />
                     </div>
                     <h3 className="font-black text-base uppercase text-zinc-900 dark:text-white tracking-wide">
-                      Recent Articles
+                      {post.isCaseStudy
+                        ? "Recent Case Studies"
+                        : "Recent Articles"}
                     </h3>
                   </div>
                   <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400">
@@ -390,17 +381,23 @@ export default async function BlogPostPage({ params }) {
                   </div>
                 ) : (
                   <p className="text-xs text-zinc-400">
-                    No other recent articles found.
+                    {post.isCaseStudy
+                      ? "No other recent case studies found."
+                      : "No other recent articles found."}
                   </p>
                 )}
 
                 {/* View All Articles Link */}
                 <div className="mt-5 pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80">
                   <Link
-                    href="/blog"
+                    href={post.isCaseStudy ? "/news" : "/blog"}
                     className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-zinc-100 hover:bg-orange-50 dark:bg-zinc-800 dark:hover:bg-orange-950/30 text-zinc-700 dark:text-zinc-300 hover:text-orange-600 dark:hover:text-orange-400 font-bold text-xs uppercase tracking-wider transition-colors"
                   >
-                    <span>Explore All Blogs</span>
+                    <span>
+                      {post.isCaseStudy
+                        ? "Explore Case Studies"
+                        : "Explore All Blogs"}
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

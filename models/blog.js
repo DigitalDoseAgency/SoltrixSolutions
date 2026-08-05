@@ -20,6 +20,10 @@ const blogSchema = new mongoose.Schema(
     author: {
       type: String,
     },
+    tag: {
+      type: String,
+      enum: ["blog", "casestudies"],
+    },
     tags: [
       {
         type: String,
@@ -30,14 +34,13 @@ const blogSchema = new mongoose.Schema(
       type: String,
       enum: ["draft", "published", "archived"],
       default: "draft",
-      index: true,
     },
     publishedAt: {
       type: Date,
       default: null,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Blog = mongoose.models?.Blog || mongoose.model("Blog", blogSchema);

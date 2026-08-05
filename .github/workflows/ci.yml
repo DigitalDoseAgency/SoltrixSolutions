@@ -230,12 +230,14 @@ jobs:
       # 14. Upload build artifacts
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: nextjs-build-artifacts
           path: |
             .next
+            !.next/cache
             public
             package.json
             package-lock.json
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 1

@@ -517,7 +517,7 @@ export default function Features() {
   return (
     <section
       id="solutions"
-      className="bg-zinc-50 py-8 md:py-16 dark:bg-zinc-950 transition-colors duration-300"
+      className="bg-zinc-50 py-8 md:py-10 dark:bg-zinc-950 transition-colors duration-300"
     >
       <div className="mx-auto px-6 lg:px-8">
         {/* Section Header */}

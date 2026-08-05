@@ -17,7 +17,7 @@ const jobApplicationSchema = new mongoose.Schema(
     phone: { type: String, required: true },
     gender: { type: String, required: true },
     dateOfBirth: { type: String, required: true },
-    noticePeriod: { type: String, required: true },
+    noticePeriod: { type: String },
     linkedin: { type: String, default: "" },
     coverLetter: { type: String, default: "" },
     resumeName: { type: String, required: true },
@@ -28,7 +28,7 @@ const jobApplicationSchema = new mongoose.Schema(
       enum: ["Pending", "Shortlisted", "Rejected", "Hired"],
     },
   },
-  { timestamps: true, strict: false }
+  { timestamps: true, strict: false },
 );
 
 const JobApplication =
