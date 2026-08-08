@@ -15,7 +15,6 @@ export default function HomePage() {
       <Features />
       <Benefits />
       <Logos />
-
       <Testimonials />
       <CEOQuote />
       <CTA />

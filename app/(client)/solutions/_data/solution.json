@@ -31,18 +31,26 @@
         "answer": "Your business won't stand still, and neither should your platform. We've supported 120+ ServiceNow implementations by continuously optimising their workflows and introducing new AI capabilities every quarter. Rest assured, we'll help your ServiceNow environment scale with confidence and deliver long-term value."
       }
     ],
-    "section3cards":[
+    "section3cards": [
       {
-        "image":"/solutions/ITzigzag1.webp"   
+        "image": "/solutions/ITzigzag1.webp"
       },
       {
-        "image":"/solutions/ITzigzag2.webp"
+        "image": "/solutions/ITzigzag2.webp"
       },
       {
-        "image":"/solutions/ITzigzag3.webp"
-      },{
-        "image":"/solutions/ITzigzag4.webp"
+        "image": "/solutions/ITzigzag3.webp"
+      },
+      {
+        "image": "/solutions/ITzigzag4.webp"
       }
+    ],
+    "steps": [
+      { "image": "/solutions/Step1.jpg" },
+      { "image": "/solutions/step2.jpg" },
+      { "image": "/solutions/step3.jpg" },
+      { "image": "/solutions/step4.jpg" },
+      { "image": "/solutions/step5.jpg" }
     ]
   },
   "hr-workflows": {
@@ -52,7 +60,7 @@
       { "label": "Reduction in Manual HR Tasks", "value": "60%" },
       { "label": "Employee Request SLA Compliance", "value": "95%" }
     ],
-    "sectionThreeHeading": "Discover How Our HR Solutions Improves Employee Experiences", 
+    "sectionThreeHeading": "Discover How Our HR Solutions Improves Employee Experiences",
     "sectionFourHeading": "Automate Your HR Processes To Improve Productivity from Day One",
     "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
     "faqs": [
@@ -73,19 +81,26 @@
         "answer": "It is a stream of AI agents working in cohesion to help employees confirm requests and get answers from an LLM they trust. These agents connect AI, data and workflows to run business processes from start to finish."
       }
     ],
-     "section3cards":[
+    "section3cards": [
       {
-        "image":"/solutions/HRzigzag1.webp"   
+        "image": "/solutions/HRzigzag1.webp"
       },
       {
-        "image":"/solutions/HRzigzag2.webp"
+        "image": "/solutions/HRzigzag2.webp"
       },
       {
-        "image":"/solutions/HRzigzag3.webp"
+        "image": "/solutions/HRzigzag3.webp"
       },
       {
-        "image":"/solutions/HRzigzag4.webp"
+        "image": "/solutions/HRzigzag4.webp"
       }
+    ],
+    "steps": [
+      { "image": "/solutions/Step1.jpg" },
+      { "image": "/solutions/step2.jpg" },
+      { "image": "/solutions/step3.jpg" },
+      { "image": "/solutions/step4.jpg" },
+      { "image": "/solutions/step5.jpg" }
     ]
   },
   "customer-workflows": {
@@ -95,8 +110,8 @@
       { "label": "Faster Case Resolution Time", "value": "33%" },
       { "label": "Faster Quote-to-Cash Processing", "value": "40%" }
     ],
-   
-    "sectionThreeHeading": "Discover How Our CRM Solutions Improves Customer Experience",   
+
+    "sectionThreeHeading": "Discover How Our CRM Solutions Improves Customer Experience",
     "sectionFourHeading": "Automate Your CRM Processes To Accelerate Revenue from Day One",
     "sectionFourSubheading": "We can help you simplify HR processes with modern ServiceNow solutions that guide employees to what they need and help HR leaders focus on efficiency, talent, and growth.",
     "faqs": [
@@ -117,18 +132,26 @@
         "answer": "No, it removes the busywork so your people can focus on what they're best at. AI agents are meant to handle the repetitive, rules-based work while your team handles the judgment calls."
       }
     ],
-    "section3cards":[
+    "section3cards": [
       {
-        "image":"/solutions/CWzigzag1.webp"   
+        "image": "/solutions/CWzigzag1.webp"
       },
       {
-        "image":"/solutions/CWzigzag2.webp"
+        "image": "/solutions/CWzigzag2.webp"
       },
       {
-        "image":"/solutions/CWzigzag3.webp"
-      },{
-        "image":"/solutions/CWzigzag4.webp"
+        "image": "/solutions/CWzigzag3.webp"
+      },
+      {
+        "image": "/solutions/CWzigzag4.webp"
       }
+    ],
+    "steps": [
+      { "image": "/solutions/Step1.jpg" },
+      { "image": "/solutions/step2.jpg" },
+      { "image": "/solutions/step3.jpg" },
+      { "image": "/solutions/step4.jpg" },
+      { "image": "/solutions/step5.jpg" }
     ]
   },
   "automation": {
@@ -138,9 +161,9 @@
       { "label": "Less Time Spent on Manual Processes", "value": "22%" },
       { "label": "Portal Self-Service Adoption Rate", "value": "90%" }
     ],
-   
+
     "sectionThreeHeading": "Discover How Our Automation Solutions Power Your Business From Build to Delivery",
-  
+
     "sectionFourHeading": "Leverage AI Automation To Cut Development Cycle by Half ",
     "sectionFourSubheading": "Let us help you simplify the way applications are built and delivered with modern ServiceNow solutions. It’s time to turn manual development into intelligent, governed automation.",
     "faqs": [
@@ -161,18 +184,26 @@
         "answer": "As everything is built on low-code foundations, we can iterate and extend your app or portal quickly with additional features or customised workflows without a full rebuild."
       }
     ],
-     "section3cards":[
+    "section3cards": [
       {
-        "image":"/solutions/AEzigzag1.webp"   
+        "image": "/solutions/AEzigzag1.webp"
       },
       {
-        "image":"/solutions/AEzigzag2.webp"
+        "image": "/solutions/AEzigzag2.webp"
       },
       {
-        "image":"/solutions/AEzigzag2.webp"
-      },{
-        "image":"/solutions/AEzigzag4.webp"
+        "image": "/solutions/AEzigzag2.webp"
+      },
+      {
+        "image": "/solutions/AEzigzag4.webp"
       }
+    ],
+    "steps": [
+      { "image": "/solutions/Step1.jpg" },
+      { "image": "/solutions/step2.jpg" },
+      { "image": "/solutions/step3.jpg" },
+      { "image": "/solutions/step4.jpg" },
+      { "image": "/solutions/step5.jpg" }
     ]
   }
 }

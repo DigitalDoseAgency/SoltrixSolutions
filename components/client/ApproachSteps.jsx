@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function ApproachSteps({ sectionSteps, heading }) {
   const [activeStep, setActiveStep] = useState(0);
 
   if (!sectionSteps || sectionSteps.length === 0) return null;
+
+  const currentStep = sectionSteps[activeStep] || {};
 
   return (
     <section className="py-10 md:py-24 bg-white dark:bg-zinc-955 text-zinc-900 dark:text-white relative overflow-hidden border-t border-zinc-200/50 dark:border-zinc-800/60">
@@ -47,8 +50,7 @@ export function ApproachSteps({ sectionSteps, heading }) {
                   Step {activeStep + 1} of {sectionSteps.length}
                 </span>
                 <span className=" font-bold text-zinc-900 dark:text-white line-clamp-1">
-                  {sectionSteps[activeStep]?.stepTitle ||
-                    sectionSteps[activeStep]?.title}
+                  {currentStep.stepTitle || currentStep.title}
                 </span>
               </div>
             </div>
@@ -112,21 +114,60 @@ export function ApproachSteps({ sectionSteps, heading }) {
         </div>
 
         {/* Step details display */}
-        <div className="w-full max-w-3xl mx-auto p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 text-center">
-          <div
-            key={activeStep}
-            className="space-y-3 transition-all duration-300"
-          >
-            <span className=" font-bold uppercase tracking-widest text-orange-500 block">
-              Step 0{activeStep + 1}
-            </span>
-            <h3 className="text-2xl font-black text-zinc-900 dark:text-white">
-              {sectionSteps[activeStep]?.stepTitle ||
-                sectionSteps[activeStep]?.title}
-            </h3>
-            <p className="text-zinc-600 dark:text-zinc-300 text-base leading-relaxed max-w-xl mx-auto">
-              {sectionSteps[activeStep]?.description}
-            </p>
+        <div
+          className={`w-full mx-auto p-6 sm:p-8 lg:p-10 rounded-3xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 shadow-lg transition-all duration-300 ${
+            currentStep.image ? "max-w-5xl" : "max-w-3xl text-center"
+          }`}
+        >
+          <div key={activeStep} className="transition-all duration-300">
+            {currentStep.image ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                {/* Content Left Side */}
+                <div className="lg:col-span-6 flex flex-col justify-center space-y-4 text-left">
+                  <span className="font-bold uppercase tracking-widest text-orange-500 block text-xs">
+                    Step 0{activeStep + 1}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white leading-tight">
+                    {currentStep.stepTitle || currentStep.title}
+                  </h3>
+                  <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg leading-relaxed">
+                    {currentStep.description}
+                  </p>
+                </div>
+
+                {/* Image Right Side */}
+                <div className="lg:col-span-6 w-full flex items-center justify-center">
+                  <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] min-h-[260px] sm:min-h-[320px] lg:h-[360px] rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800/90 shadow-md bg-white dark:bg-zinc-950 flex items-center justify-center p-3 sm:p-4">
+                    <Image
+                      src={currentStep.image}
+                      alt={
+                        currentStep.stepTitle ||
+                        currentStep.title ||
+                        `Step ${activeStep + 1}`
+                      }
+                      fill
+                      unoptimized
+                      priority={activeStep === 0}
+                      className="object-contain p-2 sm:p-3 transition-transform duration-300 hover:scale-[1.02]"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* Content Centered (No Image) */
+              <div className="space-y-4 max-w-2xl mx-auto text-center">
+                <span className="font-bold uppercase tracking-widest text-orange-500 block text-xs">
+                  Step 0{activeStep + 1}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white">
+                  {currentStep.stepTitle || currentStep.title}
+                </h3>
+                <p className="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
+                  {currentStep.description}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

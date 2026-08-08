@@ -39,8 +39,8 @@ export default function Testimonials() {
     <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 pb-10 md:py-14 overflow-x-clip">
       <div className="mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-7xl mx-auto mb-8 lg:mb-16">
-          <div className="text-center ">
+        <div className="relative max-w-7xl mx-auto mb-8 lg:mb-16">
+          <div className="text-center mx-auto max-w-3xl">
             <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
               Feedback That <span className="text-orange-500">Matters</span>
             </h2>
@@ -51,7 +51,7 @@ export default function Testimonials() {
 
           {/* Horizontal Scroll Navigation Arrows (Only rendered when > 3 cards) */}
           {isScrollable && (
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center justify-center md:justify-end md:absolute md:right-0 md:bottom-0 gap-3 mt-6 md:mt-0 shrink-0">
               <button
                 onClick={() => scroll("left")}
                 className="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-orange-500 hover:text-white dark:hover:bg-orange-600 hover:border-orange-500 shadow-md transition-all cursor-pointer active:scale-95"

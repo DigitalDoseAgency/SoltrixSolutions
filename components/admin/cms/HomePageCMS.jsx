@@ -19,8 +19,8 @@ import {
   Loader2,
   Workflow,
   Save,
-  CheckCircle,
 } from "lucide-react";
+import Toast from "@/components/ui/toast";
 import {
   getHomePageCMSAction,
   uploadCMSImageAction,
@@ -41,7 +41,11 @@ export default function HomePageCMS(props) {
   const [stateFeedbacks, setStateFeedbacks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [saveMsg, setSaveMsg] = useState(null);
+  const [toast, setToast] = useState({
+    show: false,
+    message: "",
+    type: "success",
+  });
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   useEffect(() => {
@@ -131,7 +135,6 @@ export default function HomePageCMS(props) {
 
   const handleSaveAll = async () => {
     setSaving(true);
-    setSaveMsg(null);
     try {
       const payload = {
         heroSlides,
@@ -143,21 +146,25 @@ export default function HomePageCMS(props) {
       };
       const res = await saveCMSAction(payload);
       if (res.success) {
-        setSaveMsg({
+        setToast({
+          show: true,
           type: "success",
-          text: res.message || "Home Page CMS saved successfully to database!",
+          message:
+            res.message || "Home Page CMS saved successfully to database!",
         });
       } else {
-        setSaveMsg({
+        setToast({
+          show: true,
           type: "error",
-          text: res.error || "Failed to save Home Page CMS.",
+          message: res.error || "Failed to save Home Page CMS.",
         });
       }
     } catch (err) {
       console.error("Save CMS error:", err);
-      setSaveMsg({
+      setToast({
+        show: true,
         type: "error",
-        text: "An error occurred while saving CMS data.",
+        message: "An error occurred while saving CMS data.",
       });
     } finally {
       setSaving(false);
@@ -190,24 +197,36 @@ export default function HomePageCMS(props) {
 
   const handleAddFeedback = isControlled
     ? (e) => {
-        if (feedbacks.length >= 6) return;
+        if (feedbacks.length >= 6) {
+          setToast({
+            show: true,
+            type: "error",
+            message: "Maximum 6 client feedbacks allowed.",
+          });
+          return;
+        }
         if (props.handleAddFeedback) props.handleAddFeedback(e);
       }
     : () => {
-        setStateFeedbacks((prev) => {
-          if (prev.length >= 6) return prev;
-          return [
-            ...prev,
-            {
-              id: Date.now(),
-              quote: "Enter client testimonial quote...",
-              author: "Client Name",
-              role: "Client Title",
-              company: "Company Name",
-              rating: 5,
-            },
-          ];
-        });
+        if (feedbacks.length >= 6) {
+          setToast({
+            show: true,
+            type: "error",
+            message: "Maximum 6 client feedbacks allowed.",
+          });
+          return;
+        }
+        setStateFeedbacks((prev) => [
+          ...prev,
+          {
+            id: Date.now(),
+            quote: "Enter client testimonial quote...",
+            author: "Client Name",
+            role: "Client Title",
+            company: "Company Name",
+            rating: 5,
+          },
+        ]);
       };
 
   const handleRemoveFeedback = isControlled
@@ -900,20 +919,12 @@ export default function HomePageCMS(props) {
         </div>
       )}
 
-      {saveMsg && (
-        <div
-          className={`p-3.5 rounded-lg text-sm font-semibold flex items-center gap-2 ${
-            saveMsg.type === "success"
-              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-              : "bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20"
-          }`}
-        >
-          {saveMsg.type === "success" && (
-            <CheckCircle className="h-4 w-4 text-emerald-500" />
-          )}
-          <span>{saveMsg.text}</span>
-        </div>
-      )}
+      <Toast
+        show={toast.show}
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast((prev) => ({ ...prev, show: false }))}
+      />
     </div>
   );
 }

@@ -18,13 +18,19 @@ export default function Footer() {
     instagramUrl: "#",
     youtubeUrl: "#",
   });
-  const links = [
+  const companyLinks = [
     { name: "Home", url: "/" },
     { name: "About", url: "/about" },
     { name: "Contact", url: "/contact" },
     { name: "Career", url: "/career" },
     { name: "News", url: "/news" },
   ];
+
+  const legalLinks = [
+    { name: "Privacy Statement", url: "/privacy-statement" },
+    { name: "Site Terms", url: "/site-terms" },
+  ];
+
   useEffect(() => {
     async function fetchCompanyData() {
       try {
@@ -66,7 +72,7 @@ export default function Footer() {
       <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-50 pointer-events-none" />
 
       <div className="relative mx-auto max-w-8xl px-4 py-8 sm:px-6 lg:px-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8">
           {/* Logo Section */}
           <div className="col-span-1 sm:col-span-2 lg:col-span-2 space-y-5 flex flex-col items-center text-center sm:items-start sm:text-left">
             <div className="inline-block transition-transform hover:scale-[1.02] duration-300">
@@ -91,11 +97,12 @@ export default function Footer() {
             <div className="flex items-center justify-center sm:justify-start gap-3 pt-1">
               {/* ServiceNow Badge */}
               <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 px-3.5 py-1.5  font-semibold text-orange-600 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25 shadow-xs backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
-                </span>
-                Service Now
+                <Image
+                  src="/images/servicenowLogo.svg"
+                  alt="ServiceNow"
+                  width={100}
+                  height={100}
+                />
               </span>
             </div>
 
@@ -207,14 +214,14 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation Links */}
+          {/* Navigation Links: Company */}
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
             <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-orange-500 inline-block"></span>
               Company
             </h3>
             <ul className="mt-5 space-y-3 flex flex-col items-center sm:items-start">
-              {links.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.url}
@@ -230,31 +237,32 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* India Office */}
+          {/* Offices / Addresses in 1 Column */}
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
+            {/* India Office */}
+
+            <h3 className="font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
               <span className="p-1 rounded-md bg-orange-500/10 text-orange-500 ring-1 ring-orange-500/20">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
               </span>
               India
             </h3>
-            <ul className="mt-5 space-y-3  text-zinc-600 dark:text-zinc-400 flex flex-col items-center sm:items-start">
-              <li className="leading-relaxed whitespace-pre-line  sm:">
+            <ul className="mt-3 space-y-2 text-zinc-600 dark:text-zinc-400 flex flex-col items-center sm:items-start">
+              <li className="leading-relaxed whitespace-pre-line">
                 {companyDetails.address1}
               </li>
             </ul>
           </div>
-
           {/* USA Office */}
           <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-            <h3 className=" font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
+            <h3 className="font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase flex items-center justify-center sm:justify-start gap-2">
               <span className="p-1 rounded-md bg-orange-500/10 text-orange-500 ring-1 ring-orange-500/20">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
               </span>
               USA
             </h3>
-            <ul className="mt-5 space-y-3  text-zinc-600 dark:text-zinc-400 flex flex-col items-center sm:items-start">
-              <li className="leading-relaxed whitespace-pre-line  sm:">
+            <ul className="mt-3 space-y-2 text-zinc-600 dark:text-zinc-400 flex flex-col items-center sm:items-start">
+              <li className="leading-relaxed whitespace-pre-line">
                 {companyDetails.address2}
               </li>
             </ul>
@@ -262,12 +270,32 @@ export default function Footer() {
         </div>
 
         {/* Footer bottom */}
-        <div className=" mt-4  pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left  sm:">
-          <p className="text-zinc-500 dark:text-zinc-400 font-medium">
-            &copy; {new Date().getFullYear()} Soltrix Solutions. All rights
-            reserved.
-          </p>
-          <p className="text-zinc-500 dark:text-zinc-400 font-medium">
+        <div className=" mt-4  pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4">
+            <p className="text-zinc-500 dark:text-zinc-400 font-medium">
+              &copy; {new Date().getFullYear()} Soltrix Solutions. All rights
+              reserved.
+            </p>
+            <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">
+              •
+            </span>
+            <Link
+              href="/privacy-statement"
+              className="text-zinc-500 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 font-medium transition-colors underline-offset-4 hover:underline"
+            >
+              Privacy Statement
+            </Link>
+            <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">
+              •
+            </span>
+            <Link
+              href="/site-terms"
+              className="text-zinc-500 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-orange-400 font-medium transition-colors underline-offset-4 hover:underline"
+            >
+              Site Terms
+            </Link>
+          </div>
+          <p className="text-zinc-500 dark:text-zinc-400 font-medium md:pr-10">
             Designed &amp; Developed by{" "}
             <span className="font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 bg-clip-text text-transparent hover:brightness-110 transition-all duration-300">
               DigitalDose
