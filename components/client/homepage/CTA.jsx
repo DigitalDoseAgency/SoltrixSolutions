@@ -227,7 +227,7 @@ export default function CTA() {
                       Yes, you can email me and process my data for marketing
                       purposes.{" "}
                       <Link
-                        href="/privacy"
+                        href="/privacy-statement"
                         className="text-orange-400 hover:text-orange-300 font-semibold underline underline-offset-4 decoration-orange-500/40 hover:decoration-orange-400 transition-colors"
                       >
                         Learn more

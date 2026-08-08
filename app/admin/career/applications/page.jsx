@@ -19,6 +19,7 @@ import {
   deleteJobApplicationAction,
   getResumeDownloadAction,
 } from "@/actions/jobapplication";
+import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import {
   Loader2,
   Briefcase,
@@ -49,6 +50,9 @@ export default function AdminJobApplicationsPage() {
 
   // Selected Application for Detail Modal
   const [selectedApp, setSelectedApp] = useState(null);
+  const [deletingAppId, setDeletingAppId] = useState(null);
+  const [deletingAppName, setDeletingAppName] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [toast, setToast] = useState({
     show: false,
@@ -146,37 +150,45 @@ export default function AdminJobApplicationsPage() {
     }
   };
 
-  const handleDeleteApplication = async (appId) => {
-    if (confirm("Are you sure you want to delete this job application?")) {
-      try {
-        const res = await deleteJobApplicationAction(appId);
-        if (res?.success) {
-          setApplications((prev) =>
-            prev.filter((a) => (a._id || a.id) !== appId)
-          );
-          if (selectedApp && (selectedApp._id || selectedApp.id) === appId) {
-            setSelectedApp(null);
-          }
-          setToast({
-            show: true,
-            type: "success",
-            message: "Job application deleted.",
-          });
-        } else {
-          setToast({
-            show: true,
-            type: "error",
-            message: res?.error || "Failed to delete application.",
-          });
+  const handleOpenDeleteModal = (app) => {
+    setDeletingAppId(app._id || app.id);
+    setDeletingAppName(app.fullName ? `${app.fullName} (${app.jobTitle || "Applicant"})` : "Job Application");
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingAppId) return;
+    setIsDeleting(true);
+    try {
+      const res = await deleteJobApplicationAction(deletingAppId);
+      if (res?.success) {
+        setApplications((prev) =>
+          prev.filter((a) => (a._id || a.id) !== deletingAppId)
+        );
+        if (selectedApp && (selectedApp._id || selectedApp.id) === deletingAppId) {
+          setSelectedApp(null);
         }
-      } catch (err) {
-        console.error("Error deleting application:", err);
+        setToast({
+          show: true,
+          type: "success",
+          message: "Job application deleted.",
+        });
+        setDeletingAppId(null);
+      } else {
         setToast({
           show: true,
           type: "error",
-          message: "Failed to delete application.",
+          message: res?.error || "Failed to delete application.",
         });
       }
+    } catch (err) {
+      console.error("Error deleting application:", err);
+      setToast({
+        show: true,
+        type: "error",
+        message: "Failed to delete application.",
+      });
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -597,7 +609,7 @@ export default function AdminJobApplicationsPage() {
                             variant="destructive"
                             size="sm"
                             className="h-8 cursor-pointer"
-                            onClick={() => handleDeleteApplication(keyId)}
+                            onClick={() => handleOpenDeleteModal(app)}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
@@ -806,6 +818,18 @@ export default function AdminJobApplicationsPage() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <DeleteConfirmModal
+        isOpen={!!deletingAppId}
+        title="Delete Job Application?"
+        description="Are you sure you want to delete this job application? All candidate records will be permanently removed."
+        itemName={deletingAppName}
+        confirmLabel="Yes, Delete"
+        loading={isDeleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeletingAppId(null)}
+      />
 
       <Toast
         show={toast.show}

@@ -203,7 +203,7 @@ export default function Benefits() {
             >
               {study.isSolid ? (
                 /* Solid Card Style */
-                <div className="w-full rounded-[32px] border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/80 backdrop-blur-md p-8 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:-translate-y-1 transition-all duration-300 min-h-[360px]">
+                <div className="w-full rounded-[32px] border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/80 backdrop-blur-md p-8 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:-translate-y-1 transition-all duration-100 min-h-[360px]">
                   {/* Glow effect */}
                   <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-orange-500/10 dark:bg-orange-500/5 blur-2xl" />
 

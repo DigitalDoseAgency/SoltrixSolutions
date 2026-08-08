@@ -580,7 +580,7 @@ export default async function AboutPage() {
 
               {/* CTA Action Button */}
               <div>
-                <Link href="/contact">
+                <Link href="/career">
                   <Button
                     size="lg"
                     className="group bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-full font-bold uppercase tracking-wider px-8 py-5 shadow-xl shadow-orange-500/25 hover:shadow-2xl hover:shadow-orange-500/35 hover:scale-105 active:scale-95 transition-all duration-200"

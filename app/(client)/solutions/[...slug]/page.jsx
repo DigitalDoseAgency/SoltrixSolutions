@@ -98,10 +98,20 @@ export default function SolutionDetailPage() {
                 description: fallbackHeroDesc,
               },
             ],
-    steps:
-      cmsSolution?.steps && cmsSolution.steps.length > 0
-        ? cmsSolution.steps
-        : baseSolution?.steps || [],
+    steps: (() => {
+      const baseSteps = baseSolution?.steps || [];
+      if (cmsSolution?.steps && cmsSolution.steps.length > 0) {
+        return cmsSolution.steps.map((step, idx) => ({
+          ...step,
+          image:
+            step.image ||
+            baseSteps[idx]?.image ||
+            baseSteps[0]?.image ||
+            "/solutions/Step1.jpg",
+        }));
+      }
+      return baseSteps;
+    })(),
     tabs:
       cmsSolution?.tabs && cmsSolution.tabs.length > 0
         ? cmsSolution.tabs
@@ -336,7 +346,7 @@ export default function SolutionDetailPage() {
                   src="//players.brightcove.net/5703385908001/default_default/index.html?videoId=6387610215112"
                   allowFullScreen
                   className="absolute inset-0 w-full h-full"
-                  title="Soltrix Solution Demo"
+                  title="Soltrix Solutions Demo"
                 ></iframe>
               </motion.div>
             </div>

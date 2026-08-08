@@ -2,7 +2,7 @@
 
 import dbConnect from "@/db/mongodb";
 import CMS from "@/models/CMS";
-import { uploadToCloudinary } from "@/lib/cloudinary";
+import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 import { revalidatePath } from "next/cache";
 
 /**
@@ -26,6 +26,25 @@ export async function uploadCMSImageAction(
     return {
       success: false,
       error: error?.message || "Failed to upload image to Cloudinary.",
+    };
+  }
+}
+
+/**
+ * DELETE IMAGE FROM CLOUDINARY FOR CMS
+ */
+export async function deleteCMSImageAction(imageUrl) {
+  try {
+    if (!imageUrl) {
+      return { success: false, error: "No image URL provided." };
+    }
+    const result = await deleteFromCloudinary(imageUrl);
+    return { success: true, result };
+  } catch (error) {
+    console.error("Cloudinary delete action error:", error);
+    return {
+      success: false,
+      error: error?.message || "Failed to delete image from Cloudinary.",
     };
   }
 }
@@ -148,6 +167,7 @@ function sanitizeSolutionsCMSData(data) {
       steps: (item.steps || []).map((s) => ({
         title: s.title || s.label || s.stepTitle || "",
         description: s.description || s.desc || "",
+        image: s.image || "",
       })),
       section3Cards: (item.section3Cards || item.detailedRows || []).map(
         (c) => ({
@@ -282,6 +302,27 @@ export async function saveCMSAction(prevStateOrPayload, formData) {
       payload.solutionsCMSData &&
       typeof payload.solutionsCMSData === "object"
     ) {
+      for (const key of Object.keys(payload.solutionsCMSData)) {
+        const item = payload.solutionsCMSData[key];
+        if (item && Array.isArray(item.steps)) {
+          item.steps = await Promise.all(
+            item.steps.map(async (step) => {
+              let imageUrl = step.image || "";
+              if (
+                imageUrl &&
+                (imageUrl.startsWith("data:") || imageUrl.startsWith("blob:"))
+              ) {
+                imageUrl = await uploadToCloudinary(imageUrl, "solutions_steps");
+              }
+              return {
+                ...step,
+                image: imageUrl,
+              };
+            }),
+          );
+        }
+      }
+
       payload.solutionsCMSData = sanitizeSolutionsCMSData(
         payload.solutionsCMSData,
       );

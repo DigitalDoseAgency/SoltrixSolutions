@@ -15,7 +15,10 @@ import {
   Loader2,
   Save,
 } from "lucide-react";
-import { getSolutionsPageCMSAction, saveCMSAction } from "@/actions/cms";
+import {
+  getSolutionsPageCMSAction,
+  saveCMSAction,
+} from "@/actions/cms";
 import baseSolutionsData from "@/app/(client)/solutions/_data/solution.json";
 import Toast from "@/components/ui/toast";
 
@@ -45,12 +48,12 @@ function getInitialSolutionsCMSData(dbData = {}) {
     const mergedSteps =
       dbSteps.length > 0
         ? dbSteps.map((s) => ({
-            title: s.title,
-            description: s.description,
+            title: s.title || s.stepTitle || "",
+            description: s.description || s.desc || "",
           }))
         : baseSteps.map((s) => ({
-            title: s.title,
-            description: s.description,
+            title: s.title || s.stepTitle || "",
+            description: s.description || s.desc || "",
           }));
 
     const baseCards = base.section3Cards || base.detailedRows || [];
@@ -100,12 +103,14 @@ function getInitialSolutionsCMSData(dbData = {}) {
           description: s.description,
         })),
         steps: (db.steps || []).map((s) => ({
-          title: s.title,
-          description: s.description,
+          title: s.title || s.stepTitle || "",
+          description: s.description || s.desc || "",
         })),
         section3Cards: (db.section3Cards || db.detailedRows || []).map((c) => ({
           title: c.title || "",
           description: c.description,
+          tag: c.tag || "",
+          image: c.image || "",
         })),
         tabs: (db.tabs || []).map((t) => ({
           title: t.title,
@@ -264,11 +269,7 @@ export default function SolutionsPageCMS(props) {
             updatedSteps[stepIdx] = {};
           }
           const targetField =
-            field === "description"
-              ? "description"
-              : field === "title"
-                ? "title"
-                : field;
+            field === "description" ? "description" : field;
           updatedSteps[stepIdx] = {
             ...updatedSteps[stepIdx],
             [targetField]: value,
@@ -317,24 +318,26 @@ export default function SolutionsPageCMS(props) {
   const handleRemoveSolutionStep = isControlled
     ? props.handleRemoveSolutionStep
     : (solutionSlug, stepIdx) => {
+        const currentSolution = localData[solutionSlug] || {};
+        const currentSteps = currentSolution.steps || [];
+
+        if (currentSteps.length <= 3) {
+          setToast({
+            show: true,
+            type: "error",
+            message: "Minimum 3 steps are required for process section.",
+          });
+          return;
+        }
+
         setLocalData((prev) => {
-          const currentSolution = prev[solutionSlug] || {};
-          const currentSteps = currentSolution.steps || [];
-
-          if (currentSteps.length <= 3) {
-            setToast({
-              show: true,
-              type: "error",
-              message: "Minimum 3 steps are required for process section.",
-            });
-            return prev;
-          }
-
+          const prevSol = prev[solutionSlug] || {};
+          const prevSteps = prevSol.steps || [];
           return {
             ...prev,
             [solutionSlug]: {
-              ...currentSolution,
-              steps: currentSteps.filter((_, idx) => idx !== stepIdx),
+              ...prevSol,
+              steps: prevSteps.filter((_, idx) => idx !== stepIdx),
             },
           };
         });
@@ -794,7 +797,9 @@ export default function SolutionsPageCMS(props) {
                 }`}
               >
                 <Plus className="h-3.5 w-3.5" />
-                <span>Add Feature Card ({section3Cards.length}/{maxSection3Cards})</span>
+                <span>
+                  Add Feature Card ({section3Cards.length}/{maxSection3Cards})
+                </span>
               </Button>
             );
           })()}
@@ -806,7 +811,10 @@ export default function SolutionsPageCMS(props) {
               return (
                 <h4 className="text-sm font-extrabold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
                   <Layers className="h-4 w-4 text-orange-500" />
-                  <span>Overview & Feature Rows ({section3Cards.length}/{maxSection3Cards})</span>
+                  <span>
+                    Overview & Feature Rows ({section3Cards.length}/
+                    {maxSection3Cards})
+                  </span>
                 </h4>
               );
             })()}
@@ -1110,7 +1118,7 @@ export default function SolutionsPageCMS(props) {
                         )
                       }
                       placeholder="Enter step details..."
-                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2  outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
                     />
                   </div>
                 </div>
