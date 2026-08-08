@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import BlogForm from "@/components/admin/blog/BlogForm";
 import BlogViewModal from "@/components/admin/blog/BlogViewModal";
+import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import Toast from "@/components/ui/toast";
 import {
   getAllBlogsAction,
@@ -25,6 +26,8 @@ export default function BlogCMSPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingBlog, setEditingBlog] = useState(null);
   const [viewingBlog, setViewingBlog] = useState(null);
+  const [deletingBlog, setDeletingBlog] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState({
@@ -82,29 +85,26 @@ export default function BlogCMSPage() {
     await fetchBlogs();
   };
 
-  const toggleStatus = async (blog) => {
+  const handleStatusChange = async (blog, newStatus) => {
     const targetId = blog._id || blog.id;
-    const currentStatus = (blog.status || "").toLowerCase();
-    const nextStatus = currentStatus === "published" ? "draft" : "published";
-
     try {
-      const res = await updateBlogAction(targetId, { status: nextStatus });
+      const res = await updateBlogAction(targetId, { status: newStatus });
       if (res?.success) {
         setBlogs((prev) =>
           prev.map((b) =>
-            (b._id || b.id) === targetId ? { ...b, status: nextStatus } : b,
+            (b._id || b.id) === targetId ? { ...b, status: newStatus } : b,
           ),
         );
         setToast({
           show: true,
           type: "success",
-          message: `Article status updated to ${nextStatus}!`,
+          message: `Status updated to ${newStatus} in database.`,
         });
       } else {
         setToast({
           show: true,
           type: "error",
-          message: res?.error || "Failed to update article status.",
+          message: res?.error || "Failed to update status in database.",
         });
       }
     } catch (err) {
@@ -117,33 +117,36 @@ export default function BlogCMSPage() {
     }
   };
 
-  const deleteBlog = async (blog) => {
-    const targetId = blog._id || blog.id;
-    if (confirm("Are you sure you want to delete this blog post?")) {
-      try {
-        const res = await deleteBlogAction(targetId);
-        if (res?.success) {
-          setBlogs((prev) => prev.filter((b) => (b._id || b.id) !== targetId));
-          setToast({
-            show: true,
-            type: "success",
-            message: "Blog post deleted successfully from database.",
-          });
-        } else {
-          setToast({
-            show: true,
-            type: "error",
-            message: res?.error || "Failed to delete blog post.",
-          });
-        }
-      } catch (err) {
-        console.error("Delete error:", err);
+  const handleConfirmDelete = async () => {
+    if (!deletingBlog) return;
+    const targetId = deletingBlog._id || deletingBlog.id;
+    setIsDeleting(true);
+    try {
+      const res = await deleteBlogAction(targetId);
+      if (res?.success) {
+        setBlogs((prev) => prev.filter((b) => (b._id || b.id) !== targetId));
+        setToast({
+          show: true,
+          type: "success",
+          message: "Blog post deleted successfully from database.",
+        });
+        setDeletingBlog(null);
+      } else {
         setToast({
           show: true,
           type: "error",
-          message: "Failed to delete blog post from database.",
+          message: res?.error || "Failed to delete blog post.",
         });
       }
+    } catch (err) {
+      console.error("Delete error:", err);
+      setToast({
+        show: true,
+        type: "error",
+        message: "Failed to delete blog post from database.",
+      });
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -338,7 +341,7 @@ export default function BlogCMSPage() {
                           variant="destructive"
                           size="sm"
                           className="h-8 cursor-pointer"
-                          onClick={() => deleteBlog(blog)}
+                          onClick={() => setDeletingBlog(blog)}
                         >
                           Delete
                         </Button>
@@ -373,6 +376,18 @@ export default function BlogCMSPage() {
           }}
         />
       )}
+
+      {/* Delete Confirmation Modal */}
+      <DeleteConfirmModal
+        isOpen={!!deletingBlog}
+        title="Delete Blog Post?"
+        description="Are you sure you want to delete this blog post? This action will permanently remove it from the database."
+        itemName={deletingBlog?.title}
+        confirmLabel="Yes, Delete"
+        loading={isDeleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeletingBlog(null)}
+      />
 
       <Toast
         show={toast.show}

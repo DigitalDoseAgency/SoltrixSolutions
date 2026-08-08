@@ -19,6 +19,7 @@ import {
   deleteJobAction,
 } from "@/actions/job";
 import Link from "next/link";
+import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import {
   Loader2,
   Briefcase,
@@ -46,6 +47,9 @@ export default function AdminCareerPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingJob, setEditingJob] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [deletingJobId, setDeletingJobId] = useState(null);
+  const [deletingJobTitle, setDeletingJobTitle] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -230,32 +234,40 @@ export default function AdminCareerPage() {
     }
   };
 
-  const handleDeleteJob = async (jobId) => {
-    if (confirm("Are you sure you want to delete this job posting?")) {
-      try {
-        const res = await deleteJobAction(jobId);
-        if (res?.success) {
-          setJobs((prev) => prev.filter((j) => (j._id || j.id) !== jobId));
-          setToast({
-            show: true,
-            type: "success",
-            message: "Job posting deleted successfully.",
-          });
-        } else {
-          setToast({
-            show: true,
-            type: "error",
-            message: res?.error || "Failed to delete job posting.",
-          });
-        }
-      } catch (err) {
-        console.error("Error deleting job:", err);
+  const handleOpenDeleteModal = (job) => {
+    setDeletingJobId(job._id || job.id);
+    setDeletingJobTitle(job.title || "Job Posting");
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingJobId) return;
+    setIsDeleting(true);
+    try {
+      const res = await deleteJobAction(deletingJobId);
+      if (res?.success) {
+        setJobs((prev) => prev.filter((j) => (j._id || j.id) !== deletingJobId));
+        setToast({
+          show: true,
+          type: "success",
+          message: "Job posting deleted successfully.",
+        });
+        setDeletingJobId(null);
+      } else {
         setToast({
           show: true,
           type: "error",
-          message: "Failed to delete job posting.",
+          message: res?.error || "Failed to delete job posting.",
         });
       }
+    } catch (err) {
+      console.error("Error deleting job:", err);
+      setToast({
+        show: true,
+        type: "error",
+        message: "Failed to delete job posting.",
+      });
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -588,7 +600,7 @@ export default function AdminCareerPage() {
                             variant="destructive"
                             size="sm"
                             className="h-8 cursor-pointer"
-                            onClick={() => handleDeleteJob(keyId)}
+                            onClick={() => handleOpenDeleteModal(job)}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
@@ -831,6 +843,18 @@ export default function AdminCareerPage() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <DeleteConfirmModal
+        isOpen={!!deletingJobId}
+        title="Delete Job Opening?"
+        description="Are you sure you want to delete this job posting? This action cannot be undone."
+        itemName={deletingJobTitle}
+        confirmLabel="Yes, Delete"
+        loading={isDeleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeletingJobId(null)}
+      />
 
       <Toast
         show={toast.show}

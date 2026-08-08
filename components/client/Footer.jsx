@@ -79,11 +79,11 @@ export default function Footer() {
               <Image
                 src="/Soltrix_Logo.png"
                 alt="Soltrix Logo"
-                width={320}
-                height={72}
-                sizes="160px"
+                width={380}
+                height={90}
+                sizes="(max-width: 768px) 240px, 320px"
                 className="object-contain filter drop-shadow-xs"
-                style={{ width: "auto", height: "48px" }}
+                style={{ width: "auto", height: "64px" }}
                 unoptimized
               />
             </div>
@@ -96,12 +96,13 @@ export default function Footer() {
 
             <div className="flex items-center justify-center sm:justify-start gap-3 pt-1">
               {/* ServiceNow Badge */}
-              <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 px-3.5 py-1.5  font-semibold text-orange-600 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25 shadow-xs backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 px-4 py-2 font-semibold text-orange-600 dark:text-orange-400 ring-1 ring-inset ring-orange-500/25 shadow-sm backdrop-blur-md">
                 <Image
                   src="/images/servicenowLogo.svg"
                   alt="ServiceNow"
-                  width={100}
-                  height={100}
+                  width={150}
+                  height={45}
+                  className="h-6 sm:h-7 w-auto object-contain"
                 />
               </span>
             </div>

@@ -17,6 +17,7 @@ import {
   updateContactStatusAction,
   deleteContactAction,
 } from "@/actions/contact";
+import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import {
   Loader2,
   Mail,
@@ -42,6 +43,9 @@ export default function ContactQueriesAdminPage() {
   const [statusFilter, setStatusFilter] = useState("all"); // 'all' | 'unread' | 'read' | 'resolved'
   const [tagFilter, setTagFilter] = useState("all"); // 'all' | 'contactus' | 'ctaform'
   const [selectedQuery, setSelectedQuery] = useState(null);
+  const [deletingQueryId, setDeletingQueryId] = useState(null);
+  const [deletingQueryName, setDeletingQueryName] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
   const [toast, setToast] = useState({
     show: false,
     message: "",
@@ -126,38 +130,48 @@ export default function ContactQueriesAdminPage() {
     }
   };
 
-  const handleDelete = async (queryId) => {
-    if (confirm("Are you sure you want to delete this query entry?")) {
-      try {
-        const res = await deleteContactAction(queryId);
-        if (res?.success) {
-          setQueries((prev) => prev.filter((q) => (q._id || q.id) !== queryId));
-          if (
-            selectedQuery &&
-            (selectedQuery._id || selectedQuery.id) === queryId
-          ) {
-            setSelectedQuery(null);
-          }
-          setToast({
-            show: true,
-            type: "success",
-            message: "Contact query deleted successfully.",
-          });
-        } else {
-          setToast({
-            show: true,
-            type: "error",
-            message: res?.error || "Failed to delete contact query.",
-          });
+  const handleOpenDeleteModal = (query) => {
+    setDeletingQueryId(query._id || query.id);
+    setDeletingQueryName(
+      query.name ? `${query.name} (${query.email})` : query.email || "Contact Query",
+    );
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingQueryId) return;
+    setIsDeleting(true);
+    try {
+      const res = await deleteContactAction(deletingQueryId);
+      if (res?.success) {
+        setQueries((prev) => prev.filter((q) => (q._id || q.id) !== deletingQueryId));
+        if (
+          selectedQuery &&
+          (selectedQuery._id || selectedQuery.id) === deletingQueryId
+        ) {
+          setSelectedQuery(null);
         }
-      } catch (err) {
-        console.error("Error deleting query:", err);
+        setToast({
+          show: true,
+          type: "success",
+          message: "Contact query deleted successfully.",
+        });
+        setDeletingQueryId(null);
+      } else {
         setToast({
           show: true,
           type: "error",
-          message: "Failed to delete contact query from database.",
+          message: res?.error || "Failed to delete contact query.",
         });
       }
+    } catch (err) {
+      console.error("Error deleting query:", err);
+      setToast({
+        show: true,
+        type: "error",
+        message: "Failed to delete contact query from database.",
+      });
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -542,7 +556,7 @@ export default function ContactQueriesAdminPage() {
                           variant="destructive"
                           size="sm"
                           className="h-8 cursor-pointer"
-                          onClick={() => handleDelete(keyId)}
+                          onClick={() => handleOpenDeleteModal(q)}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>
@@ -685,9 +699,7 @@ export default function ContactQueriesAdminPage() {
               <Button
                 variant="destructive"
                 size="sm"
-                onClick={() =>
-                  handleDelete(selectedQuery._id || selectedQuery.id)
-                }
+                onClick={() => handleOpenDeleteModal(selectedQuery)}
                 className="cursor-pointer"
               >
                 Delete Query
@@ -728,6 +740,18 @@ export default function ContactQueriesAdminPage() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <DeleteConfirmModal
+        isOpen={!!deletingQueryId}
+        title="Delete Contact Query?"
+        description="Are you sure you want to delete this contact query entry? This action cannot be undone."
+        itemName={deletingQueryName}
+        confirmLabel="Yes, Delete"
+        loading={isDeleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeletingQueryId(null)}
+      />
 
       <Toast
         show={toast.show}
