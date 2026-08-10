@@ -65,7 +65,7 @@ function ITWorkflowVisual({ isHovered }) {
       height="100%"
       viewBox="0 0 200 200"
       fill="none"
-      className="max-w-[150px] max-h-[150px] w-full h-full"
+      className="max-w-[180px] max-h-[180px] w-full h-full"
       animate={isHovered ? { rotate: [0, 10, -10, 0], scale: 1.05 } : {}}
       transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
     >
@@ -109,7 +109,7 @@ function HRWorkflowVisual({ isHovered }) {
       height="100%"
       viewBox="0 0 200 200"
       fill="none"
-      className="max-w-[150px] max-h-[150px] w-full h-full"
+      className="max-w-[180px] max-h-[180px] w-full h-full"
     >
       <g>
         {lines.map((line, idx) => (
@@ -171,7 +171,7 @@ function CustomerWorkflowVisual({ isHovered }) {
       height="100%"
       viewBox="0 0 200 200"
       fill="none"
-      className="max-w-[150px] max-h-[150px] w-full h-full"
+      className="max-w-[180px] max-h-[180px] w-full h-full"
     >
       <motion.circle
         cx="100"
@@ -302,7 +302,7 @@ function AutomationVisual() {
       height="100%"
       viewBox="0 0 200 200"
       fill="none"
-      className="max-w-[150px] max-h-[150px] w-full h-full"
+      className="max-w-[180px] max-h-[180px] w-full h-full"
     >
       {[-40, 0, 40].map((dx, idx) => {
         const ry = 20;
@@ -467,7 +467,7 @@ function SolutionRow({ sol }) {
       </div>
 
       {/* Middle Column (3/12) */}
-      <div className="lg:col-span-3 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center p-6 aspect-square lg:aspect-auto">
+      <div className="lg:col-span-3 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center p-5 aspect-square lg:aspect-auto">
         {renderVisual(sol?.type || "", isHovered)}
       </div>
 

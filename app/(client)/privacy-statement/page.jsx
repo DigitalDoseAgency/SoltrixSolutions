@@ -86,26 +86,8 @@ export default function PrivacyStatementPage() {
   return (
     <div className="flex-1 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans">
       {/* Header / Intro Section */}
-      <header className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 pt-28 sm:pt-36 pb-12 sm:pb-16">
+      <header className=" bg-zinc-50/50 dark:bg-zinc-900/30 pt-28 sm:pt-36 pb-8 sm:pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center space-x-2 text-sm text-zinc-500 dark:text-zinc-400">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>/</li>
-              <li className="text-zinc-900 dark:text-zinc-200 font-medium">
-                Privacy Statement
-              </li>
-            </ol>
-          </nav>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-orange-600 dark:text-white mb-6">
             Soltrix Privacy Policy
           </h1>
@@ -113,10 +95,10 @@ export default function PrivacyStatementPage() {
           {/* Dates */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm text-zinc-600 dark:text-zinc-400 mb-8">
             <div className="inline-flex items-center px-3 py-1 rounded-md bg-zinc-200/70 dark:bg-zinc-800 font-medium text-zinc-800 dark:text-zinc-200">
-              <span>Effective Date: [Month Day, Year]</span>
+              <span>Effective Date: [August 8, 2026]</span>
             </div>
             <div className="inline-flex items-center px-3 py-1 rounded-md bg-zinc-200/70 dark:bg-zinc-800 font-medium text-zinc-800 dark:text-zinc-200">
-              <span>Last Updated: [Month Day, Year]</span>
+              <span>Last Updated: [August 8, 2026]</span>
             </div>
           </div>
 
@@ -147,7 +129,7 @@ export default function PrivacyStatementPage() {
       </header>
 
       {/* Main Content Body */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Policy Document Content (Left Side) */}
           <main className="lg:col-span-8 space-y-12 sm:space-y-16">
@@ -1163,23 +1145,24 @@ export default function PrivacyStatementPage() {
                           Email:{" "}
                         </span>
                         <a
-                          href="mailto:privacy@soltrix.com"
+                          href="mailto:info@soltrix.net"
                           className="text-orange-600 dark:text-orange-400 hover:underline font-medium"
                         >
-                          privacy@soltrix.com
+                          info@soltrix.net
                         </a>
                       </p>
                       <p>
                         <span className="font-medium text-zinc-600 dark:text-zinc-400">
                           Phone:{" "}
                         </span>
-                        [Phone Number]
+                        7428417676, 9044667667
                       </p>
                       <p>
                         <span className="font-medium text-zinc-600 dark:text-zinc-400">
                           Address:{" "}
                         </span>
-                        [Soltrix Registered/Corporate Address]
+                        Tower B, Advant Navis Business Park, 814, Sector 142,
+                        Noida, Uttar Pradesh 201304, India.
                       </p>
                     </div>
                   </div>
@@ -1227,7 +1210,7 @@ export default function PrivacyStatementPage() {
                   above.
                 </p>
                 <div className="pt-4 text-sm font-medium text-zinc-500 dark:text-zinc-400">
-                  Last Updated: [Month Day, Year]
+                  Last Updated: [August 8, 2026]
                 </div>
               </div>
             </section>

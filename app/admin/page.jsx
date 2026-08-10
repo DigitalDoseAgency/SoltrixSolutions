@@ -3,7 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import StatCard from "@/components/admin/StatCard";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getDashboardStatsAction } from "@/actions/dashboard";
 import {
@@ -44,7 +50,13 @@ function getBadgeStyle(badge) {
   if (b === "unread" || b === "pending" || b === "draft") {
     return "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40";
   }
-  if (b === "resolved" || b === "shortlisted" || b === "hired" || b === "published" || b === "active") {
+  if (
+    b === "resolved" ||
+    b === "shortlisted" ||
+    b === "hired" ||
+    b === "published" ||
+    b === "active"
+  ) {
     return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40";
   }
   if (b === "rejected" || b === "closed" || b === "archived") {
@@ -106,7 +118,8 @@ export default function AdminDashboardPage() {
     {
       title: "Contact Queries",
       value: loading ? "..." : String(stats.totalQueries),
-      change: stats.unreadQueries > 0 ? `${stats.unreadQueries} unread` : "All read",
+      change:
+        stats.unreadQueries > 0 ? `${stats.unreadQueries} unread` : "All read",
       trend: stats.unreadQueries > 0 ? "down" : "up",
       icon: <MessageSquare className="h-5 w-5 text-orange-500" />,
       link: "/admin/queries",
@@ -115,7 +128,10 @@ export default function AdminDashboardPage() {
     {
       title: "Job Applications",
       value: loading ? "..." : String(stats.totalApplications),
-      change: stats.pendingApplications > 0 ? `${stats.pendingApplications} pending` : "Reviewed",
+      change:
+        stats.pendingApplications > 0
+          ? `${stats.pendingApplications} pending`
+          : "Reviewed",
       trend: stats.pendingApplications > 0 ? "up" : "up",
       icon: <Users className="h-5 w-5 text-blue-500" />,
       link: "/admin/career/applications",
@@ -152,7 +168,7 @@ export default function AdminDashboardPage() {
       ? Math.round(
           ((stats.totalApplications - stats.pendingApplications) /
             stats.totalApplications) *
-            100
+            100,
         )
       : 100;
 
@@ -161,7 +177,7 @@ export default function AdminDashboardPage() {
       {/* Top Header */}
       <div className="pb-4 border-b border-zinc-200 dark:border-zinc-800">
         <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white flex items-center gap-2">
-          Admin Dashboard <Sparkles className="h-5 w-5 text-orange-500" />
+          Admin Dashboard
         </h1>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
           Real-time MongoDB database overview and incoming client activity feed.
@@ -202,7 +218,8 @@ export default function AdminDashboardPage() {
               Recent Audits & Activity
             </CardTitle>
             <CardDescription className="text-zinc-500 dark:text-zinc-400 mt-1">
-              Live stream of incoming client inquiries, applications, and blog updates.
+              Live stream of incoming client inquiries, applications, and blog
+              updates.
             </CardDescription>
           </div>
         </CardHeader>
@@ -215,26 +232,38 @@ export default function AdminDashboardPage() {
           ) : data.recentActivity.length === 0 ? (
             <div className="py-12 text-center text-zinc-400">
               <Inbox className="h-10 w-10 mx-auto mb-2 opacity-50" />
-              <p className="text-sm font-medium">No recent activities recorded yet.</p>
+              <p className="text-sm font-medium">
+                No recent activities recorded yet.
+              </p>
             </div>
           ) : (
             <div className="flow-root mt-2">
               <ul className="divide-y divide-zinc-100 dark:divide-zinc-800/60">
                 {data.recentActivity.map((act) => (
-                  <li key={act.id} className="py-4 hover:bg-zinc-50 dark:hover:bg-zinc-850/40 rounded-lg px-2 transition-colors">
+                  <li
+                    key={act.id}
+                    className="py-4 hover:bg-zinc-50 dark:hover:bg-zinc-850/40 rounded-lg px-2 transition-colors"
+                  >
                     <div className="flex items-center justify-between space-x-4">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
                             {act.category}
                           </span>
-                          <span className={`text-xs px-2 py-0.5 rounded font-medium capitalize ${getBadgeStyle(act.badge)}`}>
+                          <span
+                            className={`text-xs px-2 py-0.5 rounded font-medium capitalize ${getBadgeStyle(act.badge)}`}
+                          >
                             {act.badge}
                           </span>
                         </div>
 
                         <p className="truncate font-semibold text-zinc-900 dark:text-white text-sm">
-                          {act.user} {act.email ? <span className="text-xs text-zinc-400 font-normal">({act.email})</span> : null}
+                          {act.user}{" "}
+                          {act.email ? (
+                            <span className="text-xs text-zinc-400 font-normal">
+                              ({act.email})
+                            </span>
+                          ) : null}
                         </p>
                         <p className="truncate text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                           {act.action}

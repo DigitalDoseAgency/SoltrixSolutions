@@ -275,7 +275,7 @@ export default function Benefits() {
                     </div>
 
                     <Link
-                      href="/blog"
+                      href={study.casestudy}
                       className="inline-flex items-center gap-2 font-bold text-zinc-900 dark:text-white hover:text-orange-600 dark:hover:text-orange-400 transition-colors group/link mt-6 w-fit text-base"
                     >
                       <span>Learn More</span>
