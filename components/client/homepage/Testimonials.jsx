@@ -26,65 +26,51 @@ export default function Testimonials() {
     loadCMSData();
   }, []);
 
-  const isScrollable = reviews.length > 3;
+  const isDesktopScrollable = reviews.length > 3;
 
   const scroll = (direction) => {
     if (scrollRef.current) {
-      const scrollAmount = direction === "left" ? -400 : 400;
+      const scrollAmount = direction === "left" ? -350 : 350;
       scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };
 
   return (
-    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 pb-10 md:py-14 overflow-x-clip">
-      <div className="mx-auto px-6 lg:px-8">
+    <section className="relative bg-zinc-50/50 dark:bg-zinc-950/20 md:py-14 overflow-x-clip">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
-        <div className="relative max-w-7xl mx-auto mb-8 lg:mb-16">
+        <div className="relative mx-auto mb-4 lg:mb-16">
           <div className="text-center mx-auto max-w-3xl">
-            <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
+            <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl leading-tight">
               Feedback That <span className="text-orange-500">Matters</span>
             </h2>
             <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed">
               From the People We Support
             </p>
           </div>
-
-          {/* Horizontal Scroll Navigation Arrows (Only rendered when > 3 cards) */}
-          {isScrollable && (
-            <div className="flex items-center justify-center md:justify-end md:absolute md:right-0 md:bottom-0 gap-3 mt-6 md:mt-0 shrink-0">
-              <button
-                onClick={() => scroll("left")}
-                className="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-orange-500 hover:text-white dark:hover:bg-orange-600 hover:border-orange-500 shadow-md transition-all cursor-pointer active:scale-95"
-                aria-label="Scroll left"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => scroll("right")}
-                className="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-orange-500 hover:text-white dark:hover:bg-orange-600 hover:border-orange-500 shadow-md transition-all cursor-pointer active:scale-95"
-                aria-label="Scroll right"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Testimonials Container */}
         <div
           ref={scrollRef}
-          className={
-            isScrollable
-              ? "flex overflow-x-auto snap-x snap-mandatory scroll-smooth space-x-6 pt-4 pb-8 px-4 -mx-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 pt-4 pb-8"
-          }
+          className={`w-full mx-auto ${
+            isDesktopScrollable
+              ? "flex overflow-x-auto snap-x snap-mandatory scroll-smooth space-x-6 pt-4 pb-8 px-6 -mx-6 md:px-4 md:-mx-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              : `flex ${
+                  reviews.length === 1
+                    ? "md:flex md:justify-center max-w-md mx-auto"
+                    : reviews.length === 2
+                    ? "md:grid md:grid-cols-2 max-w-4xl mx-auto"
+                    : "md:grid md:grid-cols-2 lg:grid-cols-3"
+                } overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scroll-smooth space-x-6 md:space-x-0 md:gap-8 lg:gap-10 pt-4 pb-8 px-6 -mx-6 md:px-0 md:mx-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`
+          }`}
         >
           {reviews.map((rev, index) => (
             <TestimonialCard
               key={index}
               rev={rev}
               index={index}
-              isScrollable={isScrollable}
+              isDesktopScrollable={isDesktopScrollable}
             />
           ))}
         </div>
@@ -93,7 +79,7 @@ export default function Testimonials() {
   );
 }
 
-function TestimonialCard({ rev, index, isScrollable }) {
+function TestimonialCard({ rev, index, isDesktopScrollable }) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
   const cardRef = useRef(null);
 
@@ -142,9 +128,9 @@ function TestimonialCard({ rev, index, isScrollable }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       className={`relative group flex flex-col justify-between p-6 sm:p-8 pt-20 sm:pt-24 rounded-[32px] bg-white/70 dark:bg-zinc-900/50 border ${borderClass} hover:shadow-2xl transition-all duration-500 select-none overflow-visible min-h-[360px] sm:min-h-[380px] ${
-        isScrollable
+        isDesktopScrollable
           ? "w-[85vw] max-w-[340px] sm:w-[360px] sm:max-w-[360px] md:w-[380px] md:max-w-[380px] shrink-0 snap-center"
-          : "w-full shrink"
+          : "w-[85vw] max-w-[340px] sm:w-[360px] sm:max-w-[360px] shrink-0 snap-center md:w-full md:max-w-none md:shrink md:snap-align-none"
       }`}
     >
       {/* Interactive Background Glow layer */}
@@ -171,7 +157,7 @@ function TestimonialCard({ rev, index, isScrollable }) {
       </div>
 
       {/* Card Content Wrapper */}
-      <div className="relative z-10 flex flex-col justify-between h-full gap-6 pt-4">
+      <div className="relative z-10 flex flex-col justify-between h-full gap-2.5 pt-4">
         {/* Rating Stars */}
         <div className="flex gap-1">
           {[...Array(5)].map((_, i) => (

@@ -133,7 +133,7 @@ export default function Hero() {
       />
 
       {/* ── Main content container ────────────────────────────────────── */}
-      <div className="relative z-10 h-full w-full max-w-screen-6xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-18 flex items-center pt-20">
+      <div className="relative z-10 h-full w-full max-w-screen-6xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-18 flex items-center md:pt-20">
         {/* ── Text block (left-aligned, vertically centered) ─────────── */}
         <div className="flex flex-1 items-center">
           <AnimatePresence mode="wait">
