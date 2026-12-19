@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 export default function CTABanner({
   badge = "Transform Your Business",
-  title = "Let’s Connect",
+  title = "Schedule a call with our team",
   description = "Book a call with our human agents to quickly discover how Soltrix can help you grow revenue.",
   buttonText = "Contact us",
   buttonLink = "/contact",

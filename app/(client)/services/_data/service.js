@@ -14,7 +14,7 @@ export const servicesData = {
         label: "Roadmaps Built Around Your Actual Priorities",
       },
       {
-        value: "6-9 month",
+        value: "6-9 months",
         label: "Typical Time to First Measurable ROI",
       },
     ],
