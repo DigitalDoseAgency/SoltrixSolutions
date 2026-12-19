@@ -62,7 +62,7 @@ export default function CEOQuote() {
             </p>
 
             <div className="pt-4 border-t border-white/20">
-              <h4 className="text-2xl font-bold text-white">Raghu Nanadan</h4>
+              <h4 className="text-2xl font-bold text-white">Raghu Nandan</h4>
               <p className="text-zinc-300 text-lg mt-1">
                 CEO & Co-Founder, Soltrix Solutions
               </p>

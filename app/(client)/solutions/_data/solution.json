@@ -1,13 +1,13 @@
 {
   "it-workflows": {
-    "whyChooseTitle": "Choose Solitrix for their IT Solution",
+    "whyChooseTitle": "Choose Soltrix for their IT Solution",
     "stats": [
       { "label": "Faster Case Resolution", "value": "40%" },
       { "label": "Security against data breach", "value": "99%" },
       { "label": "Platform availability", "value": "99.9%" }
     ],
     "sectionThreeHeading": "Discover How Our IT Solutions Can Transform Your Business",
-    "sectionFourHeading": "Let Your IT Run itself While you run the business",
+    "sectionFourHeading": "Let Your IT Run itself While you run Your business",
     "sectionFourSubheading": "Let us help you lead your IT reinvention with powerful ServiceNow IT solutions powered by AI.",
     "faqs": [
       {
@@ -54,7 +54,7 @@
     ]
   },
   "hr-workflows": {
-    "whyChooseTitle": "Choose Solitrix for their HR Workflows Solution",
+    "whyChooseTitle": "Choose Soltrix for their HR Workflows Solution",
     "stats": [
       { "label": "Faster Employee Onboarding", "value": "50%" },
       { "label": "Reduction in Manual HR Tasks", "value": "60%" },
@@ -104,7 +104,7 @@
     ]
   },
   "customer-workflows": {
-    "whyChooseTitle": "Choose Solitrix for their Customer Workflows Solution",
+    "whyChooseTitle": "Choose Soltrix for their Customer Workflows Solution",
     "stats": [
       { "label": "Reduction in Customer Churn", "value": "20%" },
       { "label": "Faster Case Resolution Time", "value": "33%" },
@@ -155,7 +155,7 @@
     ]
   },
   "automation": {
-    "whyChooseTitle": "Choose Solitrix for their Automation",
+    "whyChooseTitle": "Choose Soltrix for their Automation",
     "stats": [
       { "label": "Faster App Development & Onboarding", "value": "2X" },
       { "label": "Less Time Spent on Manual Processes", "value": "22%" },
