@@ -16,6 +16,8 @@ import HowWeWorkStepper from "@/components/client/about/HowWeWorkStepper";
 import { getAllTeamMembersAction } from "@/actions/companyDetails";
 import { getAboutPageCMSAction } from "@/actions/cms";
 
+export const dynamic = "force-dynamic";
+
 export default async function AboutPage() {
   let cmsData = null;
   try {

@@ -8,11 +8,7 @@ import { getIndustriesPageCMSAction } from "@/actions/cms";
 import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
 
-export async function generateStaticParams() {
-  return Object.keys(industriesData).map((slug) => ({
-    slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function IndustryDetailPage({ params }) {
   const resolvedParams = params ? await params : {};

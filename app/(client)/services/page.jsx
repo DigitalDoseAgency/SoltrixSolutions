@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { getServicesPageCMSAction } from "@/actions/cms";
 
+export const dynamic = "force-dynamic";
+
 export default async function ServicesPage() {
   let targetSlug = "consulting-strategy";
   try {
