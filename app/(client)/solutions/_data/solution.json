@@ -1,6 +1,6 @@
 {
   "it-workflows": {
-    "whyChooseTitle": "Choose Soltrix for their IT Solution",
+    "whyChooseTitle": "Choose Soltrix for Your IT Solutions",
     "stats": [
       { "label": "Faster Case Resolution", "value": "40%" },
       { "label": "Security against data breach", "value": "99%" },
@@ -54,7 +54,7 @@
     ]
   },
   "hr-workflows": {
-    "whyChooseTitle": "Choose Soltrix for their HR Workflows Solution",
+    "whyChooseTitle": "Choose Soltrix for Your HR Workflows Solutions",
     "stats": [
       { "label": "Faster Employee Onboarding", "value": "50%" },
       { "label": "Reduction in Manual HR Tasks", "value": "60%" },
@@ -104,7 +104,7 @@
     ]
   },
   "customer-workflows": {
-    "whyChooseTitle": "Choose Soltrix for their Customer Workflows Solution",
+    "whyChooseTitle": "Choose Soltrix for Your Customer Workflows Solutions",
     "stats": [
       { "label": "Reduction in Customer Churn", "value": "20%" },
       { "label": "Faster Case Resolution Time", "value": "33%" },
@@ -155,7 +155,7 @@
     ]
   },
   "automation": {
-    "whyChooseTitle": "Choose Soltrix for their Automation",
+    "whyChooseTitle": "Choose Soltrix for Ypur Automations",
     "stats": [
       { "label": "Faster App Development & Onboarding", "value": "2X" },
       { "label": "Less Time Spent on Manual Processes", "value": "22%" },
