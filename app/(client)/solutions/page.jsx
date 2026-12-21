@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { getSolutionsPageCMSAction } from "@/actions/cms";
 
+export const dynamic = "force-dynamic";
+
 export default async function SolutionsPage() {
   let targetSlug = "it-workflows";
   try {

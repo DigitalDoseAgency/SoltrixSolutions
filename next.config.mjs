@@ -2,6 +2,9 @@
 const nextConfig = {
   reactCompiler: true,
   experimental: {
+    // Limit concurrent build work on shared hosting.
+    cpus: 1,
+    webpackMemoryOptimizations: true,
     optimizePackageImports: ["lucide-react", "motion", "radix-ui"],
   },
   images: {

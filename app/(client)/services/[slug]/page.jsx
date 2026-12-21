@@ -12,21 +12,7 @@ import FAQLayout from "@/components/client/FAQLayout";
 import CTABanner from "@/components/client/CTABanner";
 import ApproachSteps from "@/components/client/ApproachSteps";
 
-export async function generateStaticParams() {
-  try {
-    const res = await getServicesPageCMSAction();
-    if (res?.success && res?.data && Object.keys(res.data).length > 0) {
-      return Object.keys(res.data).map((slug) => ({
-        slug,
-      }));
-    }
-  } catch (err) {
-    console.error("Error generating static params from DB for services:", err);
-  }
-  return Object.keys(servicesData).map((slug) => ({
-    slug,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function ServiceDetailPage({ params }) {
   const resolvedParams = params ? await params : {};

@@ -9,7 +9,7 @@ Soltrix Solutions is a modern web application featuring a unified **Admin Panel*
 - **Framework**: [Next.js](https://nextjs.org/) (App Router, React 19, React Compiler)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with PostCSS & Vanilla CSS Custom Properties
 - **State Management**: [Zustand](https://github.com/pmndrs/zustand)
-- **Package Manager & Runtime**: [Bun](https://bun.sh/)
+- **Package Manager & Runtime**: npm and [Node.js](https://nodejs.org/) 24.x
 
 ---
 
@@ -55,7 +55,7 @@ app/
 
 ### Prerequisites
 
-You need [Bun](https://bun.sh/) installed on your machine.
+Use Node.js 24.x with npm to match the Hostinger deployment.
 
 ### Installation
 
@@ -63,41 +63,37 @@ Clone the repository and install the dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-repo/soltrix-solutions.git
-cd soltrix-solutions
+git clone https://github.com/DigitalDoseAgency/SoltrixSolutions.git
+cd SoltrixSolutions
 
-# Install dependencies using Bun
-bun install
+# Install dependencies from package-lock.json
+npm ci
 ```
-
-> [!NOTE]
-> Since this project relies on **Zustand** for state management, make sure to add it to your project:
-> ```bash
-> bun add zustand
-> ```
 
 ### Development Server
 
 Run the development server locally:
 
 ```bash
-bun run dev
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to view the application.
 
 ### Build and Deploy
 
+Set `NEXT_PUBLIC_APP_URL` to the public site URL before building. For production, use `https://soltrixsolutions.com`. The server needs `MONGODB_URI` (or `MONGO_URI`) for database access and `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` for uploads. Configure these in Hostinger's environment variables and keep secrets out of Git.
+
 To build the application for production:
 
 ```bash
-bun run build
+npm run build
 ```
 
 To run the built production server:
 
 ```bash
-bun run start
+npm run start
 ```
 
 ---
@@ -197,9 +193,9 @@ export default function UserProfileWidget() {
 
 ## 📝 Scripts Reference
 
-The following npm/bun scripts are available in the project:
+The following npm scripts are available in the project:
 
-- `bun run dev`: Runs the development server.
-- `bun run build`: Creates an optimized production build of the Next.js application.
-- `bun run start`: Starts the Next.js server in production mode.
-- `bun run lint`: Runs ESLint to identify code quality and styling issues.
+- `npm run dev` runs the development server.
+- `npm run build` creates an optimized production build of the Next.js application.
+- `npm run start` starts the Next.js server in production mode.
+- `npm run lint` runs ESLint to identify code quality and styling issues.
