@@ -74,10 +74,10 @@ export default function CareerCTA() {
             Have questions for our talent acquisition team? Reach out directly
             at{" "}
             <a
-              href="mailto:careers@soltrix.com"
+              href="mailto:hr@soltrix.net"
               className="text-orange-600 dark:text-orange-400 font-bold hover:underline"
             >
-              careers@soltrix.com
+              hr@soltrix.net
             </a>
           </div>
         </motion.div>

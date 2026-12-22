@@ -47,7 +47,7 @@ export default async function ContactPage() {
               ROI
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg lg:text-xl font-medium leading-relaxed">
-              Have a complex workflow architecture to build, or an emergency
+              Have a complex workflow architecture to build or an emergency
               rescue task? Speak directly with our lead implementation
               architects.
             </p>
@@ -101,7 +101,7 @@ export default async function ContactPage() {
                       Direct Line
                     </h3>
                     <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5 sm:mt-1">
-                      Monday – Friday, 8am – 6pm PST.
+                      Monday – Friday, 8:00 AM – 6:00 PM PST.
                     </p>
                     <a
                       href={`tel:${phoneNumber}`}
